@@ -27,6 +27,7 @@ class RCApp extends StatelessWidget {
       //           : Routes.loginScreen
       //     : Routes.splashScreen,
       onGenerateRoute: appRouter.generateRoute,
+      theme: ThemeData(scaffoldBackgroundColor: const Color(0xFFFBFBFB)),
     );
   }
 }

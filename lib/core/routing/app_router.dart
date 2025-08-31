@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/di/dependency_injection.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
+import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
+import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 
+import '../../features/login/ui/login_screen.dart';
 import '../../features/onboarding/ui/onboarding_screen.dart';
 import '../../features/splash/ui/splash_screen.dart';
 
@@ -22,6 +25,12 @@ class AppRouter {
             child: const OnboardingScreen(),
           ),
         );
+      case Routes.loginScreen:
+        return MaterialPageRoute(builder: (context) => const LoginScreen());
+      case Routes.signupScreen:
+        return MaterialPageRoute(builder: (context) => const SignupScreen());
+      case Routes.homeScreen:
+        return MaterialPageRoute(builder: (context) => const HomeScreen());
       default:
         return MaterialPageRoute(
           builder: (context) => unknownRoute(settings.name),
@@ -30,13 +39,6 @@ class AppRouter {
   }
 
   Widget unknownRoute(String? route) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          'No route defined for $route',
-          // style: TextStyles.font18DarkBlueSemiBold,
-        ),
-      ),
-    );
+    return Scaffold(body: Center(child: Text('No route defined for $route')));
   }
 }

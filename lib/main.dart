@@ -11,8 +11,8 @@ import 'core/routing/app_router.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await setupGetIt();
-  await checkIsLaunchedBefore();
-  await checkIsLoggedIn();
+  // await checkIsLaunchedBefore();
+  // await checkIsLoggedIn();
   Bloc.observer = AppBlocObserver();
   runApp(RCApp(appRouter: AppRouter()));
 }

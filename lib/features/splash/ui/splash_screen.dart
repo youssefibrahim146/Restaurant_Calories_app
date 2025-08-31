@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
+import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/widgets/wavy_background.dart';
+
+import '../../../core/routing/routes.dart';
+import '../../../core/widgets/heda_widget.dart';
+
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    Future.delayed(const Duration(seconds: 2), () {
+      context.pushReplacementNamed(Routes.onboardingScreen);
+    });
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          WavyBackground(height: MediaQuery.of(context).size.height),
+          Positioned(
+            left: -30,
+            top: 30,
+            child: Image.asset(AppStrings.leaves, width: 200, height: 200),
+          ),
+          Positioned(
+            right: -50,
+            bottom: -25,
+            child: RotatedBox(
+              quarterTurns: 2,
+              child: Image.asset(AppStrings.leaves, width: 300, height: 300),
+            ),
+          ),
+          Center(
+            child: Image.asset(
+              AppStrings.rcLogo,
+              width: MediaQuery.of(context).size.width * 0.7,
+              height: 120,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: HedaWidget(),
+          ),
+        ],
+      ),
+    );
+  }
+}

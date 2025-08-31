@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'core/helpers/constants.dart';
 
 import 'core/routing/app_router.dart';
@@ -11,12 +12,20 @@ class RCApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+      ),
+    );
+
     return MaterialApp(
+      initialRoute: Routes.splashScreen,
       // hasLaunchedBefore
       //     ? isLoggedInUser
       //           ? Routes.mainScreens
       //           : Routes.loginScreen
-      //     : Routes.onBoardingScreen,
+      //     : Routes.splashScreen,
       onGenerateRoute: appRouter.generateRoute,
     );
   }

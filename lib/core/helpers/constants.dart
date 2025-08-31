@@ -9,60 +9,56 @@ class SharedPrefKeys {
 }
 
 class AppStrings {
-  static const String appName = "North Dashboard";
+  static const String appName = "Restaurant Calories";
+  static const String developedBy = "Developed By";
+  static const String heda = " HEDA ";
+  static const String team = "team";
+  static const String firstOnboardingTitle = "Meal Match";
+  static const String firstOnboardingSubTitle = "Find Your Perfect Bite";
+  static const String firstOnboardingBody =
+      "Get meal suggestions tailored to your diet and preferences — no more second-guessing what to eat!";
+  static const String secondOnboardingTitle = "Nearby Smart Meals";
+  static const String secondOnboardingSubTitle = "Smart Meals Around You";
+  static const String secondOnboardingBody =
+      "Discover nearby restaurants offering meals that match your calorie goals — sorted by distance, type, and availability.";
+  static const String thirdOnboardingTitle = "Community";
+  static const String thirdOnboardingSubTitle = "Eat, Share, Connect";
+  static const String thirdOnboardingBody =
+      "Join groups, share food stories, and get inspired by meals others are enjoying. It’s food with a social twist!";
+  static const String next = "Next";
+  static const String getStarted = "Get Started";
+  static const String signUp = "Sign Up";
+  static const String login = "Login";
+  static const String signUpMessage =
+      "Sign up to explore, share, and match your food preferences";
+  static const String enterEmail = "Enter Your Email";
+  static const String enterPassword = "Enter Password";
+  static const String confirmPassword = "Confirm Password";
+  static const String youAgreeToOur = "you agree to our ";
+  static const String termsAndConditions =
+      "Terms & Conditions and Privacy Policy.";
+  static const String rememberMe = "Remember me";
+  static const String forgotPassword = "Forget Password?";
 
   static String helloUser(String name) => "Hello $name";
-  static const String welcomeQuestion = "What would you like to learn today?";
-  static const String searchHint = "Search here";
-  static const String categories = "Categories";
-  static const String seeAll = "See all";
-  static const String recommended = "Recommended";
-  static const String continueWatching = "Continue watching";
-
-  static String numberOfStudents(int students) => "$students std";
-
-  static String priceOfCourse(int price) => "$price LE";
-  static const String recentSearch = "Recent search";
-  static const String clearAll = "Clear all";
-  static const String search = "Search";
-  static const String filter = "Filter";
-  static const String recommendedCourses = "Recommended Courses";
-  static const String courseDetails = "Course Details";
-  static const String progress = "Progress";
-  static const String completed = "Completed";
 
   /// Fonts:-
   static const String sfFont = "sf";
 
+  /// Images:-
+  static const String baseImagesUrl = "assets/images";
+  static const String rcLogo = "$baseImagesUrl/rc_logo.png";
+  static const String leaves = "$baseImagesUrl/leaves.png";
+  static const String firstOnboardingImage = "$baseImagesUrl/onboarding_1.png";
+  static const String secondOnboardingImage = "$baseImagesUrl/onboarding_2.png";
+  static const String thirdOnboardingImage = "$baseImagesUrl/onboarding_3.png";
+
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";
-  static const String heartFillIcon = "$baseIconsUrl/heart_fill.png";
-  static const String heartOutlineIcon = "$baseIconsUrl/heart_outline.png";
-  static const String heartIcon = "$baseIconsUrl/heart.png";
-  static const String notificationIcon = "$baseIconsUrl/notification.png";
-  static const String searchIcon = "$baseIconsUrl/search-normal.png";
-  static const String filtersIcon = "$baseIconsUrl/filters.png";
-  static const String closeCircle = "$baseIconsUrl/close_circle.png";
-  static const String clock = "$baseIconsUrl/clock.png";
-  static const String playCircle = "$baseIconsUrl/play_circle.png";
-  static const String pause = "$baseIconsUrl/pause.png";
-  static const String square = "$baseIconsUrl/3d_square.png";
-  static const String information = "$baseIconsUrl/information.png";
-  static const String statusUp = "$baseIconsUrl/status_up.png";
-  static const String videoSquare = "$baseIconsUrl/video-square.png";
-  static const String unlock = "$baseIconsUrl/unlock.png";
-  static const String lock = "$baseIconsUrl/lock.png";
-  static const String starFill = "$baseIconsUrl/star_filled.png";
-  static const String star = "$baseIconsUrl/star.png";
-  static const String siren = "$baseIconsUrl/siren.png";
-  static const String pokeArrow = "$baseIconsUrl/poke_arrow.png";
-  static const String profileAdd = "$baseIconsUrl/profile_add.png";
-  static const String taskSquare = "$baseIconsUrl/task_square.png";
-  static const String eyeTasks = "$baseIconsUrl/eye_tasks.png";
-  static const String poke = "$baseIconsUrl/poke.png";
-  static const String trash = "$baseIconsUrl/trash.png";
-  static const String export = "$baseIconsUrl/export.png";
-  static const String editBlue = "$baseIconsUrl/edit_blue.png";
-  static const String calendar = "$baseIconsUrl/calendar.png";
-  static const String alarm = "$baseIconsUrl/alarm.png";
+  static const String forward = "$baseIconsUrl/forward.svg";
+  static const String backward = "$baseIconsUrl/backward.svg";
+  static const String email = "$baseIconsUrl/email.svg";
+  static const String lock = "$baseIconsUrl/lock.svg";
+  static const String eye = "$baseIconsUrl/eye.svg";
+  static const String eyeSlash = "$baseIconsUrl/eye_slash.svg";
 }

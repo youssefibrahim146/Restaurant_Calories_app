@@ -21,9 +21,7 @@ class LoginScreen extends StatelessWidget {
           builder: (context, constraints) {
             return SingleChildScrollView(
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight,
-                ),
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: IntrinsicHeight(
                   child: Column(
                     children: [
@@ -109,7 +107,9 @@ class LoginScreen extends StatelessWidget {
                               const Spacer(),
                               AppButton(
                                 buttonText: AppStrings.login,
-                                onPressed: () {},
+                                onPressed: () => context.pushReplacementNamed(
+                                  Routes.homeScreen,
+                                ),
                                 buttonWidth: MediaQuery.of(context).size.width,
                               ),
                               const Spacer(),

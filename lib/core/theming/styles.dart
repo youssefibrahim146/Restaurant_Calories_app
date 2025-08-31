@@ -31,6 +31,26 @@ class TextStyles {
     fontWeight: FontWeightHelper.medium,
   );
 
+  static final TextStyle font18Bold = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeightHelper.bold,
+  );
+
+  static final TextStyle font18SemiBold = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeightHelper.semiBold,
+  );
+
+  static final TextStyle font16SemiBold = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeightHelper.semiBold,
+  );
+
+  static final TextStyle font14SemiBold = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeightHelper.semiBold,
+  );
+
   static final TextStyle font32Bold = TextStyle(
     fontSize: 32,
     fontWeight: FontWeightHelper.bold,

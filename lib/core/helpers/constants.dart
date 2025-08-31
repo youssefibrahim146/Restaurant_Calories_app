@@ -49,6 +49,7 @@ class AppStrings {
   static const String category = "Category";
   static const String trendyMeals = "Trendy Meals";
   static const String nearby = "Nearby";
+  static const String lastOrders = "Last orders";
   static const String seeAll = "See all";
   static const String luxuryRestaurant = "Luxury Restaurant";
   static const String fastFoodRestaurant = "Fast food Restaurant";
@@ -81,4 +82,5 @@ class AppStrings {
   static const String arrowRight = "$baseIconsUrl/arrow_right.svg";
   static const String filter = "$baseIconsUrl/filter.svg";
   static const String mapPin = "$baseIconsUrl/map_pin.svg";
+  static const String calories = "$baseIconsUrl/cal.svg";
 }

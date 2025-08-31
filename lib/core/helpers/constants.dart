@@ -31,6 +31,8 @@ class AppStrings {
   static const String login = "Login";
   static const String signUpMessage =
       "Sign up to explore, share, and match your food preferences";
+  static const String loginMessage =
+      "Access your account and pick up right where you left off.";
   static const String enterEmail = "Enter Your Email";
   static const String enterPassword = "Enter Password";
   static const String confirmPassword = "Confirm Password";
@@ -39,6 +41,18 @@ class AppStrings {
       "Terms & Conditions and Privacy Policy.";
   static const String rememberMe = "Remember me";
   static const String forgotPassword = "Forget Password?";
+  static const String dontHaveAccount = "Don’t have an account? ";
+  static const String alreadyHaveAccount = "Already have an account? ";
+  static const String locationDetails = "Location details";
+  static const String searchHere = "Search here...";
+  static const String orderNow = "Order now";
+  static const String category = "Category";
+  static const String trendyMeals = "Trendy Meals";
+  static const String nearby = "Nearby";
+  static const String seeAll = "See all";
+  static const String luxuryRestaurant = "Luxury Restaurant";
+  static const String fastFoodRestaurant = "Fast food Restaurant";
+  static const String coffeeShops = "Coffee Shops";
 
   static String helloUser(String name) => "Hello $name";
 
@@ -52,6 +66,9 @@ class AppStrings {
   static const String firstOnboardingImage = "$baseImagesUrl/onboarding_1.png";
   static const String secondOnboardingImage = "$baseImagesUrl/onboarding_2.png";
   static const String thirdOnboardingImage = "$baseImagesUrl/onboarding_3.png";
+  static const String luxury = "$baseImagesUrl/luxury.png";
+  static const String fastFood = "$baseImagesUrl/fast_food.png";
+  static const String coffee = "$baseImagesUrl/coffee.png";
 
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";
@@ -61,4 +78,7 @@ class AppStrings {
   static const String lock = "$baseIconsUrl/lock.svg";
   static const String eye = "$baseIconsUrl/eye.svg";
   static const String eyeSlash = "$baseIconsUrl/eye_slash.svg";
+  static const String arrowRight = "$baseIconsUrl/arrow_right.svg";
+  static const String filter = "$baseIconsUrl/filter.svg";
+  static const String mapPin = "$baseIconsUrl/map_pin.svg";
 }

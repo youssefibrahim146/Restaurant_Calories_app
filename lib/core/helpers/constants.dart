@@ -41,6 +41,7 @@ class AppStrings {
       "Terms & Conditions and Privacy Policy.";
   static const String rememberMe = "Remember me";
   static const String forgotPassword = "Forget Password?";
+  static const String forgotPassword2 = "Forget Password";
   static const String dontHaveAccount = "Don’t have an account? ";
   static const String alreadyHaveAccount = "Already have an account? ";
   static const String locationDetails = "Location details";
@@ -51,9 +52,26 @@ class AppStrings {
   static const String nearby = "Nearby";
   static const String lastOrders = "Last orders";
   static const String seeAll = "See all";
+  static const String verify = "Verify";
+  static const String reset = "Reset";
+  static const String resetPassword = "Reset Password";
+  static const String generateNewPassword = "Generate New Password";
+  static const String enteryournewpasswordhereandmakeitdifferentfromprevious =
+      "Enter your new password here ,and make it different from previous.";
+  static const String passwordReset = "Password Reset!";
+  static const String passwordReset2 =
+      "You’ve successfully set a new password. You can now log in securely and continue where you left off.";
+
   static const String luxuryRestaurant = "Luxury Restaurant";
   static const String fastFoodRestaurant = "Fast food Restaurant";
   static const String coffeeShops = "Coffee Shops";
+  static const String mailAddressHere = "Mail Address Here";
+  static const String emailVerification = "Email Verification";
+  static const String enterYourCodeHere = "Enter Your Code Here";
+  static const String enterthe6digitcodethatsendtoyouremailaddress =
+      "Enter the 6 digit code that send to your email address.";
+  static const String enteryouremailaddressassociatedwithyouraccount =
+      "Enter your email address associated with your account.";
 
   static String helloUser(String name) => "Hello $name";
 
@@ -70,6 +88,8 @@ class AppStrings {
   static const String luxury = "$baseImagesUrl/luxury.png";
   static const String fastFood = "$baseImagesUrl/fast_food.png";
   static const String coffee = "$baseImagesUrl/coffee.png";
+  static const String arrowleft = "$baseImagesUrl/arrow-left.png";
+  static const String doneAuth = "$baseImagesUrl/done_auth.png";
 
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";

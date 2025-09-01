@@ -89,7 +89,9 @@ class LoginScreen extends StatelessWidget {
                                   ),
                                   const Spacer(),
                                   TextButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      context.pushNamed(Routes.forgetpassword);
+                                    },
                                     child: Text(
                                       AppStrings.forgotPassword,
                                       style: TextStyles.font14.copyWith(

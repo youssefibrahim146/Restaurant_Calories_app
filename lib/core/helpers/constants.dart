@@ -54,6 +54,8 @@ class AppStrings {
   static const String seeAll = "See all";
   static const String verify = "Verify";
   static const String reset = "Reset";
+  static const String reviews = "Reviews";
+  static const String macDonaldsMeals = "MacDonald’s Meals";
   static const String resetPassword = "Reset Password";
   static const String generateNewPassword = "Generate New Password";
   static const String enteryournewpasswordhereandmakeitdifferentfromprevious =
@@ -63,6 +65,9 @@ class AppStrings {
       "You’ve successfully set a new password. You can now log in securely and continue where you left off.";
 
   static const String luxuryRestaurant = "Luxury Restaurant";
+  static const String fastFood2 = "Fast Food";
+  static const String coffeShops = "Coffe Shops";
+  static const String macDonalds = "MacDonald’s";
   static const String fastFoodRestaurant = "Fast food Restaurant";
   static const String coffeeShops = "Coffee Shops";
   static const String mailAddressHere = "Mail Address Here";
@@ -90,6 +95,8 @@ class AppStrings {
   static const String coffee = "$baseImagesUrl/coffee.png";
   static const String arrowleft = "$baseImagesUrl/arrow-left.png";
   static const String doneAuth = "$baseImagesUrl/done_auth.png";
+  static const String defultImage = "$baseImagesUrl/download.jpeg";
+  static const String restuarant = "$baseImagesUrl/Frame 99.png";
 
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";
@@ -103,4 +110,12 @@ class AppStrings {
   static const String filter = "$baseIconsUrl/filter.svg";
   static const String mapPin = "$baseIconsUrl/map_pin.svg";
   static const String calories = "$baseIconsUrl/cal.svg";
+  static const String fast = "$baseIconsUrl/action_fast.svg";
+  static const String arrowLeft = "$baseIconsUrl/arrow-left.svg";
+  static const String timer = "$baseIconsUrl/timer.svg";
+  static const String location = "$baseIconsUrl/location.svg";
+  static const String favorite = "$baseIconsUrl/favorite.svg";
+  static const String coffe = "$baseIconsUrl/coffe.svg";
+  static const String location2 = "$baseIconsUrl/location2.svg";
+  static const String send2 = "$baseIconsUrl/send-2.svg";
 }

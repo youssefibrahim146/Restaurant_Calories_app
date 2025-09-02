@@ -8,4 +8,7 @@ class Routes {
   static const String emailVerification = '/EmailVerification';
   static const String resetPassword = '/Reset Password';
   static const String resetPasswordDone = '/Reset Password done';
+  static const String fastFood = '/Fast Food';
+  static const String coffeShops = '/Coffe Shops';
+  static const String restaurant = '/Restaurant';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'font_weight_helper.dart';
 
 class TextStyles {
@@ -59,5 +60,30 @@ class TextStyles {
   static final TextStyle font20SemiBold = TextStyle(
     fontSize: 20,
     fontWeight: FontWeightHelper.semiBold,
+  );
+  static final TextStyle font144SemiBold = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeightHelper.semiBold,
+    color: ColorsManager.neutral,
+  );
+  static final TextStyle font144Bold = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeightHelper.bold,
+    color: ColorsManager.maincolors,
+  );
+  static final TextStyle font144regular = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.neutral_600,
+  );
+  static final TextStyle font12regular = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.neutral_300,
+  );
+  static final TextStyle font10regular = TextStyle(
+    fontSize: 10,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.neutral_600,
   );
 }

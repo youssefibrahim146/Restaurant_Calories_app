@@ -4,6 +4,7 @@ import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 
+import '../../../../core/theming/colors.dart';
 import '../../data/models/meal.dart';
 
 class HomeList extends StatelessWidget {
@@ -56,7 +57,7 @@ class HomeList extends StatelessWidget {
                           text: TextSpan(
                             text: '${meals[index].price} ',
                             style: TextStyles.font16SemiBold.copyWith(
-                              color: const Color(0xFF378237),
+                              color:ColorsManager.primary,
                             ),
                             children: [
                               TextSpan(

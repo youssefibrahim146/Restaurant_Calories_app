@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 
 import '../helpers/constants.dart';
@@ -37,7 +38,7 @@ class SearchFilterWidget extends StatelessWidget {
               readOnly: readOnly,
               autofocus: !readOnly,
               cursorWidth: readOnly ? 0 : 1.5,
-              cursorColor: const Color(0xFF378237),
+              cursorColor: ColorsManager.primary,
               decoration: InputDecoration(
                 hintText: AppStrings.searchHere,
                 hintStyle: TextStyles.font14.copyWith(
@@ -72,7 +73,7 @@ class SearchFilterWidget extends StatelessWidget {
               shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
-              backgroundColor: WidgetStatePropertyAll(const Color(0xFF378237)),
+              backgroundColor: WidgetStatePropertyAll(ColorsManager.primary),
             ),
           ),
         ],

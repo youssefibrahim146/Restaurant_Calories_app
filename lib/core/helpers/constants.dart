@@ -59,7 +59,7 @@ class AppStrings {
   static const String enteryournewpasswordhereandmakeitdifferentfromprevious =
       "Enter your new password here ,and make it different from previous.";
   static const String passwordReset = "Password Reset!";
-  static const String passwordReset2 =
+  static const String passwordResetMessage =
       "You’ve successfully set a new password. You can now log in securely and continue where you left off.";
 
   static const String luxuryRestaurant = "Luxury Restaurant";
@@ -68,7 +68,7 @@ class AppStrings {
   static const String mailAddressHere = "Mail Address Here";
   static const String emailVerification = "Email Verification";
   static const String enterYourCodeHere = "Enter Your Code Here";
-  static const String enterthe6digitcodethatsendtoyouremailaddress =
+  static const String enterThe6digitcodethatsendtoyouremailaddress =
       "Enter the 6 digit code that send to your email address.";
   static const String enteryouremailaddressassociatedwithyouraccount =
       "Enter your email address associated with your account.";
@@ -88,8 +88,6 @@ class AppStrings {
   static const String luxury = "$baseImagesUrl/luxury.png";
   static const String fastFood = "$baseImagesUrl/fast_food.png";
   static const String coffee = "$baseImagesUrl/coffee.png";
-  static const String arrowleft = "$baseImagesUrl/arrow-left.png";
-  static const String doneAuth = "$baseImagesUrl/done_auth.png";
 
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";
@@ -103,4 +101,6 @@ class AppStrings {
   static const String filter = "$baseIconsUrl/filter.svg";
   static const String mapPin = "$baseIconsUrl/map_pin.svg";
   static const String calories = "$baseIconsUrl/cal.svg";
+  static const String arrowLeft = "$baseIconsUrl/arrow_left.svg";
+  static const String done = "$baseIconsUrl/done.svg";
 }

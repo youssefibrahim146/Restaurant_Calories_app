@@ -4,8 +4,7 @@ class Routes {
   static const String loginScreen = '/login';
   static const String signupScreen = '/signup';
   static const String homeScreen = '/home';
-  static const String forgetpassword = '/forgetpassword';
-  static const String emailVerification = '/EmailVerification';
+  static const String forgetPassword = '/forgetPassword';
+  static const String emailVerification = '/emailVerification';
   static const String resetPassword = '/Reset Password';
-  static const String resetPasswordDone = '/Reset Password done';
 }

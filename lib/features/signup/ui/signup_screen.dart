@@ -4,6 +4,7 @@ import 'package:restaurant_calorie/core/helpers/extensions.dart';
 
 import '../../../core/helpers/constants.dart';
 import '../../../core/routing/routes.dart';
+import '../../../core/theming/colors.dart';
 import '../../../core/theming/styles.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_form_field.dart';
@@ -81,7 +82,7 @@ class SignupScreen extends StatelessWidget {
                                   Checkbox(
                                     value: true,
                                     onChanged: (value) {},
-                                    activeColor: const Color(0xFF378237),
+                                    activeColor: ColorsManager.primary,
                                     checkColor: Colors.white,
                                     side: const BorderSide(
                                       color: Color(0xFFE7E7E6),
@@ -131,11 +132,9 @@ class SignupScreen extends StatelessWidget {
                                     TextSpan(
                                       text: AppStrings.login,
                                       style: TextStyles.font14.copyWith(
-                                        color: const Color(0xFF378237),
+                                        color: ColorsManager.primary,
                                         decoration: TextDecoration.underline,
-                                        decorationColor: const Color(
-                                          0xFF378237,
-                                        ),
+                                        decorationColor: ColorsManager.primary,
                                         decorationThickness: 2,
                                       ),
                                       recognizer: TapGestureRecognizer()

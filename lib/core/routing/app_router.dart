@@ -4,7 +4,6 @@ import 'package:restaurant_calorie/core/di/dependency_injection.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/forget_password_screen.dart';
-import 'package:restaurant_calorie/features/forget_password/ui/password_reset_done.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/reset_password.dart';
 import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
@@ -35,7 +34,7 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => const SignupScreen());
       case Routes.homeScreen:
         return MaterialPageRoute(builder: (context) => const HomeScreen());
-      case Routes.forgetpassword:
+      case Routes.forgetPassword:
         return MaterialPageRoute(
           builder: (context) => const ForgetPasswordScreen(),
         );
@@ -43,8 +42,6 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => EmailVerification());
       case Routes.resetPassword:
         return MaterialPageRoute(builder: (context) => ResetPassword());
-      case Routes.resetPasswordDone:
-        return MaterialPageRoute(builder: (context) => PasswordResetDone());
       default:
         return MaterialPageRoute(
           builder: (context) => unknownRoute(settings.name),

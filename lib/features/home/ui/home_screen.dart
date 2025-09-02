@@ -9,6 +9,7 @@ import 'package:restaurant_calorie/features/home/ui/widgets/home_list.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/offers_slider.dart';
 
 import '../../../core/helpers/constants.dart';
+import '../../../core/theming/colors.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -54,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   child: Icon(
                     Icons.person_outline,
-                    color: const Color(0xFF378237),
+                    color: ColorsManager.primary,
                   ),
                 ),
                 4.margin,

@@ -7,6 +7,7 @@ import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/core/widgets/heda_widget.dart';
 
+import '../../../core/theming/colors.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/auth_header.dart';
 
@@ -74,7 +75,7 @@ class LoginScreen extends StatelessWidget {
                                   Checkbox(
                                     value: true,
                                     onChanged: (value) {},
-                                    activeColor: const Color(0xFF378237),
+                                    activeColor: ColorsManager.primary,
                                     checkColor: Colors.white,
                                     side: const BorderSide(
                                       color: Color(0xFFE7E7E6),
@@ -90,7 +91,7 @@ class LoginScreen extends StatelessWidget {
                                   const Spacer(),
                                   TextButton(
                                     onPressed: () {
-                                      context.pushNamed(Routes.forgetpassword);
+                                      context.pushNamed(Routes.forgetPassword);
                                     },
                                     child: Text(
                                       AppStrings.forgotPassword,
@@ -125,11 +126,9 @@ class LoginScreen extends StatelessWidget {
                                     TextSpan(
                                       text: AppStrings.signUp,
                                       style: TextStyles.font14.copyWith(
-                                        color: const Color(0xFF378237),
+                                        color: ColorsManager.primary,
                                         decoration: TextDecoration.underline,
-                                        decorationColor: const Color(
-                                          0xFF378237,
-                                        ),
+                                        decorationColor: ColorsManager.primary,
                                         decorationThickness: 2,
                                       ),
                                       recognizer: TapGestureRecognizer()

@@ -2,11 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 
 class RestaurantDetails extends StatelessWidget {
-  const RestaurantDetails({super.key});
+  final String locationDetails;
+  final String restaurantName;
+  final int reviewsCount;
+  final String time;
+  final String distance;
+
+  const RestaurantDetails({
+    super.key,
+    required this.locationDetails,
+    required this.restaurantName,
+    required this.reviewsCount,
+    required this.time,
+    required this.distance,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,11 +27,11 @@ class RestaurantDetails extends StatelessWidget {
       children: [
         Row(
           children: [
-            SvgPicture.asset(AppStrings.location2),
-            3.margin,
+            SvgPicture.asset(AppStrings.location),
+            4.margin,
             Text(
-              'location details',
-              style: TextStyles.font144regular.copyWith(fontSize: 12),
+              locationDetails,
+              style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
             ),
           ],
         ),
@@ -28,49 +40,44 @@ class RestaurantDetails extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'MacDonald s',
-              style: TextStyles.font144SemiBold.copyWith(fontSize: 18),
+              restaurantName,
+              style: TextStyles.font18SemiBold.copyWith(
+                color: const Color(0xFF0F2410),
+              ),
             ),
-            SvgPicture.asset(AppStrings.send2),
+            SvgPicture.asset(AppStrings.send),
           ],
         ),
+        6.margin,
         Row(
           children: [
-            Row(
-              children: List.generate(
-                5,
-                (index) => const Icon(
-                  Icons.star,
-                  size: 14,
-                  color: ColorsManager.secondaryyellow,
-                ),
-              ),
+            ...List.generate(
+              5,
+              (index) =>
+                  const Icon(Icons.star, size: 14, color: Color(0xFFE5E100)),
             ),
             7.margin,
-            Text("('40' Reviews)", style: TextStyles.font12regular),
+            Text(
+              "($reviewsCount Reviews)",
+              style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
+            ),
           ],
         ),
-
+        2.margin,
         Row(
           children: [
-            Row(
-              children: [
-                SvgPicture.asset(AppStrings.timer),
-
-                3.margin,
-                Text('00h:35m:40s', style: TextStyles.font12regular),
-              ],
+            SvgPicture.asset(AppStrings.timer),
+            4.margin,
+            Text(
+              time,
+              style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
             ),
-            const SizedBox(width: 50),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                children: [
-                  SvgPicture.asset(AppStrings.location),
-                  4.margin,
-                  Text('1.5 Km away', style: TextStyles.font12regular),
-                ],
-              ),
+            40.margin,
+            SvgPicture.asset(AppStrings.mapPinGray),
+            4.margin,
+            Text(
+              distance,
+              style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
             ),
           ],
         ),

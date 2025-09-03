@@ -6,9 +6,7 @@ class Routes {
   static const String homeScreen = '/home';
   static const String forgetPassword = '/forgetPassword';
   static const String emailVerification = '/emailVerification';
-  static const String resetPassword = '/Reset Password';
-  static const String resetPasswordDone = '/Reset Password done';
-  static const String fastFood = '/Fast Food';
-  static const String coffeShops = '/Coffe Shops';
-  static const String restaurant = '/Restaurant';
+  static const String resetPassword = '/resetPassword';
+  static const String restaurants = '/restaurants';
+  static const String restaurantDetails = '/restaurantDetails';
 }

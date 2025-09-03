@@ -14,7 +14,11 @@ class ResturantCart extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Image.asset(AppStrings.restuarant, fit: BoxFit.cover, width: 370),
+        Image.asset(
+          'assets/images/download.jpeg',
+          fit: BoxFit.cover,
+          width: 370,
+        ),
       ],
     );
   }

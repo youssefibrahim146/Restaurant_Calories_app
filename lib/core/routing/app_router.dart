@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/di/dependency_injection.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
-import 'package:restaurant_calorie/features/coffe_shop/ui/coffe_shops_scraan.dart';
-import 'package:restaurant_calorie/features/fast_food/ui/fast_food_screen.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/forget_password_screen.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/reset_password.dart';
 import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
-import 'package:restaurant_calorie/features/restaurant/ui/restaurant_screen.dart';
+import 'package:restaurant_calorie/features/restaurant/ui/restaurant_details_screen.dart';
 import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 
 import '../../features/login/ui/login_screen.dart';
 import '../../features/onboarding/ui/onboarding_screen.dart';
+import '../../features/restaurants/ui/restaurants_screen.dart';
 import '../../features/splash/ui/splash_screen.dart';
+import '../../mock_data/restaurant.dart';
 
 class AppRouter {
   Route? generateRoute(RouteSettings settings) {
@@ -45,14 +45,16 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => EmailVerification());
       case Routes.resetPassword:
         return MaterialPageRoute(builder: (context) => ResetPassword());
-      case Routes.resetPasswordDone:
-        return MaterialPageRoute(builder: (context) => PasswordResetDone());
-      case Routes.fastFood:
-        return MaterialPageRoute(builder: (context) => FastFoodScreen());
-      case Routes.coffeShops:
-        return MaterialPageRoute(builder: (context) => CoffeShopsScraan());
-      case Routes.restaurant:
-        return MaterialPageRoute(builder: (context) => RestaurantScreen());
+      case Routes.restaurants:
+        return MaterialPageRoute(
+          builder: (context) =>
+              RestaurantsScreen(type: arguments as RestaurantType),
+        );
+      case Routes.restaurantDetails:
+        return MaterialPageRoute(
+          builder: (context) =>
+              RestaurantDetailsScreen(restaurant: arguments as Restaurant),
+        );
       default:
         return MaterialPageRoute(
           builder: (context) => unknownRoute(settings.name),

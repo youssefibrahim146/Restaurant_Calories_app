@@ -14,7 +14,12 @@ class ResetPassword extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppStrings.resetPassword, style: TextStyles.font20SemiBold),
+        title: Text(
+          AppStrings.resetPassword,
+          style: TextStyles.font20SemiBold.copyWith(
+            color: const Color(0xFF101010),
+          ),
+        ),
         centerTitle: true,
         leading: InkWell(
           onTap: () {

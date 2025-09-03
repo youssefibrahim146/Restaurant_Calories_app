@@ -7,13 +7,16 @@ import 'package:restaurant_calorie/features/forget_password/ui/forget_password_s
 import 'package:restaurant_calorie/features/forget_password/ui/reset_password.dart';
 import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
-import 'package:restaurant_calorie/features/restaurant/ui/restaurant_details_screen.dart';
 import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 
 import '../../features/login/ui/login_screen.dart';
+import '../../features/meal_details/ui/meal_details_screen.dart';
+import '../../features/meals/ui/meals_screen.dart';
 import '../../features/onboarding/ui/onboarding_screen.dart';
+import '../../features/restaurant_details/ui/restaurant_details_screen.dart';
 import '../../features/restaurants/ui/restaurants_screen.dart';
 import '../../features/splash/ui/splash_screen.dart';
+import '../../mock_data/meal.dart';
 import '../../mock_data/restaurant.dart';
 
 class AppRouter {
@@ -54,6 +57,16 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (context) =>
               RestaurantDetailsScreen(restaurant: arguments as Restaurant),
+        );
+      case Routes.mealsScreen:
+        return MaterialPageRoute(
+          builder: (context) => MealsScreen(
+            meals: arguments as (List<Meal>, String, RestaurantType?),
+          ),
+        );
+      case Routes.mealDetailsScreen:
+        return MaterialPageRoute(
+          builder: (context) => MealDetailsScreen(meal: arguments as Meal),
         );
       default:
         return MaterialPageRoute(

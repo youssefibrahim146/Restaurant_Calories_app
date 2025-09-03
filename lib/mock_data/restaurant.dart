@@ -29,12 +29,26 @@ class Restaurant {
 
 List<Meal> generateMeals(Restaurant restaurant) {
   return List.generate(
-    5,
+    8,
     (index) => Meal(
-      imageUrl: 'assets/images/pizza.jpg',
+      imageUrl: index == 0
+          ? 'assets/images/pizza.jpg'
+          : index == 1
+          ? 'assets/images/meat.jpg'
+          : index == 2
+          ? 'assets/images/meal1.jpg'
+          : index == 3
+          ? 'assets/images/meal2.jpg'
+          : index == 4
+          ? 'assets/images/meal3.jpg'
+          : index == 5
+          ? 'assets/images/meal4.jpg'
+          : index == 6
+          ? 'assets/images/meal5.jpg'
+          : 'assets/images/meal6.jpg',
       name: 'Classic Veggie Pizza',
-      price: 10,
-      kilometers: 1.5,
+      price: index % 2 == 0 ? 100 : 350,
+      kilometers: index % 2 == 0 ? 2.9 : 1.5,
       restaurant: restaurant,
       ingredients: MealIngredients(
         calories: 650,
@@ -51,10 +65,26 @@ List<Meal> generateMeals(Restaurant restaurant) {
   );
 }
 
-final List<Restaurant> fastFood = List.generate(10, (index) {
+final List<Restaurant> fastFood = List.generate(5, (index) {
   final restaurant = Restaurant(
-    imageUrl: 'assets/images/download.jpeg',
-    name: 'MacDonald\'s',
+    imageUrl: index == 0
+        ? 'assets/images/mcdonald.jpg'
+        : index == 1
+        ? 'assets/images/burger_king.jpg'
+        : index == 2
+        ? 'assets/images/hardees.jpg'
+        : index == 3
+        ? 'assets/images/kfc.jpg'
+        : 'assets/images/domino.png',
+    name: index == 0
+        ? 'MacDonald\'s'
+        : index == 1
+        ? 'Burger King'
+        : index == 2
+        ? 'Hardee\'s'
+        : index == 3
+        ? 'KFC'
+        : 'Domino',
     locationDetails: 'locationDetails',
     time: '00h:35m:40s',
     distance: '1.5 Km away',
@@ -76,10 +106,26 @@ final List<Restaurant> fastFood = List.generate(10, (index) {
   );
 });
 
-final List<Restaurant> coffeeShops = List.generate(10, (index) {
+final List<Restaurant> coffeeShops = List.generate(5, (index) {
   final restaurant = Restaurant(
-    imageUrl: 'assets/images/starbucks.jpg',
-    name: 'Starbucks',
+    imageUrl: index == 0
+        ? 'assets/images/starbucks.jpg'
+        : index == 1
+        ? 'assets/images/caribou.jpg'
+        : index == 2
+        ? 'assets/images/the coffee bean.jpg'
+        : index == 3
+        ? 'assets/images/krispy_kreme.jpg'
+        : 'assets/images/dunkin.jpg',
+    name: index == 0
+        ? 'Starbucks'
+        : index == 1
+        ? 'Caribou'
+        : index == 2
+        ? 'The Coffee Bean & Tea Leaf'
+        : index == 3
+        ? 'Krispy Kreme'
+        : 'Dunkin',
     locationDetails: 'locationDetails',
     time: '00h:35m:40s',
     distance: '1.5 Km away',

@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/search_filter_widget.dart';
-import 'package:restaurant_calorie/features/home/data/models/meal.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/categories_list.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/home_list.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/offers_slider.dart';
 
 import '../../../core/helpers/constants.dart';
 import '../../../core/theming/colors.dart';
+import '../../../mock_data/meal.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final shuffledMeals = List.of(allMeals)..shuffle();
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -81,7 +83,12 @@ class HomeScreen extends StatelessWidget {
               children: [
                 Text(AppStrings.trendyMeals, style: TextStyles.font18SemiBold),
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.pushNamed(
+                      Routes.mealsScreen,
+                      arguments: (allMeals, AppStrings.trendyMeals, null),
+                    );
+                  },
                   child: Text(
                     AppStrings.seeAll,
                     style: TextStyles.font12.copyWith(
@@ -92,14 +99,19 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             12.margin,
-            HomeList(meals: meals),
+            HomeList(meals: allMeals.take(5).toList()),
             16.margin,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(AppStrings.nearby, style: TextStyles.font18SemiBold),
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.pushNamed(
+                      Routes.mealsScreen,
+                      arguments: (allMeals, AppStrings.nearby, null),
+                    );
+                  },
                   child: Text(
                     AppStrings.seeAll,
                     style: TextStyles.font12.copyWith(
@@ -110,14 +122,19 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             12.margin,
-            HomeList(meals: meals),
+            HomeList(meals: allMeals.reversed.take(5).toList()),
             16.margin,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(AppStrings.lastOrders, style: TextStyles.font18SemiBold),
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.pushNamed(
+                      Routes.mealsScreen,
+                      arguments: (allMeals, AppStrings.lastOrders, null),
+                    );
+                  },
                   child: Text(
                     AppStrings.seeAll,
                     style: TextStyles.font12.copyWith(
@@ -128,7 +145,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             12.margin,
-            HomeList(meals: meals),
+            HomeList(meals: shuffledMeals.take(5).toList()),
           ],
         ),
       ),

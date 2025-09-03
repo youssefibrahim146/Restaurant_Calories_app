@@ -69,10 +69,13 @@ class RestaurantItem extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            restaurant.name,
-                            style: TextStyles.font14SemiBold.copyWith(
-                              color: const Color(0xFF252725),
+                          Expanded(
+                            child: Text(
+                              restaurant.name,
+                              style: TextStyles.font14SemiBold.copyWith(
+                                color: const Color(0xFF252725),
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           Text(
@@ -124,10 +127,13 @@ class RestaurantItem extends StatelessWidget {
                             ),
                           ),
                           7.margin,
-                          Text(
-                            "(${restaurant.reviews} Reviews)",
-                            style: TextStyles.font12.copyWith(
-                              color: const Color(0xFFAFB2AE),
+                          Expanded(
+                            child: Text(
+                              "(${restaurant.reviews} Reviews)",
+                              style: TextStyles.font12.copyWith(
+                                color: const Color(0xFFAFB2AE),
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],

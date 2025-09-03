@@ -6,7 +6,6 @@ import 'package:restaurant_calorie/features/coffe_shop/ui/coffe_shops_scraan.dar
 import 'package:restaurant_calorie/features/fast_food/ui/fast_food_screen.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/forget_password_screen.dart';
-import 'package:restaurant_calorie/features/forget_password/ui/password_reset_done.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/reset_password.dart';
 import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
@@ -38,7 +37,7 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => const SignupScreen());
       case Routes.homeScreen:
         return MaterialPageRoute(builder: (context) => const HomeScreen());
-      case Routes.forgetpassword:
+      case Routes.forgetPassword:
         return MaterialPageRoute(
           builder: (context) => const ForgetPasswordScreen(),
         );

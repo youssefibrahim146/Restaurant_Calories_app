@@ -1,5 +1,11 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
+
+import '../theming/styles.dart';
+import '../widgets/app_button.dart';
+import '../widgets/app_dialog.dart';
 
 extension Navigation on BuildContext {
   Future<dynamic> pushNamed(String routeName, {Object? arguments}) {
@@ -65,101 +71,80 @@ extension Space on num {
   }
 }
 
-// extension DialogExtension on BuildContext {
-//   void showCustomDialog({
-//     required String title,
-//     required String message,
-//     required DialogType dialogType,
-//     required String btnOkText,
-//     VoidCallback? btnOkOnPress,
-//   }) {
-//     AwesomeDialog(
-//       context: this,
-//       dialogBackgroundColor: Colors.white,
-//       dialogType: dialogType,
-//       animType: AnimType.scale,
-//       title: title,
-//       dismissOnTouchOutside: false,
-//       titleTextStyle: dialogType == DialogType.error
-//           ? TextStyles.font18RedMedium
-//           : TextStyles.font18DarkBlueSemiBold,
-//       desc: message,
-//       btnOkText: btnOkText,
-//       btnOkOnPress: btnOkOnPress ?? () {},
-//       btnOkColor: ColorsManager.darkBlueColor,
-//     ).show();
-//   }
-//
-//   void showLoadingDialog() {
-//     showDialog(
-//       context: this,
-//       barrierDismissible: false,
-//       builder: (_) => Center(
-//         child: Container(
-//           width: 60,
-//           height: 60,
-//           padding: const EdgeInsets.all(12),
-//           decoration: BoxDecoration(
-//             color: Colors.white,
-//             borderRadius: BorderRadius.circular(10),
-//           ),
-//           child: const CircularProgressIndicator(
-//             color: ColorsManager.darkBlueColor,
-//             strokeWidth: 4,
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   void showAppDialog({
-//     String? icon,
-//     required String title,
-//     required String message,
-//     required String confirmText,
-//     required VoidCallback onConfirmTap,
-//     Color backgroundColor = Colors.red,
-//     bool showCancelButton = true,
-//   }) {
-//     showDialog(
-//       context: this,
-//       barrierDismissible: false,
-//       builder: (_) => Dialog(
-//         backgroundColor: Colors.transparent,
-//         insetPadding: EdgeInsets.zero,
-//         child: AppDialog(
-//           icon: icon ?? '',
-//           title: title,
-//           message: message,
-//           strokeColor: backgroundColor,
-//           confirmButton: AppButton(
-//             buttonText: confirmText,
-//             onPressed: onConfirmTap,
-//             buttonHeight: 20,
-//             buttonWidth: 140,
-//             backgroundColor: backgroundColor,
-//             textStyle: TextStyles.fonts16GreySemiBold.copyWith(
-//               color: Colors.white,
-//             ),
-//           ),
-//           cancelButton: showCancelButton
-//               ? AppButton(
-//                   buttonText: 'Cancel',
-//                   onPressed: () {
-//                     pop();
-//                   },
-//                   buttonHeight: 20,
-//                   buttonWidth: 140,
-//                   backgroundColor: Colors.white,
-//                   borderColor: ColorsManager.greyTextColor,
-//                   textStyle: TextStyles.fonts16GreySemiBold,
-//                 )
-//               : null,
-//         ),
-//       ),
-//     );
-//   }
-// }
+extension DialogExtension on BuildContext {
+  void showCustomDialog({
+    required String title,
+    required String message,
+    required DialogType dialogType,
+    required String btnOkText,
+    VoidCallback? btnOkOnPress,
+  }) {
+    AwesomeDialog(
+      context: this,
+      dialogBackgroundColor: Colors.white,
+      dialogType: dialogType,
+      animType: AnimType.scale,
+      title: title,
+      dismissOnTouchOutside: false,
+      titleTextStyle: dialogType == DialogType.error
+          ? TextStyles.font18SemiBold.copyWith(color: Colors.red)
+          : TextStyles.font18SemiBold.copyWith(color: ColorsManager.primary),
+      desc: message,
+      btnOkText: btnOkText,
+      btnOkOnPress: btnOkOnPress ?? () {},
+      btnOkColor: ColorsManager.primary,
+    ).show();
+  }
+
+  void showAppDialog({
+    String? icon,
+    required String title,
+    required String message,
+    String? confirmText,
+    required VoidCallback onConfirmTap,
+    Color backgroundColor = Colors.white,
+    bool showButtons = false,
+  }) {
+    showDialog(
+      context: this,
+      barrierDismissible: false,
+      builder: (_) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.zero,
+        child: AppDialog(
+          icon: icon ?? '',
+          title: title,
+          message: message,
+          confirmButton: showButtons
+              ? AppButton(
+                  buttonText: confirmText!,
+                  onPressed: onConfirmTap,
+                  buttonHeight: 20,
+                  buttonWidth: 140,
+                  backgroundColor: backgroundColor,
+                )
+              : null,
+          cancelButton: showButtons
+              ? AppButton(
+                  buttonText: 'Cancel',
+                  onPressed: () {
+                    pop();
+                  },
+                  buttonHeight: 20,
+                  buttonWidth: 140,
+                  backgroundColor: Colors.white,
+                  borderColor: ColorsManager.gray,
+                  textStyle: TextStyles.font16SemiBold.copyWith(
+                    color: ColorsManager.primary,
+                  ),
+                )
+              : null,
+          onClose: onConfirmTap,
+        ),
+      ),
+    );
+  }
+}
 
 extension FileExtension on File {
   bool get isImageFile {

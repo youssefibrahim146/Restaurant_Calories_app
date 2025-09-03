@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 
+import '../theming/colors.dart';
 import '../theming/styles.dart';
 
 class AppButton extends StatelessWidget {
@@ -24,7 +25,7 @@ class AppButton extends StatelessWidget {
     this.buttonHeight = 36,
     this.isRightIcon = true,
     this.buttonWidth = double.infinity,
-    this.backgroundColor = const Color(0xFF378237),
+    this.backgroundColor = ColorsManager.primary,
     required this.buttonText,
     required this.onPressed,
   });

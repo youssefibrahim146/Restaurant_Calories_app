@@ -4,6 +4,7 @@ import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 
 import '../helpers/app_regex.dart';
+import '../theming/colors.dart';
 
 class AppTextFormField extends StatefulWidget {
   final String? icon;
@@ -46,7 +47,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      cursorColor: const Color(0xFF378237),
+      cursorColor:  ColorsManager.primary,
       controller: widget.controller,
       validator: widget.isPasswordField
           ? (text) {

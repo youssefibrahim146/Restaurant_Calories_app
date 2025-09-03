@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
@@ -14,7 +15,6 @@ class ForgetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white12,
         title: Text(
           AppStrings.forgotPassword2,
           style: TextStyles.font20SemiBold,
@@ -24,51 +24,45 @@ class ForgetPasswordScreen extends StatelessWidget {
           onTap: () {
             Navigator.pop(context);
           },
-          child: Image.asset(AppStrings.arrowleft),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: SvgPicture.asset(AppStrings.arrowLeft),
+          ),
         ),
       ),
-      body: SingleChildScrollView(
-        child: Center(
-          child: Column(
-            children: [
-              SizedBox(height: 180),
-              Text(
-                AppStrings.mailAddressHere,
-                style: TextStyles.font20SemiBold,
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              AppStrings.mailAddressHere,
+              style: TextStyles.font20SemiBold,
+            ),
+            6.margin,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 30),
+              child: Text(
+                textAlign: TextAlign.center,
+                AppStrings.enteryouremailaddressassociatedwithyouraccount,
+                style: TextStyles.font14.copyWith(color: ColorsManager.gray),
               ),
-              SizedBox(height: 10),
-              Padding(
-                padding: const EdgeInsets.only(right: 40, left: 60),
-                child: Text(
-                  textAlign: TextAlign.center,
-                  AppStrings.enteryouremailaddressassociatedwithyouraccount,
-                  style: TextStyles.font14.copyWith(color: ColorsManager.gray),
-                ),
-              ),
-              SizedBox(height: 20),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 30),
-                child: AppTextFormField(
-                  hintText: AppStrings.enterEmail,
-                  icon: AppStrings.email,
-                ),
-              ),
-              SizedBox(height: 150),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: AppButton(
-                    buttonText: AppStrings.next,
-                    onPressed: () {
-                      context.pushNamed(Routes.emailVerification);
-                    },
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+            16.margin,
+            AppTextFormField(
+              hintText: AppStrings.enterEmail,
+              icon: AppStrings.email,
+            ),
+            180.margin,
+            AppButton(
+              buttonText: AppStrings.next,
+              buttonWidth: MediaQuery.of(context).size.width,
+              onPressed: () {
+                context.pushNamed(Routes.emailVerification);
+              },
+            ),
+          ],
         ),
       ),
     );

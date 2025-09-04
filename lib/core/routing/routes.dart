@@ -3,6 +3,7 @@ class Routes {
   static const String onboardingScreen = '/onboarding';
   static const String loginScreen = '/login';
   static const String signupScreen = '/signup';
+  static const String mainScreens = '/mainScreens';
   static const String homeScreen = '/home';
   static const String forgetPassword = '/forgetPassword';
   static const String emailVerification = '/emailVerification';

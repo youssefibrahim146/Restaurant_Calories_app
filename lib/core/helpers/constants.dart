@@ -119,4 +119,14 @@ class AppStrings {
   static const String magicPen = "$baseIconsUrl/magic_pen.svg";
   static const String noNotifications = "$baseIconsUrl/no_notifications.svg";
   static const String settingIcon = "$baseIconsUrl/setting.svg";
+  static const String homeIcon = "$baseIconsUrl/home.svg";
+  static const String homeSelectedIcon = "$baseIconsUrl/home_selected.svg";
+  static const String matchIcon = "$baseIconsUrl/match.svg";
+  static const String matchSelectedIcon = "$baseIconsUrl/match_selected.svg";
+  static const String nearbyIcon = "$baseIconsUrl/nearby.svg";
+  static const String nearbySelectedIcon = "$baseIconsUrl/nearby_selected.svg";
+  static const String communityIcon = "$baseIconsUrl/community.svg";
+  static const String communitySelectedIcon = "$baseIconsUrl/community_selected.svg";
+  static const String profileIcon = "$baseIconsUrl/profile.svg";
+  static const String profileSelectedIcon = "$baseIconsUrl/profile_selected.svg";
 }

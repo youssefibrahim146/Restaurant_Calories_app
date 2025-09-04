@@ -111,7 +111,7 @@ class LoginScreen extends StatelessWidget {
                               AppButton(
                                 buttonText: AppStrings.login,
                                 onPressed: () => context.pushReplacementNamed(
-                                  Routes.homeScreen,
+                                  Routes.mainScreens,
                                 ),
                                 buttonWidth: MediaQuery.of(context).size.width,
                               ),

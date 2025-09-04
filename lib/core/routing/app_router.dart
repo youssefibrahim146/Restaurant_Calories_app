@@ -6,14 +6,20 @@ import 'package:restaurant_calorie/features/forget_password/ui/email_verificatio
 import 'package:restaurant_calorie/features/forget_password/ui/forget_password_screen.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/reset_password.dart';
 import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
+import 'package:restaurant_calorie/features/main/logic/bottom_navigation_cubit.dart';
+import 'package:restaurant_calorie/features/nearby/ui/nearby_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
 import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 
+import '../../features/community/ui/community_screen.dart';
 import '../../features/login/ui/login_screen.dart';
+import '../../features/main/ui/main_screens.dart';
+import '../../features/match/ui/match_screen.dart';
 import '../../features/meal_details/ui/meal_details_screen.dart';
 import '../../features/meals/ui/meals_screen.dart';
 import '../../features/notifications/ui/notifications_screen.dart';
 import '../../features/onboarding/ui/onboarding_screen.dart';
+import '../../features/profile/ui/profile_screen.dart';
 import '../../features/restaurant_details/ui/restaurant_details_screen.dart';
 import '../../features/restaurants/ui/restaurants_screen.dart';
 import '../../features/reviews/ui/reviews_screen.dart';
@@ -41,8 +47,21 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => const LoginScreen());
       case Routes.signupScreen:
         return MaterialPageRoute(builder: (context) => const SignupScreen());
-      case Routes.homeScreen:
-        return MaterialPageRoute(builder: (context) => const HomeScreen());
+      case Routes.mainScreens:
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider(
+            create: (context) => getIt<BottomNavigationCubit>(),
+            child: const MainScreens(
+              screens: [
+                HomeScreen(),
+                MatchScreen(),
+                NearbyScreen(),
+                CommunityScreen(),
+                ProfileScreen(),
+              ],
+            ),
+          ),
+        );
       case Routes.forgetPassword:
         return MaterialPageRoute(
           builder: (context) => const ForgetPasswordScreen(),

@@ -13,6 +13,7 @@ class AppStrings {
   static const String developedBy = "Developed By";
   static const String heda = " HEDA ";
   static const String team = "team";
+  static const String submitreview = "Submit review";
   static const String firstOnboardingTitle = "Meal Match";
   static const String firstOnboardingSubTitle = "Find Your Perfect Bite";
   static const String firstOnboardingBody =
@@ -55,6 +56,10 @@ class AppStrings {
   static const String verify = "Verify";
   static const String reset = "Reset";
   static const String reviews = "Reviews";
+  static const String notifications = "Notifications";
+  static const String today = "Today";
+  static const String reviews1 = "Reviews";
+  static const String thisweek = "This week";
   static const String macDonaldsMeals = "MacDonald’s Meals";
   static const String resetPassword = "Reset Password";
   static const String generateNewPassword = "Generate New Password";
@@ -97,6 +102,8 @@ class AppStrings {
   static const String doneAuth = "$baseImagesUrl/done_auth.png";
   static const String defultImage = "$baseImagesUrl/download.jpeg";
   static const String restuarant = "$baseImagesUrl/Frame 99.png";
+  static const String notificationss =
+      "$baseImagesUrl/famicons_notifications-off-circle-outline.png";
 
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";
@@ -118,4 +125,7 @@ class AppStrings {
   static const String coffe = "$baseIconsUrl/coffe.svg";
   static const String location2 = "$baseIconsUrl/location2.svg";
   static const String send2 = "$baseIconsUrl/send-2.svg";
+  static const String setting = "$baseIconsUrl/setting-2.svg";
+  static const String ellipse = "$baseIconsUrl/Ellipse 9.svg";
+  static const String review = "$baseIconsUrl/magicpen.svg";
 }

@@ -8,7 +8,7 @@ import 'package:restaurant_calorie/features/home/data/models/meal.dart';
 import 'package:restaurant_calorie/features/restaurant/ui/widgets/restaurant_details.dart';
 import 'package:restaurant_calorie/features/restaurant/ui/widgets/restaurant_list.dart';
 import 'package:restaurant_calorie/features/restaurant/ui/widgets/resturant_slider.dart';
-import 'package:restaurant_calorie/features/restaurant/ui/widgets/review_section.dart';
+import 'package:restaurant_calorie/core/widgets/review_section.dart';
 
 class RestaurantScreen extends StatelessWidget {
   const RestaurantScreen({super.key});

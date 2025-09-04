@@ -86,4 +86,8 @@ class TextStyles {
     fontWeight: FontWeightHelper.regular,
     color: ColorsManager.neutral_600,
   );
+  static final TextStyle font16Medium = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeightHelper.medium,
+  );
 }

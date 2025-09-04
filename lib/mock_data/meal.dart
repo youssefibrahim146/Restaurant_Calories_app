@@ -23,3 +23,13 @@ class Meal {
     required this.kilometers,
   });
 }
+
+final List<Meal> allMeals = [
+  ...fastFood.expand((r) => r.meals),
+  ...luxury.expand((r) => r.meals),
+  ...coffeeShops.expand((r) => r.meals),
+];
+
+final List<Meal> fastFoodMeals = fastFood.expand((r) => r.meals).toList();
+final List<Meal> luxuryMeals = luxury.expand((r) => r.meals).toList();
+final List<Meal> coffeeMeals = coffeeShops.expand((r) => r.meals).toList();

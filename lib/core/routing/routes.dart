@@ -9,4 +9,6 @@ class Routes {
   static const String resetPassword = '/resetPassword';
   static const String restaurants = '/restaurants';
   static const String restaurantDetails = '/restaurantDetails';
+  static const String mealsScreen = '/mealsScreen';
+  static const String mealDetailsScreen = '/mealDetailsScreen';
 }

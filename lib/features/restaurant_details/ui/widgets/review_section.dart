@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-import 'package:restaurant_calorie/core/theming/colors.dart';
-import 'package:restaurant_calorie/core/theming/styles.dart';
-import 'package:restaurant_calorie/features/restaurant/ui/widgets/review_item.dart';
+import 'package:restaurant_calorie/features/restaurant_details/ui/widgets/review_item.dart';
 
 class ReviewsSection extends StatelessWidget {
   const ReviewsSection({super.key});

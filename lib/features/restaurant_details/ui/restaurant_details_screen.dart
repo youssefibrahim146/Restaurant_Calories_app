@@ -4,10 +4,11 @@ import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
-import 'package:restaurant_calorie/features/restaurant/ui/widgets/meal_list.dart';
-import 'package:restaurant_calorie/features/restaurant/ui/widgets/restaurant_details.dart';
-import 'package:restaurant_calorie/features/restaurant/ui/widgets/review_section.dart';
+import 'package:restaurant_calorie/features/restaurant_details/ui/widgets/review_section.dart';
+import 'package:restaurant_calorie/features/restaurant_details/ui/widgets/meal_list.dart';
+import 'package:restaurant_calorie/features/restaurant_details/ui/widgets/restaurant_details.dart';
 
+import '../../../core/routing/routes.dart';
 import '../../../mock_data/restaurant.dart';
 
 class RestaurantDetailsScreen extends StatelessWidget {
@@ -28,7 +29,7 @@ class RestaurantDetailsScreen extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: Image.asset(
-              'assets/images/Frame 99.png',
+              restaurant.imageUrl,
               fit: BoxFit.cover,
               width: double.infinity,
               height: 150,
@@ -54,7 +55,12 @@ class RestaurantDetailsScreen extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () {
+                  context.pushNamed(
+                    Routes.mealsScreen,
+                    arguments: (restaurant.meals, restaurant.name, restaurant.type),
+                  );
+                },
                 child: Text(
                   AppStrings.seeAll,
                   style: TextStyles.font12.copyWith(
@@ -65,7 +71,7 @@ class RestaurantDetailsScreen extends StatelessWidget {
             ],
           ),
           4.margin,
-          MealList(meals: restaurant.meals),
+          MealList(meals: restaurant.meals.take(5).toList()),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

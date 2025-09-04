@@ -62,7 +62,6 @@ class AppStrings {
   static const String passwordReset = "Password Reset!";
   static const String passwordResetMessage =
       "You’ve successfully set a new password. You can now log in securely and continue where you left off.";
-
   static const String luxuryRestaurant = "Luxury Restaurant";
   static const String fastFood = "Fast Food";
   static const String fastFoodRestaurant = "Fast food Restaurant";
@@ -74,6 +73,8 @@ class AppStrings {
       "Enter the 6 digit code that send to your email address.";
   static const String enteryouremailaddressassociatedwithyouraccount =
       "Enter your email address associated with your account.";
+  static const String mealDetails = "Meal details";
+  static const String ingredients = "Ingredients";
 
   static String helloUser(String name) => "Hello $name";
 
@@ -113,4 +114,7 @@ class AppStrings {
   static const String done = "$baseIconsUrl/done.svg";
   static const String coffee = "$baseIconsUrl/coffee.svg";
   static const String hamburger = "$baseIconsUrl/hamburger.svg";
+  static const String caloriesBorder = "$baseIconsUrl/calories_border.svg";
+  static const String heart = "$baseIconsUrl/heart.svg";
+  static const String profileTick = "$baseIconsUrl/profile_tick.svg";
 }

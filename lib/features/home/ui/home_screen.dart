@@ -39,10 +39,14 @@ class HomeScreen extends StatelessWidget {
                   color: const Color(0xFF6D6F6B),
                 ),
                 const Spacer(),
-                Icon(
-                  Icons.notifications_none,
-                  size: 24,
-                  color: const Color(0xFF6D6F6B),
+                IconButton(
+                  onPressed: () =>
+                      context.pushNamed(Routes.notificationsScreen),
+                  icon: Icon(
+                    Icons.notifications_none,
+                    size: 24,
+                    color: const Color(0xFF6D6F6B),
+                  ),
                 ),
               ],
             ),

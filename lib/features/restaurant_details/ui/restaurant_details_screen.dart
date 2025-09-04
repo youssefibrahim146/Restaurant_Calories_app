@@ -4,7 +4,7 @@ import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
-import 'package:restaurant_calorie/features/restaurant_details/ui/widgets/review_section.dart';
+import 'package:restaurant_calorie/core/widgets/review_section.dart';
 import 'package:restaurant_calorie/features/restaurant_details/ui/widgets/meal_list.dart';
 import 'package:restaurant_calorie/features/restaurant_details/ui/widgets/restaurant_details.dart';
 
@@ -82,7 +82,7 @@ class RestaurantDetailsScreen extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () => context.pushNamed(Routes.reviewsScreen),
                 child: Text(
                   AppStrings.seeAll,
                   style: TextStyles.font12.copyWith(

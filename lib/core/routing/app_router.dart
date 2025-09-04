@@ -12,10 +12,13 @@ import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 import '../../features/login/ui/login_screen.dart';
 import '../../features/meal_details/ui/meal_details_screen.dart';
 import '../../features/meals/ui/meals_screen.dart';
+import '../../features/notifications/ui/notifications_screen.dart';
 import '../../features/onboarding/ui/onboarding_screen.dart';
 import '../../features/restaurant_details/ui/restaurant_details_screen.dart';
 import '../../features/restaurants/ui/restaurants_screen.dart';
+import '../../features/reviews/ui/reviews_screen.dart';
 import '../../features/splash/ui/splash_screen.dart';
+import '../../features/submit_review/ui/submit_review_screen.dart';
 import '../../mock_data/meal.dart';
 import '../../mock_data/restaurant.dart';
 
@@ -68,6 +71,12 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (context) => MealDetailsScreen(meal: arguments as Meal),
         );
+      case Routes.notificationsScreen:
+        return MaterialPageRoute(builder: (context) => NotificationsScreen());
+      case Routes.reviewsScreen:
+        return MaterialPageRoute(builder: (context) => ReviewsScreen());
+      case Routes.submitReviewsScreen:
+        return MaterialPageRoute(builder: (context) => SubmitReviewScreen());
       default:
         return MaterialPageRoute(
           builder: (context) => unknownRoute(settings.name),

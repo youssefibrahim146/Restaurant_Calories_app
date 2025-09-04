@@ -75,8 +75,7 @@ class AppStrings {
       "Enter your email address associated with your account.";
   static const String mealDetails = "Meal details";
   static const String ingredients = "Ingredients";
-
-  static String helloUser(String name) => "Hello $name";
+  static const String notifications = "Notifications";
 
   /// Fonts:-
   static const String sfFont = "sf";
@@ -91,7 +90,7 @@ class AppStrings {
   static const String luxuryRestaurantIcon = "$baseImagesUrl/luxury.png";
   static const String fastFoodRestaurantIcon = "$baseImagesUrl/fast_food.png";
   static const String coffeeShop = "$baseImagesUrl/coffee_shop.png";
-  
+
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";
   static const String forward = "$baseIconsUrl/forward.svg";
@@ -117,4 +116,7 @@ class AppStrings {
   static const String caloriesBorder = "$baseIconsUrl/calories_border.svg";
   static const String heart = "$baseIconsUrl/heart.svg";
   static const String profileTick = "$baseIconsUrl/profile_tick.svg";
+  static const String magicPen = "$baseIconsUrl/magic_pen.svg";
+  static const String noNotifications = "$baseIconsUrl/no_notifications.svg";
+  static const String settingIcon = "$baseIconsUrl/setting.svg";
 }

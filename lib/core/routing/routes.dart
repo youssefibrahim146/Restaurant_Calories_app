@@ -11,4 +11,7 @@ class Routes {
   static const String restaurantDetails = '/restaurantDetails';
   static const String mealsScreen = '/mealsScreen';
   static const String mealDetailsScreen = '/mealDetailsScreen';
+  static const String notificationsScreen = '/notificationsScreen';
+  static const String reviewsScreen = '/reviewsScreen';
+  static const String submitReviewsScreen = '/submitReviewsScreen';
 }

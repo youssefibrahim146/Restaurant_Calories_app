@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 
-import '../../../../core/theming/styles.dart';
+import '../theming/styles.dart';
 
 class ReviewItem extends StatelessWidget {
   final String userName;

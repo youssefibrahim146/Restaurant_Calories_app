@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
+import 'package:restaurant_calorie/core/theming/styles.dart';
+import 'package:restaurant_calorie/core/widgets/restaurant_item.dart';
+import 'package:restaurant_calorie/mock_data/restaurant.dart';
+
+class LikedRestaurantsScreen extends StatelessWidget {
+  const LikedRestaurantsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          AppStrings.likedRestaurants2,
+          style: TextStyles.font20SemiBold.copyWith(
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF101010),
+          ),
+        ),
+        centerTitle: true,
+        leading: InkWell(
+          onTap: () {
+            Navigator.pop(context);
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: SvgPicture.asset(AppStrings.arrowLeft),
+          ),
+        ),
+        actions: [
+          InkWell(
+            onTap: () {},
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: SvgPicture.asset(AppStrings.eat),
+            ),
+          ),
+        ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: RestaurantItem(restaurant: fastFood.first),
+      ),
+    );
+  }
+}

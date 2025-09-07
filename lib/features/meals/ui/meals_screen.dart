@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
-import 'package:restaurant_calorie/features/meals/ui/widgets/meal_vertical_item.dart';
+import 'package:restaurant_calorie/core/widgets/meal_vertical_item.dart';
 
 import '../../../core/helpers/constants.dart';
 import '../../../mock_data/meal.dart';

@@ -9,6 +9,11 @@ import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
 import 'package:restaurant_calorie/features/main/logic/bottom_navigation_cubit.dart';
 import 'package:restaurant_calorie/features/nearby/ui/nearby_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
+import 'package:restaurant_calorie/features/profile/ui/change_password_screen.dart';
+import 'package:restaurant_calorie/features/profile/ui/edit_profile_screen.dart';
+import 'package:restaurant_calorie/features/profile/ui/last_matched_meal_screen.dart';
+import 'package:restaurant_calorie/features/profile/ui/liked_meals_screen.dart';
+import 'package:restaurant_calorie/features/profile/ui/liked_restaurants_screen.dart';
 import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 
 import '../../features/community/ui/community_screen.dart';
@@ -96,6 +101,22 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => ReviewsScreen());
       case Routes.submitReviewsScreen:
         return MaterialPageRoute(builder: (context) => SubmitReviewScreen());
+      case Routes.profile:
+        return MaterialPageRoute(builder: (context) => ProfileScreen());
+      case Routes.homeScreen:
+        return MaterialPageRoute(builder: (context) => HomeScreen());
+      case Routes.editprofile:
+        return MaterialPageRoute(builder: (context) => EditProfileScreen());
+      case Routes.likeRestaurant:
+        return MaterialPageRoute(
+          builder: (context) => LikedRestaurantsScreen(),
+        );
+      case Routes.likemeal:
+        return MaterialPageRoute(builder: (context) => LikedMealsScreen());
+      case Routes.lastMatchedmeal:
+        return MaterialPageRoute(builder: (context) => LastMatchedMealScreen());
+      case Routes.changePassword:
+        return MaterialPageRoute(builder: (context) => ChangePasswordScreen());
       default:
         return MaterialPageRoute(
           builder: (context) => unknownRoute(settings.name),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
-import 'core/helpers/constants.dart';
 
 import 'core/routing/app_router.dart';
 import 'core/routing/routes.dart';
@@ -22,7 +21,7 @@ class RCApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: Routes.splashScreen,
+      initialRoute: Routes.profile,
       // hasLaunchedBefore
       //     ? isLoggedInUser
       //           ? Routes.mainScreens

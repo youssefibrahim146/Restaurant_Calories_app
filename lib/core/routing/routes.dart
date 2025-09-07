@@ -15,4 +15,10 @@ class Routes {
   static const String notificationsScreen = '/notificationsScreen';
   static const String reviewsScreen = '/reviewsScreen';
   static const String submitReviewsScreen = '/submitReviewsScreen';
+  static const String profile = '/Profile';
+  static const String editprofile = '/EditProfile';
+  static const String likeRestaurant = '/LikeRestaurant';
+  static const String likemeal = '/Likemeal';
+  static const String lastMatchedmeal = '/LastMatchedmeal';
+  static const String changePassword = '/ChangePassword ';
 }

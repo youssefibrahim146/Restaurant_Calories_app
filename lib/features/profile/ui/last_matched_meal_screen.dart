@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
+import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
-import 'package:restaurant_calorie/core/widgets/restaurant_item.dart';
-import 'package:restaurant_calorie/mock_data/restaurant.dart';
+import 'package:restaurant_calorie/core/widgets/meal_vertical_item.dart';
+
+import 'package:restaurant_calorie/mock_data/meal.dart';
 
 class LastMatchedMealScreen extends StatelessWidget {
   const LastMatchedMealScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final List<Meal> meals = fastFoodMeals;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -42,7 +45,14 @@ class LastMatchedMealScreen extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: RestaurantItem(restaurant: fastFood.first),
+        child: ListView.separated(
+          padding: const EdgeInsets.all(16),
+          itemBuilder: (context, index) {
+            return MealVerticalItem(meal: meals[index]);
+          },
+          separatorBuilder: (context, index) => 12.margin,
+          itemCount: meals.length,
+        ),
       ),
     );
   }

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
@@ -113,7 +114,9 @@ class MatchScreen extends StatelessWidget {
               child: AppButton(
                 buttonText: 'Show Result',
                 icon: SvgPicture.asset(AppStrings.arrowRight),
-                onPressed: () {},
+                onPressed: () {
+                  context.pushNamed(Routes.filterResultScreen);
+                },
               ),
             ),
           ],

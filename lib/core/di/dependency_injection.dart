@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
 import 'package:restaurant_calorie/features/login/data/repo/login_repo.dart';
 
+import '../../features/filter_result/logic/filter_result_cubit.dart';
 import '../../features/forget_password/data/repo/forgot_password_repo.dart';
 import '../../features/forget_password/logic/forgot_password_cubit.dart';
 import '../../features/match/logic/match_cubit.dart';
@@ -50,4 +51,7 @@ Future<void> setupGetIt() async {
 
   // match
   getIt.registerFactory<MatchCubit>(() => MatchCubit());
+
+  // filter result
+  getIt.registerFactory<FilterResultCubit>(() => FilterResultCubit());
 }

@@ -43,16 +43,13 @@ class LikedMealsScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: ListView.separated(
-          padding: const EdgeInsets.all(16),
-          itemBuilder: (context, index) {
-            return MealVerticalItem(meal: meals[index]);
-          },
-          separatorBuilder: (context, index) => 12.margin,
-          itemCount: meals.length,
-        ),
+      body: ListView.separated(
+        padding: const EdgeInsets.all(16),
+        itemBuilder: (context, index) {
+          return MealVerticalItem(meal: meals[index]);
+        },
+        separatorBuilder: (context, index) => 12.margin,
+        itemCount: meals.length,
       ),
     );
   }

@@ -1,5 +1,7 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 
@@ -13,16 +15,18 @@ class AppTextFormField extends StatefulWidget {
   final bool isPasswordField;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
+  final bool filled;
 
   const AppTextFormField({
-    super.key,
+    Key? key,
     this.icon,
     required this.hintText,
     this.initialValue,
     this.isPasswordField = false,
     this.controller,
     this.validator,
-  });
+    this.filled = true,
+  }) : super(key: key);
 
   @override
   State<AppTextFormField> createState() => _AppTextFormFieldState();
@@ -47,7 +51,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      cursorColor:  ColorsManager.primary,
+      cursorColor: ColorsManager.primary,
       controller: widget.controller,
       validator: widget.isPasswordField
           ? (text) {

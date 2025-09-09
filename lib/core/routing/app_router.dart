@@ -9,10 +9,11 @@ import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
 import 'package:restaurant_calorie/features/main/logic/bottom_navigation_cubit.dart';
 import 'package:restaurant_calorie/features/nearby/ui/nearby_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
+
+import 'package:restaurant_calorie/features/edit_profile/ui/edit_profile_screen.dart';
+import 'package:restaurant_calorie/features/last_matched_meal/ui/last_matched_meal_screen.dart';
+import 'package:restaurant_calorie/features/liked_meals/ui/liked_meals_screen.dart';
 import 'package:restaurant_calorie/features/profile/ui/change_password_screen.dart';
-import 'package:restaurant_calorie/features/profile/ui/edit_profile_screen.dart';
-import 'package:restaurant_calorie/features/profile/ui/last_matched_meal_screen.dart';
-import 'package:restaurant_calorie/features/profile/ui/liked_meals_screen.dart';
 import 'package:restaurant_calorie/features/profile/ui/liked_restaurants_screen.dart';
 import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 

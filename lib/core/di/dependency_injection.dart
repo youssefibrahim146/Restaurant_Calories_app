@@ -1,8 +1,18 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
+import 'package:restaurant_calorie/features/login/data/repo/login_repo.dart';
 
+import '../../features/forget_password/data/repo/forgot_password_repo.dart';
+import '../../features/forget_password/logic/forgot_password_cubit.dart';
+import '../../features/match/logic/match_cubit.dart';
+import '../../features/reset_password/data/repo/reset_password_repo.dart';
+import '../../features/reset_password/logic/reset_password_cubit.dart';
+import '../../features/login/logic/login_cubit.dart';
 import '../../features/main/logic/bottom_navigation_cubit.dart';
 import '../../features/onboarding/logic/onboarding_cubit.dart';
+import '../../features/signup/data/repo/signup_repo.dart';
+import '../../features/signup/logic/signup_cubit.dart';
 import '../networking/api_service.dart';
 import '../networking/dio_factory.dart';
 
@@ -13,9 +23,31 @@ Future<void> setupGetIt() async {
   Dio dio = await DioFactory.getDio();
   getIt.registerLazySingleton<ApiService>(() => ApiService(dio));
 
+  // user
+  getIt.registerLazySingleton<UserCubit>(() => UserCubit());
+
+  // signup
+  getIt.registerLazySingleton<SignupRepo>(() => SignupRepo(getIt<ApiService>()));
+  getIt.registerFactory<SignupCubit>(() => SignupCubit(getIt<SignupRepo>()));
+
+  // login
+  getIt.registerLazySingleton<LoginRepo>(() => LoginRepo(getIt<ApiService>()),);
+  getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginRepo>(), getIt<UserCubit>()));
+
+  // forgot password
+  getIt.registerLazySingleton<ForgotPasswordRepo>(() => ForgotPasswordRepo(getIt<ApiService>()));
+  getIt.registerFactory<ForgotPasswordCubit>(() => ForgotPasswordCubit(getIt<ForgotPasswordRepo>()));
+
+  // reset password
+  getIt.registerLazySingleton<ResetPasswordRepo>(() => ResetPasswordRepo(getIt<ApiService>()));
+  getIt.registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(getIt<ResetPasswordRepo>()));
+
   // onboarding
   getIt.registerFactory<OnboardingCubit>(() => OnboardingCubit());
 
   // bottom navigation bar
   getIt.registerFactory<BottomNavigationCubit>(() => BottomNavigationCubit());
+
+  // match
+  getIt.registerFactory<MatchCubit>(() => MatchCubit());
 }

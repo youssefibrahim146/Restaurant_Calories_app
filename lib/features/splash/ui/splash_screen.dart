@@ -17,7 +17,24 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     Future.delayed(const Duration(seconds: 2), () {
-      context.pushReplacementNamed(Routes.onboardingScreen);
+      if (hasLaunchedBefore) {
+        if (isLoggedInUser) {
+          context.pushNamedAndRemoveUntil(
+            Routes.mainScreens,
+            predicate: (_) => false,
+          );
+        } else {
+          context.pushNamedAndRemoveUntil(
+            Routes.loginScreen,
+            predicate: (_) => false,
+          );
+        }
+      } else {
+        context.pushNamedAndRemoveUntil(
+          Routes.onboardingScreen,
+          predicate: (_) => false,
+        );
+      }
     });
     super.initState();
   }

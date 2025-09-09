@@ -1,0 +1,11 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'forgot_password_state.freezed.dart';
+
+@freezed
+class ForgotPasswordState<T> with _$ForgotPasswordState<T> {
+  const factory ForgotPasswordState.initial() = _Initial;
+  const factory ForgotPasswordState.loading() = Loading;
+  const factory ForgotPasswordState.success(String token) = Success;
+  const factory ForgotPasswordState.error(String message) = Error;
+}

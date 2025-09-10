@@ -18,7 +18,7 @@ class CategoriesList extends StatelessWidget {
         itemBuilder: (context, index) {
           return GestureDetector(
             onTap: () => context.pushNamed(
-              Routes.restaurants,
+              Routes.restaurantsScreen,
               arguments: categories[index].type,
             ),
             child: Container(

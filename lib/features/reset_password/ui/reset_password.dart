@@ -36,7 +36,7 @@ class ResetPassword extends StatelessWidget {
               child: Text(
                 textAlign: TextAlign.center,
                 AppStrings
-                    .enteryournewpasswordhereandmakeitdifferentfromprevious,
+                    .enterYourNewPasswordHere,
                 style: TextStyles.font14.copyWith(color: ColorsManager.gray),
               ),
             ),

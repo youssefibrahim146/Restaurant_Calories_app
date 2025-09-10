@@ -13,9 +13,7 @@ extension Navigation on BuildContext {
   }
 
   Future<dynamic> pushReplacementNamed(String routeName, {Object? arguments}) {
-    return Navigator.of(
-      this,
-    ).pushReplacementNamed(routeName, arguments: arguments);
+    return Navigator.of(this).pushReplacementNamed(routeName, arguments: arguments);
   }
 
   Future<dynamic> pushNamedAndRemoveUntil(
@@ -23,9 +21,7 @@ extension Navigation on BuildContext {
     Object? arguments,
     required RoutePredicate predicate,
   }) {
-    return Navigator.of(
-      this,
-    ).pushNamedAndRemoveUntil(routeName, predicate, arguments: arguments);
+    return Navigator.of(this).pushNamedAndRemoveUntil(routeName, predicate, arguments: arguments);
   }
 
   void pop() => Navigator.of(this).pop();
@@ -126,6 +122,11 @@ extension DialogExtension on BuildContext {
     required VoidCallback onConfirmTap,
     Color backgroundColor = Colors.white,
     bool showButtons = false,
+    TextStyle? confirmButtonTextStyle,
+    Color titleColor = ColorsManager.primary,
+    String? titleSuffix,
+    Color? titleSuffixColor,
+    bool question = false,
   }) {
     showDialog(
       context: this,
@@ -134,6 +135,10 @@ extension DialogExtension on BuildContext {
         backgroundColor: Colors.transparent,
         insetPadding: EdgeInsets.zero,
         child: AppDialog(
+          question: question,
+          titleSuffix: titleSuffix,
+          titleSuffixColor: titleSuffixColor,
+          titleColor: titleColor,
           icon: icon ?? '',
           title: title,
           message: message,
@@ -144,6 +149,7 @@ extension DialogExtension on BuildContext {
                   buttonHeight: 20,
                   buttonWidth: 140,
                   backgroundColor: backgroundColor,
+                  textStyle: confirmButtonTextStyle,
                 )
               : null,
           cancelButton: showButtons
@@ -156,9 +162,7 @@ extension DialogExtension on BuildContext {
                   buttonWidth: 140,
                   backgroundColor: Colors.white,
                   borderColor: ColorsManager.gray,
-                  textStyle: TextStyles.font16SemiBold.copyWith(
-                    color: ColorsManager.primary,
-                  ),
+                  textStyle: TextStyles.font16SemiBold.copyWith(color: ColorsManager.gray),
                 )
               : null,
           onClose: onConfirmTap,
@@ -264,6 +268,5 @@ extension DateTimeFormatting on DateTime {
     return days;
   }
 
-  bool isSameDay(DateTime date) =>
-      year == date.year && month == date.month && day == date.day;
+  bool isSameDay(DateTime date) => year == date.year && month == date.month && day == date.day;
 }

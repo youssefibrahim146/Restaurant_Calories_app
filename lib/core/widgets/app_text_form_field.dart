@@ -18,6 +18,7 @@ class AppTextFormField extends StatefulWidget {
   final Color borderColor;
   final bool readOnly;
   final String? suffixText;
+  final bool filled;
 
   const AppTextFormField({
     super.key,
@@ -32,6 +33,7 @@ class AppTextFormField extends StatefulWidget {
     this.borderColor = Colors.white,
     this.readOnly = false,
     this.suffixText,
+    this.filled = true,
   });
 
   @override
@@ -73,9 +75,10 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       obscureText: isVisible,
       style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
       decoration: InputDecoration(
+        isDense: true,
         suffixText: widget.suffixText,
         fillColor: Colors.white,
-        filled: true,
+        filled: widget.filled,
         prefixIcon: widget.icon != null
             ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(widget.icon!))
             : null,

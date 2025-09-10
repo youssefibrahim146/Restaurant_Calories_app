@@ -13,6 +13,7 @@ class AppStrings {
   static const String currency = "EGP";
   static const String developedBy = "Developed By";
   static const String heda = " HEDA ";
+  static const String profile = " Profile ";
   static const String team = "team";
   static const String firstOnboardingTitle = "Meal Match";
   static const String firstOnboardingSubTitle = "Find Your Perfect Bite";
@@ -45,17 +46,40 @@ class AppStrings {
   static const String locationDetails = "Location details";
   static const String searchHere = "Search here...";
   static const String orderNow = "Order now";
+  static const String saveChanges = "Save Changes";
   static const String category = "Category";
   static const String trendyMeals = "Trendy Meals";
   static const String nearby = "Nearby";
   static const String lastOrders = "Last orders";
   static const String seeAll = "See all";
   static const String verify = "Verify";
+  static const String forYourSecurity = "For your security";
+  static const String passwordRules = '''
+* Choose a strong and unique password that you haven't used before\n\n
+* Avoid using easily guessable information like your name or birthdate\n\n
+* Never share your password with anyone
+''';
   static const String reset = "Reset";
   static const String reviews = "Reviews";
+  static const String changePassword = "Change Password";
+  static const String oldPassword = "Old Password";
+  static const String newPassword = "New Password";
+  static const String change = "Change";
+  static const String deleteAccount = "Delete Account";
+  static const String logout1 = "Log out";
+  static const String editProfile = "Edit Profile";
+  static const String ordersDetails = "Orders details";
+  static const String setting = "Setting";
+  static const String lastMatchedMeal = "Last Matched Meal";
+  static const String likedMeals = "Liked meals";
+  static const String likedRestaurants = "Liked Restaurants";
+  static const String createGroup = "Create Group";
   static const String resetPassword = "Reset Password";
+  static const String delete = "Delete";
+  static const String cancel = "Cancel";
+  static const String logoutButton = "Log out";
   static const String generateNewPassword = "Generate New Password";
-  static const String enteryournewpasswordhereandmakeitdifferentfromprevious =
+  static const String enterYourNewPasswordHere =
       "Enter your new password here ,and make it different from previous.";
   static const String passwordReset = "Password Reset!";
   static const String passwordResetMessage =
@@ -64,6 +88,7 @@ class AppStrings {
   static const String fastFood = "Fast Food";
   static const String fastFoodRestaurant = "Fast food Restaurant";
   static const String coffeeShops = "Coffee Shops";
+  static const String likedRestaurants2 = "Liked Restaurants";
   static const String mailAddressHere = "Mail Address Here";
   static const String emailVerification = "Email Verification";
   static const String enterYourCodeHere = "Enter Your Code Here";
@@ -73,7 +98,15 @@ class AppStrings {
       "Enter your email address associated with your account.";
   static const String mealDetails = "Meal details";
   static const String ingredients = "Ingredients";
+  static const String passwordChangedSuccessfully = "Password Changed Successfully!";
+  static const String passwordChangedMessage =
+      "You can now log in securely using your new password. Stay safe!";
   static const String notifications = "Notifications";
+  static const String questionDialogTitle = "Are you sure you want to ";
+  static const String logoutDialogMessage =
+      "You’ll need to log in again to access your account. Any unsaved changes may be lost.";
+  static const String deleteAccountDialogTitle =
+      "This action is permanent and will remove all your data, preferences, and activity history. You won’t be able to recover your account later.";
   static const String calorieMatch = "Calorie Match";
 
   /// Fonts:-
@@ -136,9 +169,23 @@ class AppStrings {
   static const String communitySelectedIcon = "$baseIconsUrl/community_selected.svg";
   static const String profileIcon = "$baseIconsUrl/profile.svg";
   static const String profileSelectedIcon = "$baseIconsUrl/profile_selected.svg";
+  static const String edit = "$baseIconsUrl/edit.svg";
+  static const String editFilled = "$baseIconsUrl/edit_filled.svg";
+  static const String editPen = "$baseIconsUrl/edit_pen.svg";
   static const String bowlSteam = "$baseIconsUrl/bowl_steam.svg";
+  static const String bowlSteamFilled = "$baseIconsUrl/bowl_steam_filled.svg";
+  static const String forkKnife = "$baseIconsUrl/fork_knife.svg";
+  static const String forkKnifeFilled = "$baseIconsUrl/fork_knife_filled.svg";
+  static const String cartIcon = "$baseIconsUrl/cart.svg";
+  static const String changePasswordIcon = "$baseIconsUrl/change_password.svg";
+  static const String deleteAccountIcon = "$baseIconsUrl/delete_account.svg";
+  static const String profileAddIcon = "$baseIconsUrl/profile_add.svg";
+  static const String notification = "$baseIconsUrl/notification.svg";
+  static const String logout = "$baseIconsUrl/logout.svg";
+  static const String logoutDialogIcon = "$baseIconsUrl/logout_dialog_icon.svg";
+  static const String deleteAccountDialogIcon = "$baseIconsUrl/delete_account_dialog_icon.svg";
+  static const String security = "$baseIconsUrl/security.svg";
   static const String dollarCircle = "$baseIconsUrl/dollar_circle.svg";
   static const String filterTick = "$baseIconsUrl/filter_tick.svg";
-  static const String forkKnife = "$baseIconsUrl/fork_knife.svg";
   static const String repeatCircle = "$baseIconsUrl/repeat_circle.svg";
 }

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-import '../../../../core/helpers/constants.dart';
-import '../../../../core/routing/routes.dart';
-import '../../../../core/theming/colors.dart';
-import '../../../../core/theming/styles.dart';
-import '../../../../mock_data/meal.dart';
+import '../helpers/constants.dart';
+import '../routing/routes.dart';
+import '../theming/colors.dart';
+import '../theming/styles.dart';
+import '../../mock_data/meal.dart';
 
 class MealVerticalItem extends StatelessWidget {
   final Meal meal;

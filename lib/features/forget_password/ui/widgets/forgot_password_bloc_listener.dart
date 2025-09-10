@@ -21,7 +21,7 @@ class ForgotPasswordBlocListener extends StatelessWidget {
           loading: () => context.showLoadingDialog(),
           success: (token) {
             context.pop();
-            context.pushNamed(Routes.resetPassword, arguments: token);
+            context.pushNamed(Routes.resetPasswordScreen, arguments: token);
           },
           error: (message) {
             context.pop();

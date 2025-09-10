@@ -44,9 +44,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                 hintText: AppStrings.enterEmail,
                 icon: AppStrings.email,
                 validator: (text) {
-                  if (text == null ||
-                      text.isEmpty ||
-                      !AppRegex.isEmailValid(text)) {
+                  if (text == null || text.isEmpty || !AppRegex.isEmailValid(text)) {
                     return 'Please enter a valid email';
                   }
                   return null;
@@ -58,9 +56,7 @@ class ForgetPasswordScreen extends StatelessWidget {
               buttonText: AppStrings.next,
               buttonWidth: MediaQuery.of(context).size.width,
               onPressed: () {
-                context
-                    .read<ForgotPasswordCubit>()
-                    .validateThenForgotPassword();
+                context.read<ForgotPasswordCubit>().validateThenForgotPassword();
               },
             ),
             ForgotPasswordBlocListener(),

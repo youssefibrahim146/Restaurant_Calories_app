@@ -52,9 +52,7 @@ class AppButton extends StatelessWidget {
           if (!isRightIcon) icon != null ? 5.margin : const SizedBox.shrink(),
           Text(
             buttonText,
-            style:
-                textStyle ??
-                TextStyles.font18Medium.copyWith(color: Color(0xFFF4FAF3)),
+            style: textStyle ?? TextStyles.font18Medium.copyWith(color: Color(0xFFF4FAF3)),
           ),
           if (isRightIcon) icon != null ? 5.margin : const SizedBox.shrink(),
           if (isRightIcon) icon ?? const SizedBox.shrink(),

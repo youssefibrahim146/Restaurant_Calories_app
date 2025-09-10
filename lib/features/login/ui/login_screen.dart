@@ -93,7 +93,7 @@ class LoginScreen extends StatelessWidget {
                                   const Spacer(),
                                   TextButton(
                                     onPressed: () {
-                                      context.pushNamed(Routes.forgetPassword);
+                                      context.pushNamed(Routes.forgetPasswordScreen);
                                     },
                                     child: Text(
                                       AppStrings.forgotPasswordQuestion,

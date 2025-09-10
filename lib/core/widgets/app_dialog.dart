@@ -12,6 +12,10 @@ class AppDialog extends StatelessWidget {
   final Widget? cancelButton;
   final Widget? confirmButton;
   final VoidCallback? onClose;
+  final Color titleColor;
+  final String? titleSuffix;
+  final Color? titleSuffixColor;
+  final bool question;
 
   const AppDialog({
     super.key,
@@ -21,6 +25,10 @@ class AppDialog extends StatelessWidget {
     this.confirmButton,
     this.cancelButton,
     this.onClose,
+    this.titleColor = ColorsManager.primary,
+    this.titleSuffix,
+    this.question = false,
+    this.titleSuffixColor,
   });
 
   @override
@@ -28,10 +36,7 @@ class AppDialog extends StatelessWidget {
     return Center(
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
         child: Stack(
           children: [
             Padding(
@@ -40,25 +45,36 @@ class AppDialog extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon.isNotEmpty) ...[dialogIcon(icon: icon), 10.margin],
-                  Text(
-                    title,
+                  RichText(
                     textAlign: TextAlign.center,
-                    style: TextStyles.font18SemiBold.copyWith(
-                      color: ColorsManager.primary,
+                    text: TextSpan(
+                      text: title,
+                      style: TextStyles.font18SemiBold.copyWith(color: titleColor),
+                      children: [
+                        if (titleSuffix != null)
+                          TextSpan(
+                            text: titleSuffix,
+                            style: TextStyles.font18SemiBold.copyWith(color: titleSuffixColor),
+                          ),
+                        if (question) TextSpan(text: '?'),
+                      ],
                     ),
                   ),
+                  // Text(
+                  //   title,
+                  //   textAlign: TextAlign.center,
+                  //   style: TextStyles.font18SemiBold.copyWith(color: titleColor),
+                  // ),
                   10.margin,
                   Text(
                     message,
                     textAlign: TextAlign.center,
-                    style: TextStyles.font14.copyWith(
-                      color: ColorsManager.gray,
-                    ),
+                    style: TextStyles.font14.copyWith(color: ColorsManager.gray),
                   ),
                   15.margin,
                   if (cancelButton != null || confirmButton != null)
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         if (cancelButton != null) cancelButton!,
                         if (confirmButton != null) confirmButton!,

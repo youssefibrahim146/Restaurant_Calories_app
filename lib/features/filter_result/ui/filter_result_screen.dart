@@ -7,7 +7,7 @@ import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
 import 'package:restaurant_calorie/features/filter_result/logic/filter_result_cubit.dart';
 import 'package:restaurant_calorie/features/filter_result/ui/widgets/meal_type_filter_widget.dart';
 
-import '../../meals/ui/widgets/meal_vertical_item.dart';
+import '../../../core/widgets/meal_vertical_item.dart';
 import '../logic/filter_result_state.dart';
 
 final categories = ["Luxury Restaurants", "Fast Food", "Coffee Shops"];

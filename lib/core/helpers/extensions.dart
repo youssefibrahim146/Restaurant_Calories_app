@@ -96,6 +96,28 @@ extension DialogExtension on BuildContext {
     ).show();
   }
 
+  void showLoadingDialog() {
+    showDialog(
+      context: this,
+      barrierDismissible: false,
+      builder: (_) => Center(
+        child: Container(
+          width: 60,
+          height: 60,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: const CircularProgressIndicator(
+            color: ColorsManager.primary,
+            strokeWidth: 4,
+          ),
+        ),
+      ),
+    );
+  }
+
   void showAppDialog({
     String? icon,
     required String title,

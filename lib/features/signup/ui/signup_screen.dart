@@ -1,6 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/widgets/email_and_password_fields.dart';
+import 'package:restaurant_calorie/features/signup/ui/widgets/signup_bloc_listener.dart';
 
 import '../../../core/helpers/constants.dart';
 import '../../../core/routing/routes.dart';
@@ -10,6 +13,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_form_field.dart';
 import '../../../core/widgets/auth_header.dart';
 import '../../../core/widgets/heda_widget.dart';
+import '../logic/signup_cubit.dart';
 
 class SignupScreen extends StatelessWidget {
   const SignupScreen({super.key});
@@ -60,21 +64,17 @@ class SignupScreen extends StatelessWidget {
                                 ),
                               ),
                               16.margin,
-                              AppTextFormField(
-                                hintText: AppStrings.enterEmail,
-                                icon: AppStrings.email,
-                              ),
-                              12.margin,
-                              AppTextFormField(
-                                hintText: AppStrings.enterPassword,
-                                icon: AppStrings.lock,
-                                isPasswordField: true,
-                              ),
-                              12.margin,
-                              AppTextFormField(
-                                hintText: AppStrings.confirmPassword,
-                                icon: AppStrings.lock,
-                                isPasswordField: true,
+                              EmailAndPasswordFields(
+                                formKey: context.read<SignupCubit>().formKey,
+                                emailController: context
+                                    .read<SignupCubit>()
+                                    .emailController,
+                                passwordController: context
+                                    .read<SignupCubit>()
+                                    .passwordController,
+                                confirmPasswordController: context
+                                    .read<SignupCubit>()
+                                    .confirmPasswordController,
                               ),
                               16.margin,
                               Row(
@@ -118,7 +118,9 @@ class SignupScreen extends StatelessWidget {
                               18.margin,
                               AppButton(
                                 buttonText: AppStrings.signUp,
-                                onPressed: () {},
+                                onPressed: () {
+                                  context.read<SignupCubit>().validateThenSignup();
+                                },
                                 buttonWidth: MediaQuery.of(context).size.width,
                               ),
                               const Spacer(),
@@ -148,6 +150,7 @@ class SignupScreen extends StatelessWidget {
                               ),
                               16.margin,
                               const HedaWidget(),
+                              SignupBlocListener(),
                             ],
                           ),
                         ),

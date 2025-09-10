@@ -15,4 +15,5 @@ class Routes {
   static const String notificationsScreen = '/notificationsScreen';
   static const String reviewsScreen = '/reviewsScreen';
   static const String submitReviewsScreen = '/submitReviewsScreen';
+  static const String filterResultScreen = '/filterResultScreen';
 }

@@ -8,20 +8,30 @@ import '../theming/colors.dart';
 
 class AppTextFormField extends StatefulWidget {
   final String? icon;
-  final String hintText;
+  final String? hintText;
   final String? initialValue;
   final bool isPasswordField;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
+  final TextInputType? keyboardType;
+  final double borderRadius;
+  final Color borderColor;
+  final bool readOnly;
+  final String? suffixText;
 
   const AppTextFormField({
     super.key,
     this.icon,
-    required this.hintText,
+    this.hintText,
     this.initialValue,
     this.isPasswordField = false,
     this.controller,
     this.validator,
+    this.keyboardType,
+    this.borderRadius = 10,
+    this.borderColor = Colors.white,
+    this.readOnly = false,
+    this.suffixText,
   });
 
   @override
@@ -29,15 +39,16 @@ class AppTextFormField extends StatefulWidget {
 }
 
 class _AppTextFormFieldState extends State<AppTextFormField> {
-  final InputBorder border = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(10),
-    borderSide: BorderSide(color: Colors.white),
-  );
+  late InputBorder border;
 
   late bool isVisible = widget.isPasswordField;
 
   @override
   void initState() {
+    border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(widget.borderRadius),
+      borderSide: BorderSide(color: widget.borderColor),
+    );
     if (widget.initialValue != null) {
       widget.controller?.text = widget.initialValue!;
     }
@@ -47,13 +58,13 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      cursorColor:  ColorsManager.primary,
+      readOnly: widget.readOnly,
+      keyboardType: widget.keyboardType,
+      cursorColor: ColorsManager.primary,
       controller: widget.controller,
       validator: widget.isPasswordField
           ? (text) {
-              if (text == null ||
-                  text.isEmpty ||
-                  !AppRegex.isPasswordValid(text)) {
+              if (text == null || text.isEmpty || !AppRegex.isPasswordValid(text)) {
                 return 'Please enter a valid password';
               }
               return null;
@@ -62,21 +73,17 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       obscureText: isVisible,
       style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
       decoration: InputDecoration(
+        suffixText: widget.suffixText,
         fillColor: Colors.white,
         filled: true,
         prefixIcon: widget.icon != null
-            ? Padding(
-                padding: const EdgeInsets.all(8),
-                child: SvgPicture.asset(widget.icon!),
-              )
+            ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(widget.icon!))
             : null,
         border: border,
         enabledBorder: border,
         focusedBorder: border,
         hintText: widget.hintText,
-        hintStyle: TextStyles.font14Medium.copyWith(
-          color: const Color(0xFF6D6F6B),
-        ),
+        hintStyle: TextStyles.font14Medium.copyWith(color: const Color(0xFF6D6F6B)),
         suffixIcon: widget.isPasswordField ? passwordIcon() : null,
       ),
     );
@@ -90,14 +97,8 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         });
       },
       child: isVisible
-          ? Padding(
-              padding: const EdgeInsets.all(8),
-              child: SvgPicture.asset(AppStrings.eye),
-            )
-          : Padding(
-              padding: const EdgeInsets.all(8),
-              child: SvgPicture.asset(AppStrings.eyeSlash),
-            ),
+          ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(AppStrings.eye))
+          : Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(AppStrings.eyeSlash)),
     );
   }
 }

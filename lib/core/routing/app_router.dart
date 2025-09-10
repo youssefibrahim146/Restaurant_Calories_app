@@ -2,18 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/di/dependency_injection.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
+import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
+import 'package:restaurant_calorie/features/filter_result/logic/filter_result_cubit.dart';
+import 'package:restaurant_calorie/features/forget_password/logic/forgot_password_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/forget_password_screen.dart';
-import 'package:restaurant_calorie/features/forget_password/ui/reset_password.dart';
+import 'package:restaurant_calorie/features/reset_password/logic/reset_password_cubit.dart';
+import 'package:restaurant_calorie/features/reset_password/ui/reset_password.dart';
 import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
+import 'package:restaurant_calorie/features/login/logic/login_cubit.dart';
 import 'package:restaurant_calorie/features/main/logic/bottom_navigation_cubit.dart';
 import 'package:restaurant_calorie/features/nearby/ui/nearby_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
+import 'package:restaurant_calorie/features/signup/logic/signup_cubit.dart';
 import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 
 import '../../features/community/ui/community_screen.dart';
+import '../../features/filter_result/ui/filter_result_screen.dart';
 import '../../features/login/ui/login_screen.dart';
 import '../../features/main/ui/main_screens.dart';
+import '../../features/match/logic/match_cubit.dart';
 import '../../features/match/ui/match_screen.dart';
 import '../../features/meal_details/ui/meal_details_screen.dart';
 import '../../features/meals/ui/meals_screen.dart';
@@ -44,13 +52,23 @@ class AppRouter {
           ),
         );
       case Routes.loginScreen:
-        return MaterialPageRoute(builder: (context) => const LoginScreen());
+        return MaterialPageRoute(
+          builder: (context) =>
+              BlocProvider(create: (context) => getIt<LoginCubit>(), child: const LoginScreen()),
+        );
       case Routes.signupScreen:
-        return MaterialPageRoute(builder: (context) => const SignupScreen());
+        return MaterialPageRoute(
+          builder: (context) =>
+              BlocProvider(create: (context) => getIt<SignupCubit>(), child: const SignupScreen()),
+        );
       case Routes.mainScreens:
         return MaterialPageRoute(
-          builder: (context) => BlocProvider(
-            create: (context) => getIt<BottomNavigationCubit>(),
+          builder: (context) => MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => getIt<BottomNavigationCubit>()),
+              BlocProvider(create: (context) => getIt<MatchCubit>()),
+              BlocProvider.value(value: getIt<UserCubit>()),
+            ],
             child: const MainScreens(
               screens: [
                 HomeScreen(),
@@ -64,42 +82,48 @@ class AppRouter {
         );
       case Routes.forgetPassword:
         return MaterialPageRoute(
-          builder: (context) => const ForgetPasswordScreen(),
+          builder: (context) => BlocProvider(
+            create: (context) => getIt<ForgotPasswordCubit>(),
+            child: const ForgetPasswordScreen(),
+          ),
         );
       case Routes.emailVerification:
         return MaterialPageRoute(builder: (context) => EmailVerification());
       case Routes.resetPassword:
-        return MaterialPageRoute(builder: (context) => ResetPassword());
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider(
+            create: (context) => getIt<ResetPasswordCubit>(),
+            child: ResetPassword(token: arguments as String),
+          ),
+        );
       case Routes.restaurants:
         return MaterialPageRoute(
-          builder: (context) =>
-              RestaurantsScreen(type: arguments as RestaurantType),
+          builder: (context) => RestaurantsScreen(type: arguments as RestaurantType),
         );
       case Routes.restaurantDetails:
         return MaterialPageRoute(
-          builder: (context) =>
-              RestaurantDetailsScreen(restaurant: arguments as Restaurant),
+          builder: (context) => RestaurantDetailsScreen(restaurant: arguments as Restaurant),
         );
       case Routes.mealsScreen:
         return MaterialPageRoute(
-          builder: (context) => MealsScreen(
-            meals: arguments as (List<Meal>, String, RestaurantType?),
-          ),
+          builder: (context) =>
+              MealsScreen(meals: arguments as (List<Meal>, String, RestaurantType?)),
         );
       case Routes.mealDetailsScreen:
-        return MaterialPageRoute(
-          builder: (context) => MealDetailsScreen(meal: arguments as Meal),
-        );
+        return MaterialPageRoute(builder: (context) => MealDetailsScreen(meal: arguments as Meal));
       case Routes.notificationsScreen:
         return MaterialPageRoute(builder: (context) => NotificationsScreen());
       case Routes.reviewsScreen:
         return MaterialPageRoute(builder: (context) => ReviewsScreen());
       case Routes.submitReviewsScreen:
         return MaterialPageRoute(builder: (context) => SubmitReviewScreen());
-      default:
+      case Routes.filterResultScreen:
         return MaterialPageRoute(
-          builder: (context) => unknownRoute(settings.name),
+          builder: (context) =>
+              BlocProvider(create: (context) => FilterResultCubit(), child: FilterResultScreen()),
         );
+      default:
+        return MaterialPageRoute(builder: (context) => unknownRoute(settings.name));
     }
   }
 

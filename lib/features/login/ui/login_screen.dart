@@ -1,15 +1,18 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
-import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/core/widgets/heda_widget.dart';
+import 'package:restaurant_calorie/features/login/ui/widgets/login_bloc_listener.dart';
 
 import '../../../core/theming/colors.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/auth_header.dart';
+import '../../../core/widgets/email_and_password_fields.dart';
+import '../logic/login_cubit.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -59,15 +62,14 @@ class LoginScreen extends StatelessWidget {
                                 ),
                               ),
                               16.margin,
-                              AppTextFormField(
-                                hintText: AppStrings.enterEmail,
-                                icon: AppStrings.email,
-                              ),
-                              12.margin,
-                              AppTextFormField(
-                                hintText: AppStrings.enterPassword,
-                                icon: AppStrings.lock,
-                                isPasswordField: true,
+                              EmailAndPasswordFields(
+                                formKey: context.read<LoginCubit>().formKey,
+                                emailController: context
+                                    .read<LoginCubit>()
+                                    .emailController,
+                                passwordController: context
+                                    .read<LoginCubit>()
+                                    .passwordController,
                               ),
                               4.margin,
                               Row(
@@ -94,7 +96,7 @@ class LoginScreen extends StatelessWidget {
                                       context.pushNamed(Routes.forgetPassword);
                                     },
                                     child: Text(
-                                      AppStrings.forgotPassword,
+                                      AppStrings.forgotPasswordQuestion,
                                       style: TextStyles.font14.copyWith(
                                         color: const Color(0xFF306C30),
                                         decoration: TextDecoration.underline,
@@ -110,9 +112,11 @@ class LoginScreen extends StatelessWidget {
                               const Spacer(),
                               AppButton(
                                 buttonText: AppStrings.login,
-                                onPressed: () => context.pushReplacementNamed(
-                                  Routes.mainScreens,
-                                ),
+                                onPressed: () {
+                                  context
+                                      .read<LoginCubit>()
+                                      .validateThenLogin();
+                                },
                                 buttonWidth: MediaQuery.of(context).size.width,
                               ),
                               const Spacer(),
@@ -142,6 +146,7 @@ class LoginScreen extends StatelessWidget {
                               ),
                               16.margin,
                               const HedaWidget(),
+                              LoginBlocListener(),
                             ],
                           ),
                         ),

@@ -59,7 +59,7 @@ class ForgetPasswordScreen extends StatelessWidget {
               buttonText: AppStrings.next,
               buttonWidth: MediaQuery.of(context).size.width,
               onPressed: () {
-                context.pushNamed(Routes.emailVerification);
+                context.pushNamed(Routes.emailVerificationScreen);
               },
             ),
           ],

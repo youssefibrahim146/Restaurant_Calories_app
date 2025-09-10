@@ -21,7 +21,7 @@ class RCApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: Routes.profile,
+      initialRoute: Routes.mainScreens,
       // hasLaunchedBefore
       //     ? isLoggedInUser
       //           ? Routes.mainScreens

@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
+import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
 import 'package:restaurant_calorie/core/widgets/meal_vertical_item.dart';
 
 import 'package:restaurant_calorie/mock_data/meal.dart';
@@ -12,44 +13,18 @@ class LikedMealsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Meal> meals = fastFoodMeals;
-
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          AppStrings.likedmeals2,
-          style: TextStyles.font20SemiBold.copyWith(
-            fontWeight: FontWeight.w600,
-            color: const Color(0xFF101010),
-          ),
-        ),
-        centerTitle: true,
-        leading: InkWell(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: SvgPicture.asset(AppStrings.arrowLeft),
-          ),
-        ),
-        actions: [
-          InkWell(
-            onTap: () {},
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: SvgPicture.asset(AppStrings.favorite),
-            ),
-          ),
-        ],
+      appBar: CommonAppBar(
+        title: AppStrings.likedMeals,
+        actionIcon: SvgPicture.asset(AppStrings.favorite, width: 24, height: 24),
       ),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemBuilder: (context, index) {
-          return MealVerticalItem(meal: meals[index]);
+          return MealVerticalItem(meal: allMeals[index]);
         },
         separatorBuilder: (context, index) => 12.margin,
-        itemCount: meals.length,
+        itemCount: allMeals.length,
       ),
     );
   }

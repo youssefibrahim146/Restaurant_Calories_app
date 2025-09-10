@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
+import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/restaurant_item.dart';
 import 'package:restaurant_calorie/mock_data/restaurant.dart';
+
+import '../../../core/widgets/common_app_bar.dart';
 
 class LikedRestaurantsScreen extends StatelessWidget {
   const LikedRestaurantsScreen({super.key});
@@ -11,37 +14,17 @@ class LikedRestaurantsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          AppStrings.likedRestaurants2,
-          style: TextStyles.font20SemiBold.copyWith(
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF101010),
-          ),
-        ),
-        centerTitle: true,
-        leading: InkWell(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: SvgPicture.asset(AppStrings.arrowLeft),
-          ),
-        ),
-        actions: [
-          InkWell(
-            onTap: () {},
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: SvgPicture.asset(AppStrings.eat),
-            ),
-          ),
-        ],
+      appBar: CommonAppBar(
+        title: AppStrings.likedRestaurants,
+        actionIcon: SvgPicture.asset(AppStrings.forkKnifeFilled, width: 24, height: 24),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: RestaurantItem(restaurant: fastFood.first),
+      body: ListView.separated(
+        padding: EdgeInsets.all(16),
+        itemCount: fastFood.length,
+        itemBuilder: (context, index) {
+          return RestaurantItem(restaurant: fastFood[index]);
+        },
+        separatorBuilder: (context, index) => 12.margin,
       ),
     );
   }

@@ -17,7 +17,7 @@ class RestaurantItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () =>
-          context.pushNamed(Routes.restaurantDetails, arguments: restaurant),
+          context.pushNamed(Routes.restaurantDetailsScreen, arguments: restaurant),
       child: LayoutBuilder(
         builder: (context, constraints) {
           return Container(

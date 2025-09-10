@@ -3,135 +3,83 @@ import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
-import 'package:restaurant_calorie/core/widgets/app_button.dart' show AppButton;
-import 'package:restaurant_calorie/features/profile/ui/widget/profile_text_faild.dart';
+import 'package:restaurant_calorie/core/widgets/app_button.dart';
+import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
+import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
 
-class EditProfileScreen extends StatefulWidget {
+class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
 
   @override
-  State<EditProfileScreen> createState() => _EditProfileScreenState();
-}
-
-class _EditProfileScreenState extends State<EditProfileScreen> {
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          AppStrings.editProfile2,
-          style: TextStyles.font20SemiBold.copyWith(
-            fontWeight: FontWeight.w600,
-            color: const Color(0xFF101010),
-          ),
-        ),
-        centerTitle: true,
-        leading: InkWell(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: SvgPicture.asset(AppStrings.arrowLeft),
-          ),
-        ),
-        actions: [
-          InkWell(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: SvgPicture.asset(AppStrings.edit),
-            ),
-          ),
-        ],
-
-        toolbarHeight: 80,
-        elevation: 0,
+      appBar: CommonAppBar(
+        title: AppStrings.editProfile,
+        actionIcon: SvgPicture.asset(AppStrings.editFilled, width: 24, height: 24),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(
-          children: [
-            Stack(
-              children: [
-                CircleAvatar(
-                  radius: 50,
-                  backgroundImage: AssetImage('assets/avatar.jpg'),
-                ),
-                Positioned(
-                  bottom: 0,
-                  right: 0,
-                  child: InkWell(
-                    child: CircleAvatar(
-                      radius: 15,
-                      child: SvgPicture.asset(AppStrings.edit2),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight - 60),
+              child: IntrinsicHeight(
+                child: Column(
+                  children: [
+                    Stack(
+                      children: [
+                        CircleAvatar(radius: 50, backgroundImage: AssetImage('assets/avatar.jpg')),
+                        Positioned(
+                          bottom: 5,
+                          right: 5,
+                          child: Container(
+                            width: 24,
+                            height: 24,
+                            padding: EdgeInsets.all(2),
+                            decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                            child: SvgPicture.asset(AppStrings.editPen),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
+                    16.margin,
+                    _buildTextFormFieldWithLabel("Name"),
+                    12.margin,
+                    _buildTextFormFieldWithLabel("User name"),
+                    12.margin,
+                    _buildTextFormFieldWithLabel("Location"),
+                    const Spacer(),
+                    AppButton(
+                      buttonText: AppStrings.saveChanges,
+                      buttonWidth: MediaQuery.of(context).size.width,
+                      onPressed: () {},
+                      icon: SvgPicture.asset(AppStrings.arrowRight),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-
-            30.margin,
-
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Name",
-                  style: TextStyles.font16Medium.copyWith(
-                    color: Color(0xFF3D3D3C),
-                  ),
-                ),
-                6.margin,
-                ProfileTextFaild(hintText: 'Enter your name'),
-              ],
-            ),
-            16.margin,
-
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "User name",
-                  style: TextStyles.font16Medium.copyWith(
-                    color: Color(0xFF3D3D3C),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                ProfileTextFaild(hintText: 'Enter your username'),
-              ],
-            ),
-            16.margin,
-
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Location",
-                  style: TextStyles.font16Medium.copyWith(
-                    color: Color(0xFF3D3D3C),
-                  ),
-                ),
-                6.margin,
-                ProfileTextFaild(hintText: 'Enter your location'),
-              ],
-            ),
-
-            180.margin,
-
-            SizedBox(
-              width: double.infinity,
-              height: 42,
-              child: AppButton(
-                buttonText: AppStrings.saveChanges,
-
-                buttonWidth: MediaQuery.of(context).size.width,
-                onPressed: () {},
               ),
             ),
-            20.margin,
-          ],
-        ),
+          );
+        },
       ),
+    );
+  }
+
+  Widget _buildTextFormFieldWithLabel(String label) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: TextStyles.font16Medium.copyWith(color: Color(0xFF3D3D3C))),
+        4.margin,
+        SizedBox(
+          height: 40,
+          child: AppTextFormField(
+            filled: false,
+            borderRadius: 4,
+            borderColor: const Color(0xFFAFB2AE),
+          ),
+        ),
+      ],
     );
   }
 }

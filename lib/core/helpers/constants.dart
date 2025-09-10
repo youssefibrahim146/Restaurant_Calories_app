@@ -30,16 +30,13 @@ class AppStrings {
   static const String getStarted = "Get Started";
   static const String signUp = "Sign Up";
   static const String login = "Login";
-  static const String signUpMessage =
-      "Sign up to explore, share, and match your food preferences";
-  static const String loginMessage =
-      "Access your account and pick up right where you left off.";
+  static const String signUpMessage = "Sign up to explore, share, and match your food preferences";
+  static const String loginMessage = "Access your account and pick up right where you left off.";
   static const String enterEmail = "Enter Your Email";
   static const String enterPassword = "Enter Password";
   static const String confirmPassword = "Confirm Password";
   static const String youAgreeToOur = "you agree to our ";
-  static const String termsAndConditions =
-      "Terms & Conditions and Privacy Policy.";
+  static const String termsAndConditions = "Terms & Conditions and Privacy Policy.";
   static const String rememberMe = "Remember me";
   static const String forgotPassword = "Forget Password?";
   static const String forgotPassword2 = "Forget Password";
@@ -55,13 +52,12 @@ class AppStrings {
   static const String lastOrders = "Last orders";
   static const String seeAll = "See all";
   static const String verify = "Verify";
-  static const String foryoursecurity = "For your security";
-  static const String changepassword2 =
-      "* choose a strong and unique password that you       haven't used before";
-  static const String changepassword3 =
-      "* Avoid using easily guessable information like your  name or birthdate ";
-  static const String changepassword5 =
-      "* Never share your password with anyone                                               ";
+  static const String forYourSecurity = "For your security";
+  static const String passwordRules = '''
+* Choose a strong and unique password that you haven't used before\n\n
+* Avoid using easily guessable information like your name or birthdate\n\n
+* Never share your password with anyone
+''';
   static const String reset = "Reset";
   static const String reviews = "Reviews";
   static const String changePassword = "Change Password";
@@ -70,27 +66,19 @@ class AppStrings {
   static const String change = "Change";
   static const String deleteAccount = "Delete Account";
   static const String logout1 = "Log out";
-  static const String editProfile2 = "Edit Profile";
-  static const String ordersdetails = "Orders details";
+  static const String editProfile = "Edit Profile";
+  static const String ordersDetails = "Orders details";
   static const String setting = "Setting";
   static const String lastMatchedMeal = "Last Matched Meal";
-  static const String likedmeals = "Liked meals";
+  static const String likedMeals = "Liked meals";
   static const String likedRestaurants = "Liked Restaurants";
-  static const String notification1 = "Notification";
   static const String createGroup = "Create Group";
-  static const String addnewfriend = "Add new friend";
   static const String resetPassword = "Reset Password";
-  static const String areyousureyouwantto = "Are you sure you want to ";
-  static const String logout4 = "log out";
-  static const String delet4 =
-      "This action is permanent and will remove all your data, preferences, and activity history. You won’t be able to recover your account later.";
-  static const String deleteyouraccount = "delete your account";
   static const String delete = "Delete";
   static const String cancel = "Cancel";
   static const String logoutButton = "Log out";
-
   static const String generateNewPassword = "Generate New Password";
-  static const String enteryournewpasswordhereandmakeitdifferentfromprevious =
+  static const String enterYourNewPasswordHere =
       "Enter your new password here ,and make it different from previous.";
   static const String passwordReset = "Password Reset!";
   static const String passwordResetMessage =
@@ -109,17 +97,15 @@ class AppStrings {
       "Enter your email address associated with your account.";
   static const String mealDetails = "Meal details";
   static const String ingredients = "Ingredients";
-  static const String passwordChangedSuccessfully =
-      "Password Changed Successfully!";
-  static const String passwordChangedSuccessfully2 =
+  static const String passwordChangedSuccessfully = "Password Changed Successfully!";
+  static const String passwordChangedMessage =
       "You can now log in securely using your new password. Stay safe!";
   static const String notifications = "Notifications";
-  static const String likedmeals2 = "Liked meals";
-  static const String lastMatchedmeal = "Last Matched meal";
-  static const String areyousureyouwanttologout =
-      "Are you sure you want to log out?";
-  static const String logout3 =
+  static const String questionDialogTitle = "Are you sure you want to ";
+  static const String logoutDialogMessage =
       "You’ll need to log in again to access your account. Any unsaved changes may be lost.";
+  static const String deleteAccountDialogTitle =
+      "This action is permanent and will remove all your data, preferences, and activity history. You won’t be able to recover your account later.";
 
   /// Fonts:-
   static const String sfFont = "sf";
@@ -170,30 +156,23 @@ class AppStrings {
   static const String nearbyIcon = "$baseIconsUrl/nearby.svg";
   static const String nearbySelectedIcon = "$baseIconsUrl/nearby_selected.svg";
   static const String communityIcon = "$baseIconsUrl/community.svg";
-  static const String communitySelectedIcon =
-      "$baseIconsUrl/community_selected.svg";
+  static const String communitySelectedIcon = "$baseIconsUrl/community_selected.svg";
   static const String profileIcon = "$baseIconsUrl/profile.svg";
-  static const String profileSelectedIcon =
-      "$baseIconsUrl/profile_selected.svg";
-  static const String editProfile = "$baseIconsUrl/edit2.svg";
-  static const String arrowRigh = "$baseIconsUrl/arrow-right.svg";
-  static const String eat = "$baseIconsUrl/eat.svg";
-  static const String remove2 = "$baseIconsUrl/user-remove2 (2).svg";
-  static const String profileicon = "$baseIconsUrl/user-remove2 (1).svg";
-  static const String profileicon2 = "$baseIconsUrl/user-remove.svg";
-  static const String profileiconadd = "$baseIconsUrl/profile-add.svg";
-  static const String peapol = "$baseIconsUrl/people.svg";
+  static const String profileSelectedIcon = "$baseIconsUrl/profile_selected.svg";
+  static const String edit = "$baseIconsUrl/edit.svg";
+  static const String editFilled = "$baseIconsUrl/edit_filled.svg";
+  static const String editPen = "$baseIconsUrl/edit_pen.svg";
+  static const String bowlSteam = "$baseIconsUrl/bowl_steam.svg";
+  static const String bowlSteamFilled = "$baseIconsUrl/bowl_steam_filled.svg";
+  static const String forkKnife = "$baseIconsUrl/fork_knife.svg";
+  static const String forkKnifeFilled = "$baseIconsUrl/fork_knife_filled.svg";
+  static const String cartIcon = "$baseIconsUrl/cart.svg";
+  static const String changePasswordIcon = "$baseIconsUrl/change_password.svg";
+  static const String deleteAccountIcon = "$baseIconsUrl/delete_account.svg";
+  static const String profileAddIcon = "$baseIconsUrl/profile_add.svg";
   static const String notification = "$baseIconsUrl/notification.svg";
   static const String logout = "$baseIconsUrl/logout.svg";
-  static const String heart2 = "$baseIconsUrl/heart2.svg";
-  static const String edit = "$baseIconsUrl/edit.svg";
-  static const String coffe = "$baseIconsUrl/BowlSteam.svg";
-  static const String groub = "$baseIconsUrl/Group 1000001781.svg";
-  static const String edit2 = "$baseIconsUrl/edit-2.svg";
-  static const String coffemeals = "$baseIconsUrl/coffeeMeal.svg";
-  static const String logout2 = "$baseIconsUrl/logout2.svg";
-  static const String userremove2 = "$baseIconsUrl/user-remove2.svg";
-  static const String closecircle = "$baseIconsUrl/close-circle.svg";
-  static const String group2 = "$baseIconsUrl/Group 100000.svg";
-  static const String security = "$baseIconsUrl/security-safe.svg";
+  static const String logoutDialogIcon = "$baseIconsUrl/logout_dialog_icon.svg";
+  static const String deleteAccountDialogIcon = "$baseIconsUrl/delete_account_dialog_icon.svg";
+  static const String security = "$baseIconsUrl/security.svg";
 }

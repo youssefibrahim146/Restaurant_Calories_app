@@ -11,13 +11,13 @@ import 'package:restaurant_calorie/features/nearby/ui/nearby_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
 
 import 'package:restaurant_calorie/features/edit_profile/ui/edit_profile_screen.dart';
-import 'package:restaurant_calorie/features/last_matched_meal/ui/last_matched_meal_screen.dart';
 import 'package:restaurant_calorie/features/liked_meals/ui/liked_meals_screen.dart';
-import 'package:restaurant_calorie/features/profile/ui/change_password_screen.dart';
-import 'package:restaurant_calorie/features/profile/ui/liked_restaurants_screen.dart';
 import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 
+import '../../features/change_password/ui/change_password_screen.dart';
 import '../../features/community/ui/community_screen.dart';
+import '../../features/last_matched_meals/ui/last_matched_meals_screen.dart';
+import '../../features/liked_restaurants/ui/liked_restaurants_screen.dart';
 import '../../features/login/ui/login_screen.dart';
 import '../../features/main/ui/main_screens.dart';
 import '../../features/match/ui/match_screen.dart';
@@ -68,60 +68,45 @@ class AppRouter {
             ),
           ),
         );
-      case Routes.forgetPassword:
-        return MaterialPageRoute(
-          builder: (context) => const ForgetPasswordScreen(),
-        );
-      case Routes.emailVerification:
+      case Routes.forgetPasswordScreen:
+        return MaterialPageRoute(builder: (context) => const ForgetPasswordScreen());
+      case Routes.emailVerificationScreen:
         return MaterialPageRoute(builder: (context) => EmailVerification());
-      case Routes.resetPassword:
+      case Routes.resetPasswordScreen:
         return MaterialPageRoute(builder: (context) => ResetPassword());
-      case Routes.restaurants:
+      case Routes.restaurantsScreen:
         return MaterialPageRoute(
-          builder: (context) =>
-              RestaurantsScreen(type: arguments as RestaurantType),
+          builder: (context) => RestaurantsScreen(type: arguments as RestaurantType),
         );
-      case Routes.restaurantDetails:
+      case Routes.restaurantDetailsScreen:
         return MaterialPageRoute(
-          builder: (context) =>
-              RestaurantDetailsScreen(restaurant: arguments as Restaurant),
+          builder: (context) => RestaurantDetailsScreen(restaurant: arguments as Restaurant),
         );
       case Routes.mealsScreen:
         return MaterialPageRoute(
-          builder: (context) => MealsScreen(
-            meals: arguments as (List<Meal>, String, RestaurantType?),
-          ),
+          builder: (context) =>
+              MealsScreen(meals: arguments as (List<Meal>, String, RestaurantType?)),
         );
       case Routes.mealDetailsScreen:
-        return MaterialPageRoute(
-          builder: (context) => MealDetailsScreen(meal: arguments as Meal),
-        );
+        return MaterialPageRoute(builder: (context) => MealDetailsScreen(meal: arguments as Meal));
       case Routes.notificationsScreen:
         return MaterialPageRoute(builder: (context) => NotificationsScreen());
       case Routes.reviewsScreen:
         return MaterialPageRoute(builder: (context) => ReviewsScreen());
       case Routes.submitReviewsScreen:
         return MaterialPageRoute(builder: (context) => SubmitReviewScreen());
-      case Routes.profile:
-        return MaterialPageRoute(builder: (context) => ProfileScreen());
-      case Routes.homeScreen:
-        return MaterialPageRoute(builder: (context) => HomeScreen());
-      case Routes.editprofile:
+      case Routes.editProfileScreen:
         return MaterialPageRoute(builder: (context) => EditProfileScreen());
-      case Routes.likeRestaurant:
-        return MaterialPageRoute(
-          builder: (context) => LikedRestaurantsScreen(),
-        );
-      case Routes.likemeal:
+      case Routes.likedRestaurantsScreen:
+        return MaterialPageRoute(builder: (context) => LikedRestaurantsScreen());
+      case Routes.likedMealsScreen:
         return MaterialPageRoute(builder: (context) => LikedMealsScreen());
-      case Routes.lastMatchedmeal:
+      case Routes.lastMatchedMealsScreen:
         return MaterialPageRoute(builder: (context) => LastMatchedMealScreen());
-      case Routes.changePassword:
+      case Routes.changePasswordScreen:
         return MaterialPageRoute(builder: (context) => ChangePasswordScreen());
       default:
-        return MaterialPageRoute(
-          builder: (context) => unknownRoute(settings.name),
-        );
+        return MaterialPageRoute(builder: (context) => unknownRoute(settings.name));
     }
   }
 

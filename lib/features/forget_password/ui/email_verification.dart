@@ -76,7 +76,7 @@ class EmailVerification extends StatelessWidget {
               buttonText: AppStrings.verify,
               buttonWidth: MediaQuery.of(context).size.width,
               onPressed: () {
-                context.pushNamed(Routes.resetPassword);
+                context.pushNamed(Routes.resetPasswordScreen);
               },
             ),
           ],

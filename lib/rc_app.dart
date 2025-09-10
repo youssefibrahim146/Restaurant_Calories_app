@@ -21,12 +21,7 @@ class RCApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: Routes.mainScreens,
-      // hasLaunchedBefore
-      //     ? isLoggedInUser
-      //           ? Routes.mainScreens
-      //           : Routes.loginScreen
-      //     : Routes.splashScreen,
+      initialRoute: Routes.splashScreen,
       onGenerateRoute: appRouter.generateRoute,
       theme: ThemeData(
         primaryColor: ColorsManager.primary,

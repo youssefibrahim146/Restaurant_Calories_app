@@ -128,7 +128,7 @@ class MealVerticalItem extends StatelessWidget {
                               ),
                               children: [
                                 TextSpan(
-                                  text: 'EGP',
+                                  text: AppStrings.currency,
                                   style: TextStyles.font12.copyWith(
                                     color: const Color(0xFF6D6F6B),
                                   ),

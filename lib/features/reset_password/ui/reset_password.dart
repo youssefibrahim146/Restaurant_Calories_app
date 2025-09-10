@@ -1,36 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
+import 'package:restaurant_calorie/features/reset_password/ui/widgets/reset_password_bloc_listener.dart';
+
+import '../../../core/widgets/common_app_bar.dart';
+import '../logic/reset_password_cubit.dart';
 
 class ResetPassword extends StatelessWidget {
-  const ResetPassword({super.key});
+  final String token;
+
+  const ResetPassword({super.key, required this.token});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          AppStrings.resetPassword,
-          style: TextStyles.font20SemiBold.copyWith(
-            color: const Color(0xFF101010),
-          ),
-        ),
-        centerTitle: true,
-        leading: InkWell(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: SvgPicture.asset(AppStrings.arrowLeft),
-          ),
-        ),
-      ),
+      appBar: CommonAppBar(title: AppStrings.resetPassword),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -52,26 +41,29 @@ class ResetPassword extends StatelessWidget {
               ),
             ),
             16.margin,
-            AppTextFormField(
-              hintText: AppStrings.enterPassword,
-              icon: AppStrings.lock,
-              isPasswordField: true,
+            Form(
+              key: context.read<ResetPasswordCubit>().formKey,
+              child: AppTextFormField(
+                controller: context
+                    .read<ResetPasswordCubit>()
+                    .passwordController,
+                keyboardType: TextInputType.visiblePassword,
+                hintText: AppStrings.enterPassword,
+                icon: AppStrings.lock,
+                isPasswordField: true,
+              ),
             ),
             180.margin,
             AppButton(
               buttonText: AppStrings.reset,
               buttonWidth: MediaQuery.of(context).size.width,
               onPressed: () {
-                context.showAppDialog(
-                  icon: AppStrings.done,
-                  title: AppStrings.passwordReset,
-                  message: AppStrings.passwordResetMessage,
-                  onConfirmTap: () {
-                    context.pop();
-                  },
+                context.read<ResetPasswordCubit>().validateThenResetPassword(
+                  token,
                 );
               },
             ),
+            ResetPasswordBlocListener(),
           ],
         ),
       ),

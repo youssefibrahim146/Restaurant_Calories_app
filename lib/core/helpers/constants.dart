@@ -1,15 +1,16 @@
 bool isLoggedInUser = false;
 bool hasLaunchedBefore = false;
-const String ipAddress = "192.168.1.3";
+const String ipAddress = "192.168.1.110";
 
 class SharedPrefKeys {
-  static const String userId = 'userId';
+  static const String token = 'token';
   static const String hasLaunchedBefore = 'hasLaunchedBefore';
   static const String recentSearches = 'recentSearches';
 }
 
 class AppStrings {
   static const String appName = "Restaurant Calories";
+  static const String currency = "EGP";
   static const String developedBy = "Developed By";
   static const String heda = " HEDA ";
   static const String profile = " Profile ";
@@ -38,8 +39,8 @@ class AppStrings {
   static const String youAgreeToOur = "you agree to our ";
   static const String termsAndConditions = "Terms & Conditions and Privacy Policy.";
   static const String rememberMe = "Remember me";
-  static const String forgotPassword = "Forget Password?";
-  static const String forgotPassword2 = "Forget Password";
+  static const String forgotPasswordQuestion = "Forget Password?";
+  static const String forgotPassword = "Forget Password";
   static const String dontHaveAccount = "Don’t have an account? ";
   static const String alreadyHaveAccount = "Already have an account? ";
   static const String locationDetails = "Location details";
@@ -106,6 +107,7 @@ class AppStrings {
       "You’ll need to log in again to access your account. Any unsaved changes may be lost.";
   static const String deleteAccountDialogTitle =
       "This action is permanent and will remove all your data, preferences, and activity history. You won’t be able to recover your account later.";
+  static const String calorieMatch = "Calorie Match";
 
   /// Fonts:-
   static const String sfFont = "sf";
@@ -120,6 +122,14 @@ class AppStrings {
   static const String luxuryRestaurantIcon = "$baseImagesUrl/luxury.png";
   static const String fastFoodRestaurantIcon = "$baseImagesUrl/fast_food.png";
   static const String coffeeShop = "$baseImagesUrl/coffee_shop.png";
+  static const String breakfastImage = "$baseImagesUrl/breakfast_image.png";
+  static const String breakfastImageSelected = "$baseImagesUrl/breakfast_image_selected.png";
+  static const String dinnerImage = "$baseImagesUrl/dinner_image.png";
+  static const String dinnerImageSelected = "$baseImagesUrl/dinner_image_selected.png";
+  static const String lunchImage = "$baseImagesUrl/lunch_image.png";
+  static const String lunchImageSelected = "$baseImagesUrl/lunch_image_selected.png";
+  static const String snacksImage = "$baseImagesUrl/snacks_image.png";
+  static const String snacksImageSelected = "$baseImagesUrl/snacks_image_selected.png";
 
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";
@@ -175,4 +185,7 @@ class AppStrings {
   static const String logoutDialogIcon = "$baseIconsUrl/logout_dialog_icon.svg";
   static const String deleteAccountDialogIcon = "$baseIconsUrl/delete_account_dialog_icon.svg";
   static const String security = "$baseIconsUrl/security.svg";
+  static const String dollarCircle = "$baseIconsUrl/dollar_circle.svg";
+  static const String filterTick = "$baseIconsUrl/filter_tick.svg";
+  static const String repeatCircle = "$baseIconsUrl/repeat_circle.svg";
 }

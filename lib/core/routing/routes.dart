@@ -21,4 +21,5 @@ class Routes {
   static const String likedMealsScreen = '/likedMealsScreen';
   static const String lastMatchedMealsScreen = '/lastMatchedMealsScreen';
   static const String changePasswordScreen = '/changePasswordScreen';
+  static const String filterResultScreen = '/filterResultScreen';
 }

@@ -40,9 +40,14 @@ class RestaurantsScreen extends StatelessWidget {
       appBar: CommonAppBar(
         title: title,
         actionIcon: SvgPicture.asset(
-          title == 'Luxury' || title == 'Fast Food'
+          title == 'Luxury'
+              ? AppStrings.forkKnife
+              : title == 'Fast Food'
               ? AppStrings.hamburger
               : AppStrings.coffee,
+          colorFilter: ColorFilter.mode(const Color(0xFF234424), BlendMode.srcIn),
+          width: 24,
+          height: 24,
         ),
       ),
       body: ListView.separated(

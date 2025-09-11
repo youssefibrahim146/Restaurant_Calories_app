@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/di/dependency_injection.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
-import 'package:restaurant_calorie/features/community/ui/widgets/common_community.dart';
+
 import 'package:restaurant_calorie/features/filter_result/logic/filter_result_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/logic/forgot_password_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
@@ -137,8 +137,7 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (context) => LikedRestaurantsScreen(),
         );
-      case Routes.commoncommunity:
-        return MaterialPageRoute(builder: (context) => CommonCommunity());
+
       case Routes.likedMealsScreen:
         return MaterialPageRoute(builder: (context) => LikedMealsScreen());
       case Routes.lastMatchedMealsScreen:

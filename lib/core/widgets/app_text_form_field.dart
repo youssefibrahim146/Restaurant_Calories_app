@@ -19,7 +19,8 @@ class AppTextFormField extends StatefulWidget {
   final bool readOnly;
   final String? suffixText;
   final bool filled;
-
+  final String? prefixIcon;
+  final TextStyle hintStyle;
   const AppTextFormField({
     super.key,
     this.icon,
@@ -34,6 +35,12 @@ class AppTextFormField extends StatefulWidget {
     this.readOnly = false,
     this.suffixText,
     this.filled = true,
+    this.prefixIcon,
+    this.hintStyle = const TextStyle(
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF6D6F6B),
+    ),
   });
 
   @override
@@ -66,7 +73,9 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       controller: widget.controller,
       validator: widget.isPasswordField
           ? (text) {
-              if (text == null || text.isEmpty || !AppRegex.isPasswordValid(text)) {
+              if (text == null ||
+                  text.isEmpty ||
+                  !AppRegex.isPasswordValid(text)) {
                 return 'Please enter a valid password';
               }
               return null;
@@ -79,14 +88,21 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         suffixText: widget.suffixText,
         fillColor: Colors.white,
         filled: widget.filled,
-        prefixIcon: widget.icon != null
-            ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(widget.icon!))
+        prefixIcon: widget.prefixIcon != null
+            ? Padding(
+                padding: const EdgeInsets.all(8),
+                child: SvgPicture.asset(
+                  widget.prefixIcon!,
+                  width: 20,
+                  height: 20,
+                ),
+              )
             : null,
         border: border,
         enabledBorder: border,
         focusedBorder: border,
         hintText: widget.hintText,
-        hintStyle: TextStyles.font14Medium.copyWith(color: const Color(0xFF6D6F6B)),
+        hintStyle: widget.hintStyle,
         suffixIcon: widget.isPasswordField ? passwordIcon() : null,
       ),
     );
@@ -100,8 +116,14 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         });
       },
       child: isVisible
-          ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(AppStrings.eye))
-          : Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(AppStrings.eyeSlash)),
+          ? Padding(
+              padding: const EdgeInsets.all(8),
+              child: SvgPicture.asset(AppStrings.eye),
+            )
+          : Padding(
+              padding: const EdgeInsets.all(8),
+              child: SvgPicture.asset(AppStrings.eyeSlash),
+            ),
     );
   }
 }

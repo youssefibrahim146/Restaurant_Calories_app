@@ -8,6 +8,7 @@ import '../theming/colors.dart';
 
 class AppTextFormField extends StatefulWidget {
   final String? icon;
+  final Widget? iconWidget;
   final String? hintText;
   final String? initialValue;
   final bool isPasswordField;
@@ -19,6 +20,7 @@ class AppTextFormField extends StatefulWidget {
   final bool readOnly;
   final String? suffixText;
   final bool filled;
+  final Color hintTextColor;
 
   const AppTextFormField({
     super.key,
@@ -34,6 +36,8 @@ class AppTextFormField extends StatefulWidget {
     this.readOnly = false,
     this.suffixText,
     this.filled = true,
+    this.iconWidget,
+    this.hintTextColor = const Color(0xFF6D6F6B),
   });
 
   @override
@@ -81,12 +85,12 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         filled: widget.filled,
         prefixIcon: widget.icon != null
             ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(widget.icon!))
-            : null,
+            : widget.iconWidget,
         border: border,
         enabledBorder: border,
         focusedBorder: border,
         hintText: widget.hintText,
-        hintStyle: TextStyles.font14Medium.copyWith(color: const Color(0xFF6D6F6B)),
+        hintStyle: TextStyles.font14Medium.copyWith(color: widget.hintTextColor),
         suffixIcon: widget.isPasswordField ? passwordIcon() : null,
       ),
     );

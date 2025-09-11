@@ -29,6 +29,7 @@ import '../../features/match/logic/match_cubit.dart';
 import '../../features/match/ui/match_screen.dart';
 import '../../features/meal_details/ui/meal_details_screen.dart';
 import '../../features/meals/ui/meals_screen.dart';
+import '../../features/nearby/logic/nearby_cubit.dart';
 import '../../features/notifications/ui/notifications_screen.dart';
 import '../../features/onboarding/ui/onboarding_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
@@ -71,6 +72,7 @@ class AppRouter {
             providers: [
               BlocProvider(create: (context) => getIt<BottomNavigationCubit>()),
               BlocProvider(create: (context) => getIt<MatchCubit>()),
+              BlocProvider(create: (context) => getIt<NearbyCubit>()),
               BlocProvider.value(value: getIt<UserCubit>()),
             ],
             child: const MainScreens(

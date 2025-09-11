@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
+import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/features/main/ui/widgets/bottom_navigation.dart';
 
+import '../../../core/routing/routes.dart';
 import '../../../core/widgets/common_app_bar.dart';
 import '../logic/bottom_navigation_cubit.dart';
 
@@ -18,10 +20,28 @@ class MainScreens extends StatelessWidget {
       builder: (context, currentIndex) {
         return Scaffold(
           resizeToAvoidBottomInset: false,
-          appBar: currentIndex == 1
+          appBar: currentIndex == 1 || currentIndex == 2 || currentIndex == 4
               ? CommonAppBar(
-                  title: AppStrings.calorieMatch,
-                  actionIcon: SvgPicture.asset(AppStrings.repeatCircle),
+                  title: currentIndex == 1
+                      ? AppStrings.calorieMatch
+                      : currentIndex == 2
+                      ? 'Order Location'
+                      : currentIndex == 3
+                      ? 'Community'
+                      : 'Profile',
+                  actionIcon: currentIndex == 1 || currentIndex == 2
+                      ? SvgPicture.asset(AppStrings.repeatCircle)
+                      : currentIndex == 3
+                      ? SvgPicture.asset(
+                          AppStrings.communitySelectedIcon,
+                          colorFilter: ColorFilter.mode(const Color(0xFF285328), BlendMode.srcIn),
+                        )
+                      : currentIndex == 4
+                      ? GestureDetector(
+                          onTap: () => context.pushNamed(Routes.editProfileScreen),
+                          child: SvgPicture.asset(AppStrings.edit),
+                        )
+                      : null,
                 )
               : null,
           body: SafeArea(

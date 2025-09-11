@@ -7,6 +7,7 @@ import '../../features/filter_result/logic/filter_result_cubit.dart';
 import '../../features/forget_password/data/repo/forgot_password_repo.dart';
 import '../../features/forget_password/logic/forgot_password_cubit.dart';
 import '../../features/match/logic/match_cubit.dart';
+import '../../features/nearby/logic/nearby_cubit.dart';
 import '../../features/reset_password/data/repo/reset_password_repo.dart';
 import '../../features/reset_password/logic/reset_password_cubit.dart';
 import '../../features/login/logic/login_cubit.dart';
@@ -54,4 +55,7 @@ Future<void> setupGetIt() async {
 
   // filter result
   getIt.registerFactory<FilterResultCubit>(() => FilterResultCubit());
+
+  // nearby
+  getIt.registerFactory<NearbyCubit>(() => NearbyCubit());
 }

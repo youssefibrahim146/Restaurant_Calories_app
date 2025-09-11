@@ -50,6 +50,14 @@ class _CommunityScreenState extends State<CommunityScreen> {
 
   @override
   Widget build(BuildContext context) {
+    List<Map<String, String>> filteredChats = chats;
+    if (selectedCategory == "Groups") {
+      filteredChats = chats
+          .where((chat) => chat["members"]!.isNotEmpty)
+          .toList();
+    } else if (selectedCategory == "Friends") {
+      filteredChats = chats.where((chat) => chat["members"]!.isEmpty).toList();
+    }
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.community,
@@ -169,9 +177,9 @@ class _CommunityScreenState extends State<CommunityScreen> {
 
           Expanded(
             child: ListView.builder(
-              itemCount: chats.length,
+              itemCount: filteredChats.length,
               itemBuilder: (context, index) {
-                final chat = chats[index];
+                final chat = filteredChats[index];
                 return ListTile(
                   leading: CircleAvatar(
                     backgroundColor: const Color(0xFF9ED79E),

@@ -8,6 +8,7 @@ import '../theming/colors.dart';
 
 class AppTextFormField extends StatefulWidget {
   final String? icon;
+  final Widget? iconWidget;
   final String? hintText;
   final String? initialValue;
   final bool isPasswordField;
@@ -19,8 +20,11 @@ class AppTextFormField extends StatefulWidget {
   final bool readOnly;
   final String? suffixText;
   final bool filled;
-  final String? prefixIcon;
-  final TextStyle hintStyle;
+  final Color hintTextColor;
+  final VoidCallback? onTap;
+  final void Function(String value)? onFieldSubmitted;
+  final bool autofocus;
+
   const AppTextFormField({
     super.key,
     this.icon,
@@ -35,12 +39,11 @@ class AppTextFormField extends StatefulWidget {
     this.readOnly = false,
     this.suffixText,
     this.filled = true,
-    this.prefixIcon,
-    this.hintStyle = const TextStyle(
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
-      color: Color(0xFF6D6F6B),
-    ),
+    this.iconWidget,
+    this.hintTextColor = const Color(0xFF6D6F6B),
+    this.onTap,
+    this.onFieldSubmitted,
+    this.autofocus = false,
   });
 
   @override
@@ -67,19 +70,19 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      autofocus: widget.autofocus,
+      onTap: widget.onTap,
       readOnly: widget.readOnly,
       keyboardType: widget.keyboardType,
       cursorColor: ColorsManager.primary,
       controller: widget.controller,
       validator: widget.isPasswordField
           ? (text) {
-              if (text == null ||
-                  text.isEmpty ||
-                  !AppRegex.isPasswordValid(text)) {
-                return 'Please enter a valid password';
-              }
-              return null;
-            }
+        if (text == null || text.isEmpty || !AppRegex.isPasswordValid(text)) {
+          return 'Please enter a valid password';
+        }
+        return null;
+      }
           : widget.validator,
       obscureText: isVisible,
       style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
@@ -88,23 +91,17 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         suffixText: widget.suffixText,
         fillColor: Colors.white,
         filled: widget.filled,
-        prefixIcon: widget.prefixIcon != null
-            ? Padding(
-                padding: const EdgeInsets.all(8),
-                child: SvgPicture.asset(
-                  widget.prefixIcon!,
-                  width: 20,
-                  height: 20,
-                ),
-              )
-            : null,
+        prefixIcon: widget.icon != null
+            ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(widget.icon!))
+            : widget.iconWidget,
         border: border,
         enabledBorder: border,
         focusedBorder: border,
         hintText: widget.hintText,
-        hintStyle: widget.hintStyle,
+        hintStyle: TextStyles.font14Medium.copyWith(color: widget.hintTextColor),
         suffixIcon: widget.isPasswordField ? passwordIcon() : null,
       ),
+      onFieldSubmitted: widget.onFieldSubmitted,
     );
   }
 
@@ -116,14 +113,8 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         });
       },
       child: isVisible
-          ? Padding(
-              padding: const EdgeInsets.all(8),
-              child: SvgPicture.asset(AppStrings.eye),
-            )
-          : Padding(
-              padding: const EdgeInsets.all(8),
-              child: SvgPicture.asset(AppStrings.eyeSlash),
-            ),
+          ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(AppStrings.eye))
+          : Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(AppStrings.eyeSlash)),
     );
   }
 }

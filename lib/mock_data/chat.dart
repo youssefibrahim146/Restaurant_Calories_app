@@ -1,0 +1,35 @@
+enum ChatType { group, individual }
+
+enum ChatStatus { read, unread }
+
+class Chat {
+  final String name;
+  final String imageUrl;
+  final String lastMessage;
+  final String time;
+  final ChatStatus status;
+  final ChatType type;
+  final int? groupMembers;
+
+  Chat({
+    required this.name,
+    required this.imageUrl,
+    required this.lastMessage,
+    required this.time,
+    required this.status,
+    required this.type,
+    this.groupMembers,
+  });
+}
+
+List<Chat> chats = List.generate(10, (index) {
+  return Chat(
+    name: "Chat $index",
+    imageUrl: "assets/images/download.jpeg",
+    lastMessage: "Last message $index",
+    time: "05:34 PM",
+    status: index % 2 == 0 ? ChatStatus.unread : ChatStatus.read,
+    type: index % 2 == 0 ? ChatType.individual : ChatType.group,
+    groupMembers: index % 2 != 0 ? 5 : null,
+  );
+});

@@ -11,9 +11,8 @@ class TextStyles {
     fontSize: 12,
     fontWeight: FontWeightHelper.medium,
   );
-  static final TextStyle font10regular = TextStyle(
+  static final TextStyle font10 = TextStyle(
     fontSize: 10,
-    fontWeight: FontWeightHelper.regular,
   );
 
   static final TextStyle font14Medium = TextStyle(

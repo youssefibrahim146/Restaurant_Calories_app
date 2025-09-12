@@ -22,4 +22,5 @@ class Routes {
   static const String lastMatchedMealsScreen = '/lastMatchedMealsScreen';
   static const String changePasswordScreen = '/changePasswordScreen';
   static const String filterResultScreen = '/filterResultScreen';
+  static const String locationSearchScreen = '/locationSearchScreen';
 }

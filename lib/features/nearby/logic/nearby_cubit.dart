@@ -3,14 +3,19 @@ import 'dart:math' as math;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
+import '../../../core/shared/user/logic/user_cubit.dart';
 import 'nearby_state.dart';
 
 class NearbyCubit extends Cubit<NearbyState> {
-  NearbyCubit() : super(const NearbyState());
+  final UserCubit _userCubit;
 
-  // TODO: replace with user location
-  static const double targetLat = 30.1459151;
-  static const double targetLng = 31.401008;
+  NearbyCubit(this._userCubit) : super(const NearbyState());
+
+  double? get targetLat => _userCubit.currentLat;
+
+  double? get targetLng => _userCubit.currentLng;
+
+  bool get hasTargetLocation => targetLat != null && targetLng != null;
   static const double proximityThreshold = 50.0;
 
   double _degreesToRadians(double degrees) => degrees * (math.pi / 180);
@@ -22,21 +27,22 @@ class NearbyCubit extends Cubit<NearbyState> {
 
     double a =
         math.sin(dLat / 2) * math.sin(dLat / 2) +
-            math.cos(_degreesToRadians(lat1)) *
-                math.cos(_degreesToRadians(lat2)) *
-                math.sin(dLng / 2) *
-                math.sin(dLng / 2);
+        math.cos(_degreesToRadians(lat1)) *
+            math.cos(_degreesToRadians(lat2)) *
+            math.sin(dLng / 2) *
+            math.sin(dLng / 2);
 
     double c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
     return earthRadius * c;
   }
 
   void checkProximity(Position currentPosition) {
+    if (!hasTargetLocation) return;
     double distance = _calculateDistance(
       currentPosition.lat as double,
       currentPosition.lng as double,
-      targetLat,
-      targetLng,
+      targetLat!,
+      targetLng!,
     );
 
     bool shouldShowButton = distance > proximityThreshold;
@@ -55,6 +61,7 @@ class NearbyCubit extends Cubit<NearbyState> {
   }
 
   bool isTappedDefault(double tapLat, double tapLng, {double tolerance = 0.0005}) {
-    return (tapLat - targetLat).abs() < tolerance && (tapLng - targetLng).abs() < tolerance;
+    if (!hasTargetLocation) return false;
+    return (tapLat - targetLat!).abs() < tolerance && (tapLng - targetLng!).abs() < tolerance;
   }
 }

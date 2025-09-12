@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import 'auth_interceptor.dart';
+
 class DioFactory {
   /// private constructor as I don't want to allow creating an instance of this class
   DioFactory._();
@@ -23,6 +25,7 @@ class DioFactory {
   }
 
   static void addDioInterceptor() {
+    dio?.interceptors.add(AuthInterceptor());
     dio?.interceptors.add(
       PrettyDioLogger(
         error: true,

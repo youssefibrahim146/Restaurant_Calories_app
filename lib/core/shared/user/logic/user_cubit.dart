@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 
 import '../../../helpers/constants.dart';
 import '../../../helpers/shared_pref_helper.dart';
@@ -7,6 +8,9 @@ import '../models/user.dart';
 class UserCubit extends Cubit<User?> {
   UserCubit() : super(null);
 
+  double? currentLat;
+  double? currentLng;
+
   void emitUserState(User user) {
     emit(user);
   }
@@ -14,6 +18,8 @@ class UserCubit extends Cubit<User?> {
   Future<void> clearUserState() async {
     await deleteUserToken();
     emit(null);
+    currentLat = null;
+    currentLng = null;
   }
 
   Future<void> saveUserToken(String token) async {
@@ -26,5 +32,25 @@ class UserCubit extends Cubit<User?> {
 
   Future<void> deleteUserToken() async {
     await SharedPrefHelper.removeData(SharedPrefKeys.token);
+  }
+
+  Future<void> initUserLocation() async {
+    try {
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          return;
+        }
+      }
+
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.best),
+      );
+      currentLat = position.latitude;
+      currentLng = position.longitude;
+    } catch (e) {
+      print("Error getting user location: $e");
+    }
   }
 }

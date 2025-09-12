@@ -1,11 +1,10 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+
 import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:restaurant_calorie/core/theming/colors.dart';
-import 'dart:typed_data';
-import 'dart:ui' as ui;
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
 
 import '../theming/styles.dart';
 import '../widgets/app_button.dart';
@@ -274,4 +273,9 @@ extension AssetLoaderExtension on String {
     final ByteData data = await rootBundle.load(this);
     return data.buffer.asUint8List();
   }
+}
+
+double calculateDistanceKm(double startLat, double startLng, double endLat, double endLng) {
+  final distanceInMeters = Geolocator.distanceBetween(startLat, startLng, endLat, endLng);
+  return distanceInMeters / 1000;
 }

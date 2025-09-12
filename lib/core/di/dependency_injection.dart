@@ -6,6 +6,9 @@ import 'package:restaurant_calorie/features/login/data/repo/login_repo.dart';
 import '../../features/filter_result/logic/filter_result_cubit.dart';
 import '../../features/forget_password/data/repo/forgot_password_repo.dart';
 import '../../features/forget_password/logic/forgot_password_cubit.dart';
+import '../../features/location_search/data/networking/mapbox_api_service.dart';
+import '../../features/location_search/data/repos/location_search_repo.dart';
+import '../../features/location_search/logic/location_search_cubit.dart';
 import '../../features/match/logic/match_cubit.dart';
 import '../../features/nearby/logic/nearby_cubit.dart';
 import '../../features/reset_password/data/repo/reset_password_repo.dart';
@@ -24,6 +27,7 @@ Future<void> setupGetIt() async {
   // dio & ApiService
   Dio dio = await DioFactory.getDio();
   getIt.registerLazySingleton<ApiService>(() => ApiService(dio));
+  getIt.registerLazySingleton<MapboxApiService>(() => MapboxApiService(dio));
 
   // user
   getIt.registerLazySingleton<UserCubit>(() => UserCubit());
@@ -57,5 +61,9 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<FilterResultCubit>(() => FilterResultCubit());
 
   // nearby
-  getIt.registerFactory<NearbyCubit>(() => NearbyCubit());
+  getIt.registerFactory<NearbyCubit>(() => NearbyCubit(getIt<UserCubit>()));
+
+  // location search
+  getIt.registerLazySingleton<LocationSearchRepo>(() => LocationSearchRepo(getIt<MapboxApiService>()));
+  getIt.registerFactory<LocationSearchCubit>(() => LocationSearchCubit(getIt<LocationSearchRepo>()));
 }

@@ -7,6 +7,7 @@ import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/features/nearby/ui/widgets/gradient_button.dart';
 
+import '../../location_search/data/models/mapbox_search_response.dart';
 import '../logic/nearby_cubit.dart';
 import '../logic/nearby_state.dart';
 
@@ -26,11 +27,16 @@ class _NearbyScreenState extends State<NearbyScreen> {
 
     final cubit = context.read<NearbyCubit>();
 
+    if (!cubit.hasTargetLocation) {
+      debugPrint("No user location available, skipping default marker.");
+      return;
+    }
+
     try {
       final bytes = await AppStrings.myLocation.loadAssetAsUint8List();
       final marker = await _pointAnnotationManager!.create(
         PointAnnotationOptions(
-          geometry: Point(coordinates: Position(NearbyCubit.targetLng, NearbyCubit.targetLat)),
+          geometry: Point(coordinates: Position(cubit.targetLng!, cubit.targetLat!)),
           image: bytes,
           iconSize: 0.2,
           iconAnchor: IconAnchor.BOTTOM,
@@ -58,6 +64,38 @@ class _NearbyScreenState extends State<NearbyScreen> {
               borderRadius: 8,
               hintTextColor: const Color(0xFFAFB2AE),
               borderColor: const Color(0xFFE7E7E6),
+              keyboardType: TextInputType.none,
+              readOnly: true,
+              onTap: () async {
+                final MapboxFeature? feature = await context.pushNamed(Routes.locationSearchScreen);
+                if (feature != null) {
+                  final lat = feature.lat;
+                  final lng = feature.lng;
+
+                  await _mapboxMap?.flyTo(
+                    CameraOptions(center: Point(coordinates: Position(lng, lat)), zoom: 15),
+                    MapAnimationOptions(duration: 1000),
+                  );
+
+                  if (_pointAnnotationManager != null) {
+                    final bytes = await AppStrings.marker.loadAssetAsUint8List();
+
+                    if (cubit.state.lastMarker != null) {
+                      await _pointAnnotationManager!.delete(cubit.state.lastMarker!);
+                    }
+
+                    final newMarker = await _pointAnnotationManager!.create(
+                      PointAnnotationOptions(
+                        geometry: Point(coordinates: Position(lng, lat)),
+                        image: bytes,
+                        iconSize: 0.2,
+                        iconAnchor: IconAnchor.BOTTOM,
+                      ),
+                    );
+                    cubit.updateLastMarker(newMarker);
+                  }
+                }
+              },
             ),
           ),
         ),
@@ -67,18 +105,15 @@ class _NearbyScreenState extends State<NearbyScreen> {
               MapWidget(
                 key: const ValueKey("mapWidget"),
                 cameraOptions: CameraOptions(
-                  center: Point(
-                    coordinates: Position(NearbyCubit.targetLng, NearbyCubit.targetLat),
-                  ),
+                  center: (cubit.targetLat != null && cubit.targetLng != null)
+                      ? Point(coordinates: Position(cubit.targetLng!, cubit.targetLat!))
+                      : null,
                   zoom: 13,
                 ),
                 onMapCreated: (mapboxMap) async {
                   _mapboxMap = mapboxMap;
                   _pointAnnotationManager = await _mapboxMap!.annotations
                       .createPointAnnotationManager();
-                  await _mapboxMap?.location.updateSettings(
-                    LocationComponentSettings(enabled: true, pulsingEnabled: true),
-                  );
                   await _addDefaultMarker();
                 },
                 onCameraChangeListener: (cameraChangedEventData) {

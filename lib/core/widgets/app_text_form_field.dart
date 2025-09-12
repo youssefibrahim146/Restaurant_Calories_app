@@ -21,6 +21,9 @@ class AppTextFormField extends StatefulWidget {
   final String? suffixText;
   final bool filled;
   final Color hintTextColor;
+  final VoidCallback? onTap;
+  final void Function(String value)? onFieldSubmitted;
+  final bool autofocus;
 
   const AppTextFormField({
     super.key,
@@ -38,6 +41,9 @@ class AppTextFormField extends StatefulWidget {
     this.filled = true,
     this.iconWidget,
     this.hintTextColor = const Color(0xFF6D6F6B),
+    this.onTap,
+    this.onFieldSubmitted,
+    this.autofocus = false,
   });
 
   @override
@@ -64,6 +70,8 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      autofocus: widget.autofocus,
+      onTap: widget.onTap,
       readOnly: widget.readOnly,
       keyboardType: widget.keyboardType,
       cursorColor: ColorsManager.primary,
@@ -93,6 +101,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         hintStyle: TextStyles.font14Medium.copyWith(color: widget.hintTextColor),
         suffixIcon: widget.isPasswordField ? passwordIcon() : null,
       ),
+      onFieldSubmitted: widget.onFieldSubmitted,
     );
   }
 

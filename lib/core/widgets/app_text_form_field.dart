@@ -78,11 +78,11 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       controller: widget.controller,
       validator: widget.isPasswordField
           ? (text) {
-              if (text == null || text.isEmpty || !AppRegex.isPasswordValid(text)) {
-                return 'Please enter a valid password';
-              }
-              return null;
-            }
+        if (text == null || text.isEmpty || !AppRegex.isPasswordValid(text)) {
+          return 'Please enter a valid password';
+        }
+        return null;
+      }
           : widget.validator,
       obscureText: isVisible,
       style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),

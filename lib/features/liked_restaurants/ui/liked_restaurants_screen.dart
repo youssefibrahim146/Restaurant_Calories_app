@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-import 'package:restaurant_calorie/core/theming/styles.dart';
+
 import 'package:restaurant_calorie/core/widgets/restaurant_item.dart';
 import 'package:restaurant_calorie/mock_data/restaurant.dart';
 
@@ -16,7 +16,11 @@ class LikedRestaurantsScreen extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.likedRestaurants,
-        actionIcon: SvgPicture.asset(AppStrings.forkKnifeFilled, width: 24, height: 24),
+        actionIcon: SvgPicture.asset(
+          AppStrings.forkKnifeFilled,
+          width: 24,
+          height: 24,
+        ),
       ),
       body: ListView.separated(
         padding: EdgeInsets.all(16),

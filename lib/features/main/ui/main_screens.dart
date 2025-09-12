@@ -20,8 +20,9 @@ class MainScreens extends StatelessWidget {
       builder: (context, currentIndex) {
         return Scaffold(
           resizeToAvoidBottomInset: false,
-          appBar: currentIndex == 1 || currentIndex == 2 || currentIndex == 4
+          appBar: currentIndex == 1 || currentIndex == 2 || currentIndex == 3 || currentIndex == 4
               ? CommonAppBar(
+                  enableBack: false,
                   title: currentIndex == 1
                       ? AppStrings.calorieMatch
                       : currentIndex == 2

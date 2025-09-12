@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:restaurant_calorie/rc_app.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'core/di/dependency_injection.dart';
@@ -14,13 +15,14 @@ void main() async {
   await checkIsLaunchedBefore();
   await checkIsLoggedIn();
   Bloc.observer = AppBlocObserver();
+  String ACCESS_TOKEN =
+      'pk.eyJ1Ijoia2hhbGVkMTEzIiwiYSI6ImNtZmVjZDBpNzA1bzYya3Nnemtta3UwYTEifQ.aleOff3dYFmmUxq8qZf2xA';
+  MapboxOptions.setAccessToken(ACCESS_TOKEN);
   runApp(RCApp(appRouter: AppRouter()));
 }
 
 Future<void> checkIsLaunchedBefore() async {
-  bool isLaunchedBefore = await SharedPrefHelper.getBool(
-    SharedPrefKeys.hasLaunchedBefore,
-  );
+  bool isLaunchedBefore = await SharedPrefHelper.getBool(SharedPrefKeys.hasLaunchedBefore);
   hasLaunchedBefore = isLaunchedBefore;
 }
 

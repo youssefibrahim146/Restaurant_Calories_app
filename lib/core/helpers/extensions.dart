@@ -1,6 +1,9 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+
 import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 
 import '../theming/styles.dart';
@@ -101,14 +104,8 @@ extension DialogExtension on BuildContext {
           width: 60,
           height: 60,
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: const CircularProgressIndicator(
-            color: ColorsManager.primary,
-            strokeWidth: 4,
-          ),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+          child: const CircularProgressIndicator(color: ColorsManager.primary, strokeWidth: 4),
         ),
       ),
     );
@@ -269,4 +266,16 @@ extension DateTimeFormatting on DateTime {
   }
 
   bool isSameDay(DateTime date) => year == date.year && month == date.month && day == date.day;
+}
+
+extension AssetLoaderExtension on String {
+  Future<Uint8List> loadAssetAsUint8List() async {
+    final ByteData data = await rootBundle.load(this);
+    return data.buffer.asUint8List();
+  }
+}
+
+double calculateDistanceKm(double startLat, double startLng, double endLat, double endLng) {
+  final distanceInMeters = Geolocator.distanceBetween(startLat, startLng, endLat, endLng);
+  return distanceInMeters / 1000;
 }

@@ -204,4 +204,9 @@ class AppStrings {
   static const String dollarCircle = "$baseIconsUrl/dollar_circle.svg";
   static const String filterTick = "$baseIconsUrl/filter_tick.svg";
   static const String repeatCircle = "$baseIconsUrl/repeat_circle.svg";
+  static const String marker = "$baseIconsUrl/marker.png";
+  static const String myLocation = "$baseIconsUrl/my_location.png";
+
+  /// Jsons:-
+  static const String noResults = "assets/jsons/no_result.json";
 }

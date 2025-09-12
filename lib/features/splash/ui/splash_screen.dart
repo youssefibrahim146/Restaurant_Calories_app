@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/widgets/wavy_background.dart';
 
 import '../../../core/routing/routes.dart';
+import '../../../core/shared/user/logic/user_cubit.dart';
 import '../../../core/widgets/heda_widget.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -16,27 +18,28 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
-    Future.delayed(const Duration(seconds: 2), () {
-      if (hasLaunchedBefore) {
-        if (isLoggedInUser) {
-          context.pushNamedAndRemoveUntil(
-            Routes.mainScreens,
-            predicate: (_) => false,
-          );
-        } else {
-          context.pushNamedAndRemoveUntil(
-            Routes.loginScreen,
-            predicate: (_) => false,
-          );
-        }
-      } else {
-        context.pushNamedAndRemoveUntil(
-          Routes.onboardingScreen,
-          predicate: (_) => false,
-        );
-      }
-    });
     super.initState();
+    _init();
+  }
+
+  Future<void> _init() async {
+    try {
+      await context.read<UserCubit>().initUserLocation();
+    } catch (e) {
+      debugPrint("Failed to get location: $e");
+    }
+
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (hasLaunchedBefore) {
+      if (isLoggedInUser) {
+        context.pushNamedAndRemoveUntil(Routes.mainScreens, predicate: (_) => false);
+      } else {
+        context.pushNamedAndRemoveUntil(Routes.loginScreen, predicate: (_) => false);
+      }
+    } else {
+      context.pushNamedAndRemoveUntil(Routes.onboardingScreen, predicate: (_) => false);
+    }
   }
 
   @override
@@ -66,10 +69,7 @@ class _SplashScreenState extends State<SplashScreen> {
               height: 120,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 20),
-            child: HedaWidget(),
-          ),
+          Padding(padding: const EdgeInsets.only(bottom: 20), child: HedaWidget()),
         ],
       ),
     );

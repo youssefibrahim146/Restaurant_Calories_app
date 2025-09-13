@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:restaurant_calorie/features/home/data/models/offer.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../logic/ads_cubit.dart';
+import '../../logic/ads_state.dart';
 import 'offer_card.dart';
+import 'offer_card_skeleton.dart';
 
 class OffersSlider extends StatefulWidget {
   const OffersSlider({super.key});
@@ -21,15 +24,34 @@ class _OffersSliderState extends State<OffersSlider> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 170,
-      width: double.infinity,
-      child: PageView.builder(
-        controller: _pageController,
-        itemCount: offers.length,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (context, index) => OfferCard(offer: offers[index]),
-      ),
+    return BlocBuilder<AdsCubit, AdsState>(
+      builder: (context, state) {
+        return state.when(
+          initial: () => SizedBox.shrink(),
+          loading: () => SizedBox(
+            height: 170,
+            width: double.infinity,
+            child: PageView.builder(
+              controller: _pageController,
+              itemCount: 3,
+              scrollDirection: Axis.horizontal,
+              itemBuilder: (context, index) => const OfferCardSkeleton(),
+            ),
+          ),
+          success: (ads) => SizedBox(
+            height: 170,
+            width: double.infinity,
+            child: PageView.builder(
+              controller: _pageController,
+              itemCount: ads.length,
+              scrollDirection: Axis.horizontal,
+              itemBuilder: (context, index) => OfferCard(ad: ads[index], index: index),
+            ),
+          ),
+          // error: (message) => Center(child: Text(message)),
+          error: (message) => SizedBox.shrink(),
+        );
+      },
     );
   }
 

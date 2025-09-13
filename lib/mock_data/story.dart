@@ -1,10 +1,15 @@
 class Story {
   final String name;
   final String imageUrl;
+  final String title;
 
-  Story({required this.name, required this.imageUrl});
+  Story({required this.name, required this.title, required this.imageUrl});
 }
 
 List<Story> stories = List.generate(10, (index) {
-  return Story(name: "Person $index", imageUrl: "assets/images/download.jpeg");
+  return Story(
+    name: "Person $index",
+    title: "burger vibes 🍔 10/10 @MacDonald’s",
+    imageUrl: "assets/images/caribou.jpg",
+  );
 });

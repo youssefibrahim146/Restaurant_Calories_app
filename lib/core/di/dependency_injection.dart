@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
+import 'package:restaurant_calorie/features/home/data/repo/ads_repo.dart';
+import 'package:restaurant_calorie/features/home/logic/ads_cubit.dart';
 import 'package:restaurant_calorie/features/login/data/repo/login_repo.dart';
 
 import '../../features/filter_result/logic/filter_result_cubit.dart';
@@ -18,6 +20,7 @@ import '../../features/main/logic/bottom_navigation_cubit.dart';
 import '../../features/onboarding/logic/onboarding_cubit.dart';
 import '../../features/signup/data/repo/signup_repo.dart';
 import '../../features/signup/logic/signup_cubit.dart';
+import '../../features/story/logic/story_cubit.dart';
 import '../networking/api_service.dart';
 import '../networking/dio_factory.dart';
 
@@ -66,4 +69,11 @@ Future<void> setupGetIt() async {
   // location search
   getIt.registerLazySingleton<LocationSearchRepo>(() => LocationSearchRepo(getIt<MapboxApiService>()));
   getIt.registerFactory<LocationSearchCubit>(() => LocationSearchCubit(getIt<LocationSearchRepo>()));
+
+  // ad
+  getIt.registerLazySingleton<AdsRepo>(() => AdsRepo(getIt<ApiService>()));
+  getIt.registerFactory<AdsCubit>(() => AdsCubit(getIt<AdsRepo>()));
+
+  // story
+  getIt.registerFactory<StoryCubit>(() => StoryCubit());
 }

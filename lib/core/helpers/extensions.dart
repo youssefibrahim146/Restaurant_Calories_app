@@ -279,3 +279,21 @@ double calculateDistanceKm(double startLat, double startLng, double endLat, doub
   final distanceInMeters = Geolocator.distanceBetween(startLat, startLng, endLat, endLng);
   return distanceInMeters / 1000;
 }
+
+extension FormatWithNewlines on String {
+  String formatWithFirstAndRest() {
+    final words = trim().split(RegExp(r'\s+'));
+    if (words.isEmpty) return this;
+
+    final buffer = StringBuffer();
+
+    buffer.writeln(words.first);
+
+    for (var i = 1; i < words.length; i += 3) {
+      final end = (i + 3 < words.length) ? i + 3 : words.length;
+      buffer.writeln(words.sublist(i, end).join(' '));
+    }
+
+    return buffer.toString().trim();
+  }
+}

@@ -5,22 +5,35 @@ import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
 
 import '../../../../core/helpers/constants.dart';
+import '../../../../core/widgets/image_network.dart';
+import '../../data/models/ads_response.dart';
 import '../../data/models/offer.dart';
 
 class OfferCard extends StatelessWidget {
-  final Offer offer;
+  final Ad ad;
+  final int index;
 
-  const OfferCard({super.key, required this.offer});
+  const OfferCard({super.key, required this.ad, required this.index});
 
   @override
   Widget build(BuildContext context) {
+    final List<List<Color>> colorSets = [
+      [Color(0xFF6DBC6C), Color(0xFF9ED79E)],
+      [Color(0xFF202125), Color(0xFF2E2F34)],
+      [Color(0xFF670101), Color(0xFF831212)],
+      [Color(0xFFFE9D02), Color(0xFFFFA91E)],
+    ];
+
+    List<Color> getColors(int index) {
+      return colorSets[index % colorSets.length];
+    }
+
     return Container(
       padding: const EdgeInsets.all(20),
       margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-      width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFF6DBC6C), Color(0xFF9ED79E)],
+          colors: getColors(index),
           stops: [0.5, 0.5],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -33,44 +46,37 @@ class OfferCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Text('Get', style: TextStyles.font12.copyWith(color: const Color(0xFFE7E7E6))),
+              // RichText(
+              //   text: TextSpan(
+              //     text: '${ad.percentage}%',
+              //     style: TextStyles.font18Bold.copyWith(color: const Color(0xFF306C30)),
+              //     children: [
+              //       TextSpan(
+              //         text: 'off',
+              //         style: TextStyles.font12.copyWith(color: const Color(0xFFE7E7E6)),
+              //       ),
+              //     ],
+              //   ),
+              // ),
+              // Text(
+              //   'on your first meal!',
+              //   style: TextStyles.font12.copyWith(color: Color(0xFFE7E7E6)),
+              // ),
               Text(
-                'Get',
-                style: TextStyles.font12.copyWith(
-                  color: const Color(0xFFE7E7E6),
-                ),
-              ),
-              RichText(
-                text: TextSpan(
-                  text: '${offer.percentage}%',
-                  style: TextStyles.font18Bold.copyWith(
-                    color: const Color(0xFF306C30),
-                  ),
-                  children: [
-                    TextSpan(
-                      text: 'off',
-                      style: TextStyles.font12.copyWith(
-                        color: const Color(0xFFE7E7E6),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                'on your first meal!',
-                style: TextStyles.font12.copyWith(color: Color(0xFFE7E7E6)),
+                ad.description.formatWithFirstAndRest(),
+                style: TextStyles.font14Medium.copyWith(color: const Color(0xFFE7E7E6)),
               ),
               8.margin,
               AppButton(
                 buttonText: 'Order now',
                 onPressed: () {},
-                textStyle: TextStyles.font14Medium.copyWith(
-                  color: Colors.white,
-                ),
+                textStyle: TextStyles.font14Medium.copyWith(color: Colors.white),
                 icon: SvgPicture.asset(AppStrings.arrowRight),
               ),
             ],
           ),
-          Image.asset(offer.image),
+          ImageNetwork(url: ad.imageUrl, errorWidget: SizedBox.shrink()),
         ],
       ),
     );

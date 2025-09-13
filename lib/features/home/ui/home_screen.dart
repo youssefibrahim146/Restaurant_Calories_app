@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
@@ -11,9 +12,22 @@ import 'package:restaurant_calorie/features/home/ui/widgets/offers_slider.dart';
 import '../../../core/helpers/constants.dart';
 import '../../../core/theming/colors.dart';
 import '../../../mock_data/meal.dart';
+import '../logic/ads_cubit.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<AdsCubit>().getAds();
+  }
 
   @override
   Widget build(BuildContext context) {

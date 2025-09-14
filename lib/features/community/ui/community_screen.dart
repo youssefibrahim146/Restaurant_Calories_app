@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-import 'package:restaurant_calorie/core/routing/app_router.dart';
+
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/features/community/ui/widgets/chats_list_view.dart';
@@ -9,7 +9,6 @@ import 'package:restaurant_calorie/features/community/ui/widgets/story_item.dart
 
 import '../../../core/routing/routes.dart';
 import '../../../mock_data/story.dart';
-import '../../story/ui/story_screen.dart';
 
 class CommunityScreen extends StatefulWidget {
   const CommunityScreen({super.key});
@@ -18,10 +17,15 @@ class CommunityScreen extends StatefulWidget {
   State<CommunityScreen> createState() => _CommunityScreenState();
 }
 
-class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProviderStateMixin {
+class _CommunityScreenState extends State<CommunityScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
-  final List<Tab> tabs = const [Tab(text: 'All'), Tab(text: 'Groups'), Tab(text: 'Friends')];
+  final List<Tab> tabs = const [
+    Tab(text: 'All'),
+    Tab(text: 'Groups'),
+    Tab(text: 'Friends'),
+  ];
 
   @override
   void initState() {
@@ -64,7 +68,10 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
                   story: index == 0 ? null : stories[index - 1],
                   addItem: index == 0,
                   onStoryTap: () {
-                    context.pushNamed(Routes.storyScreen, arguments: stories[index - 1]);
+                    context.pushNamed(
+                      Routes.storyScreen,
+                      arguments: stories[index - 1],
+                    );
                   },
                 );
               },

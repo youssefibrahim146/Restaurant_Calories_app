@@ -11,6 +11,7 @@ class SharedPrefKeys {
 class AppStrings {
   static const String appName = "Restaurant Calories";
   static const String community = "Community";
+  static const String sendamessage = "send a message";
   static const String currency = "EGP";
   static const String developedBy = "Developed By";
   static const String heda = " HEDA ";
@@ -205,7 +206,9 @@ class AppStrings {
   static const String filterTick = "$baseIconsUrl/filter_tick.svg";
   static const String repeatCircle = "$baseIconsUrl/repeat_circle.svg";
   static const String marker = "$baseIconsUrl/marker.png";
+  static const String notificationss = "$baseIconsUrl/Vector (7).svg";
   static const String myLocation = "$baseIconsUrl/my_location.png";
+  static const String routeSquare = "$baseIconsUrl/route-square.svg";
 
   /// Jsons:-
   static const String noResults = "assets/jsons/no_result.json";

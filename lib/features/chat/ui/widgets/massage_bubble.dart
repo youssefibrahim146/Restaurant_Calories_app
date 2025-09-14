@@ -1,86 +1,55 @@
 import 'package:flutter/material.dart';
+import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 
 class MessageBubble extends StatelessWidget {
-  const MessageBubble({
-    super.key,
-    required this.text,
-    this.sender,
-    required this.isMe,
-  });
   final bool isMe;
   final String text;
   final String? sender;
+
+  const MessageBubble({super.key, required this.text, this.sender, required this.isMe});
 
   @override
   Widget build(BuildContext context) {
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Padding(
-        padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8.0),
+        padding: const EdgeInsets.all(16),
         child: Row(
           children: [
             if (!isMe) ...[
               CircleAvatar(
                 radius: 16,
-                backgroundImage: NetworkImage(
-                  "https://i.pravatar.cc/150?img=3",
-                ),
+                backgroundImage: NetworkImage("https://i.pravatar.cc/150?img=3"),
               ),
             ],
-
             Flexible(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 10,
-                  horizontal: 4,
+              child: Container(
+                margin: const EdgeInsets.all(4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+                decoration: BoxDecoration(
+                  color: isMe ? const Color(0xFFCAE9C9) : const Color(0xFFF4FAF3),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: Container(
-                  padding: const EdgeInsets.all(5),
-
-                  decoration: BoxDecoration(
-                    color: isMe
-                        ? const Color(0xFFFFFFFF)
-                        : const Color(0xFFF4FAF3),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (sender != null)
-                        Padding(
-                          padding: const EdgeInsets.all(2),
-                          child: Text(
-                            sender!,
-                            style: TextStyles.font12.copyWith(
-                              color: const Color(0xFF306C30),
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      Padding(
-                        padding: const EdgeInsets.all(8),
-                        child: Text(
-                          text,
-                          style: TextStyles.font12.copyWith(
-                            color: const Color(0xFF0D0D0D),
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (sender != null)
+                      Text(
+                        sender!,
+                        style: TextStyles.font12Medium.copyWith(color: const Color(0xFF306C30)),
                       ),
-                    ],
-                  ),
+                    if (sender != null) 6.margin,
+                    Text(text, style: TextStyles.font10.copyWith(color: const Color(0xFF454644))),
+                  ],
                 ),
               ),
             ),
-
             if (isMe) ...[
-              const SizedBox(width: 6),
+              8.margin,
               CircleAvatar(
                 radius: 16,
-                backgroundImage: NetworkImage(
-                  "https://i.pravatar.cc/150?img=5",
-                ),
+                backgroundImage: NetworkImage("https://i.pravatar.cc/150?img=5"),
               ),
             ],
           ],

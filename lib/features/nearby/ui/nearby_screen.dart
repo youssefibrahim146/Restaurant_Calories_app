@@ -160,18 +160,30 @@ class _NearbyScreenState extends State<NearbyScreen> {
                     bottom: 150,
                     right: 16,
                     child: AnimatedOpacity(
-                      opacity: state.showLocationButton ? 1.0 : 0.0,
+                      opacity:
+                          (cubit.targetLat != null &&
+                              cubit.targetLng != null &&
+                              state.showLocationButton)
+                          ? 1.0
+                          : 0.0,
                       duration: const Duration(milliseconds: 300),
                       child: GestureDetector(
-                        onTap: () async {
-                          await _mapboxMap?.flyTo(
-                            CameraOptions(
-                              center: Point(coordinates: Position(31.401008, 30.1459151)),
-                              zoom: 15,
-                            ),
-                            MapAnimationOptions(duration: 1000),
-                          );
-                        },
+                        onTap:
+                            (cubit.targetLat != null &&
+                                cubit.targetLng != null &&
+                                state.showLocationButton)
+                            ? () async {
+                                await _mapboxMap?.flyTo(
+                                  CameraOptions(
+                                    center: Point(
+                                      coordinates: Position(cubit.targetLng!, cubit.targetLat!),
+                                    ),
+                                    zoom: 15,
+                                  ),
+                                  MapAnimationOptions(duration: 1000),
+                                );
+                              }
+                            : null,
                         child: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(

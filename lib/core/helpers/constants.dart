@@ -33,16 +33,13 @@ class AppStrings {
   static const String getStarted = "Get Started";
   static const String signUp = "Sign Up";
   static const String login = "Login";
-  static const String signUpMessage =
-      "Sign up to explore, share, and match your food preferences";
-  static const String loginMessage =
-      "Access your account and pick up right where you left off.";
+  static const String signUpMessage = "Sign up to explore, share, and match your food preferences";
+  static const String loginMessage = "Access your account and pick up right where you left off.";
   static const String enterEmail = "Enter Your Email";
   static const String enterPassword = "Enter Password";
   static const String confirmPassword = "Confirm Password";
   static const String youAgreeToOur = "you agree to our ";
-  static const String termsAndConditions =
-      "Terms & Conditions and Privacy Policy.";
+  static const String termsAndConditions = "Terms & Conditions and Privacy Policy.";
   static const String rememberMe = "Remember me";
   static const String forgotPasswordQuestion = "Forget Password?";
   static const String forgotPassword = "Forget Password";
@@ -107,8 +104,7 @@ class AppStrings {
       "Enter your email address associated with your account.";
   static const String mealDetails = "Meal details";
   static const String ingredients = "Ingredients";
-  static const String passwordChangedSuccessfully =
-      "Password Changed Successfully!";
+  static const String passwordChangedSuccessfully = "Password Changed Successfully!";
   static const String passwordChangedMessage =
       "You can now log in securely using your new password. Stay safe!";
   static const String notifications = "Notifications";
@@ -133,17 +129,13 @@ class AppStrings {
   static const String fastFoodRestaurantIcon = "$baseImagesUrl/fast_food.png";
   static const String coffeeShop = "$baseImagesUrl/coffee_shop.png";
   static const String breakfastImage = "$baseImagesUrl/breakfast_image.png";
-  static const String breakfastImageSelected =
-      "$baseImagesUrl/breakfast_image_selected.png";
+  static const String breakfastImageSelected = "$baseImagesUrl/breakfast_image_selected.png";
   static const String dinnerImage = "$baseImagesUrl/dinner_image.png";
-  static const String dinnerImageSelected =
-      "$baseImagesUrl/dinner_image_selected.png";
+  static const String dinnerImageSelected = "$baseImagesUrl/dinner_image_selected.png";
   static const String lunchImage = "$baseImagesUrl/lunch_image.png";
-  static const String lunchImageSelected =
-      "$baseImagesUrl/lunch_image_selected.png";
+  static const String lunchImageSelected = "$baseImagesUrl/lunch_image_selected.png";
   static const String snacksImage = "$baseImagesUrl/snacks_image.png";
-  static const String snacksImageSelected =
-      "$baseImagesUrl/snacks_image_selected.png";
+  static const String snacksImageSelected = "$baseImagesUrl/snacks_image_selected.png";
 
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";
@@ -180,11 +172,9 @@ class AppStrings {
   static const String nearbyIcon = "$baseIconsUrl/nearby.svg";
   static const String nearbySelectedIcon = "$baseIconsUrl/nearby_selected.svg";
   static const String communityIcon = "$baseIconsUrl/community.svg";
-  static const String communitySelectedIcon =
-      "$baseIconsUrl/community_selected.svg";
+  static const String communitySelectedIcon = "$baseIconsUrl/community_selected.svg";
   static const String profileIcon = "$baseIconsUrl/profile.svg";
-  static const String profileSelectedIcon =
-      "$baseIconsUrl/profile_selected.svg";
+  static const String profileSelectedIcon = "$baseIconsUrl/profile_selected.svg";
   static const String edit = "$baseIconsUrl/edit.svg";
   static const String editFilled = "$baseIconsUrl/edit_filled.svg";
   static const String editPen = "$baseIconsUrl/edit_pen.svg";
@@ -199,16 +189,15 @@ class AppStrings {
   static const String notification = "$baseIconsUrl/notification.svg";
   static const String logout = "$baseIconsUrl/logout.svg";
   static const String logoutDialogIcon = "$baseIconsUrl/logout_dialog_icon.svg";
-  static const String deleteAccountDialogIcon =
-      "$baseIconsUrl/delete_account_dialog_icon.svg";
+  static const String deleteAccountDialogIcon = "$baseIconsUrl/delete_account_dialog_icon.svg";
   static const String security = "$baseIconsUrl/security.svg";
   static const String dollarCircle = "$baseIconsUrl/dollar_circle.svg";
   static const String filterTick = "$baseIconsUrl/filter_tick.svg";
   static const String repeatCircle = "$baseIconsUrl/repeat_circle.svg";
   static const String marker = "$baseIconsUrl/marker.png";
-  static const String notificationss = "$baseIconsUrl/Vector (7).svg";
+  static const String notificationsIcon = "$baseIconsUrl/bell.svg";
   static const String myLocation = "$baseIconsUrl/my_location.png";
-  static const String routeSquare = "$baseIconsUrl/route-square.svg";
+  static const String sendButton = "$baseIconsUrl/send_button.svg";
 
   /// Jsons:-
   static const String noResults = "assets/jsons/no_result.json";

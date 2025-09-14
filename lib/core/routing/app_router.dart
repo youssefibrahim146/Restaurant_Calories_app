@@ -46,6 +46,7 @@ import '../../features/reviews/ui/reviews_screen.dart';
 import '../../features/splash/ui/splash_screen.dart';
 import '../../features/story/logic/story_cubit.dart';
 import '../../features/submit_review/ui/submit_review_screen.dart';
+import '../../mock_data/chat.dart';
 import '../../mock_data/meal.dart';
 import '../../mock_data/restaurant.dart';
 import '../../mock_data/story.dart';
@@ -59,10 +60,8 @@ class AppRouter {
     switch (settings.name) {
       case Routes.splashScreen:
         return MaterialPageRoute(
-          builder: (context) => BlocProvider.value(
-            value: getIt<UserCubit>(),
-            child: const SplashScreen(),
-          ),
+          builder: (context) =>
+              BlocProvider.value(value: getIt<UserCubit>(), child: const SplashScreen()),
         );
       case Routes.onboardingScreen:
         return MaterialPageRoute(
@@ -83,10 +82,8 @@ class AppRouter {
         );
       case Routes.signupScreen:
         return MaterialPageRoute(
-          builder: (context) => BlocProvider(
-            create: (context) => getIt<SignupCubit>(),
-            child: const SignupScreen(),
-          ),
+          builder: (context) =>
+              BlocProvider(create: (context) => getIt<SignupCubit>(), child: const SignupScreen()),
         );
       case Routes.mainScreens:
         return MaterialPageRoute(
@@ -129,24 +126,19 @@ class AppRouter {
         );
       case Routes.restaurantsScreen:
         return MaterialPageRoute(
-          builder: (context) =>
-              RestaurantsScreen(type: arguments as RestaurantType),
+          builder: (context) => RestaurantsScreen(type: arguments as RestaurantType),
         );
       case Routes.restaurantDetailsScreen:
         return MaterialPageRoute(
-          builder: (context) =>
-              RestaurantDetailsScreen(restaurant: arguments as Restaurant),
+          builder: (context) => RestaurantDetailsScreen(restaurant: arguments as Restaurant),
         );
       case Routes.mealsScreen:
         return MaterialPageRoute(
-          builder: (context) => MealsScreen(
-            meals: arguments as (List<Meal>, String, RestaurantType?),
-          ),
+          builder: (context) =>
+              MealsScreen(meals: arguments as (List<Meal>, String, RestaurantType?)),
         );
       case Routes.mealDetailsScreen:
-        return MaterialPageRoute(
-          builder: (context) => MealDetailsScreen(meal: arguments as Meal),
-        );
+        return MaterialPageRoute(builder: (context) => MealDetailsScreen(meal: arguments as Meal));
       case Routes.notificationsScreen:
         return MaterialPageRoute(builder: (context) => NotificationsScreen());
       case Routes.reviewsScreen:
@@ -164,29 +156,19 @@ class AppRouter {
           ),
         );
       case Routes.likedRestaurantsScreen:
-        return MaterialPageRoute(
-          builder: (context) => LikedRestaurantsScreen(),
-        );
+        return MaterialPageRoute(builder: (context) => LikedRestaurantsScreen());
       case Routes.likedMealsScreen:
         return MaterialPageRoute(builder: (context) => LikedMealsScreen());
-      case Routes.chatGroupScreen:
-        return MaterialPageRoute(
-          builder: (context) => ChatScreen(title: "Pizza Lover", isGroup: true),
-        );
       case Routes.lastMatchedMealsScreen:
         return MaterialPageRoute(builder: (context) => LastMatchedMealScreen());
       case Routes.changePasswordScreen:
         return MaterialPageRoute(builder: (context) => ChangePasswordScreen());
       case Routes.chatScreen:
-        return MaterialPageRoute(
-          builder: (context) => ChatScreen(title: 'Manar Rabie'),
-        );
+        return MaterialPageRoute(builder: (context) => ChatScreen(chat: arguments as Chat));
       case Routes.filterResultScreen:
         return MaterialPageRoute(
-          builder: (context) => BlocProvider(
-            create: (context) => FilterResultCubit(),
-            child: FilterResultScreen(),
-          ),
+          builder: (context) =>
+              BlocProvider(create: (context) => FilterResultCubit(), child: FilterResultScreen()),
         );
       case Routes.locationSearchScreen:
         return MaterialPageRoute(
@@ -206,9 +188,7 @@ class AppRouter {
           ),
         );
       default:
-        return MaterialPageRoute(
-          builder: (context) => unknownRoute(settings.name),
-        );
+        return MaterialPageRoute(builder: (context) => unknownRoute(settings.name));
     }
   }
 

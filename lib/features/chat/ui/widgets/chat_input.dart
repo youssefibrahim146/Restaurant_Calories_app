@@ -10,7 +10,7 @@ class ChatInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20, left: 10, right: 10, top: 8),
+      padding: const EdgeInsets.all(16),
       child: Row(
         children: [
           Expanded(
@@ -22,8 +22,8 @@ class ChatInput extends StatelessWidget {
               keyboardType: TextInputType.text,
             ),
           ),
-          8.margin,
-          SvgPicture.asset(AppStrings.routeSquare, height: 32, width: 32),
+          4.margin,
+          SvgPicture.asset(AppStrings.sendButton, height: 40, width: 40),
         ],
       ),
     );

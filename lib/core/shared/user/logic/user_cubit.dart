@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:jwt_decoder/jwt_decoder.dart';
 
 import '../../../helpers/constants.dart';
 import '../../../helpers/shared_pref_helper.dart';
@@ -51,6 +52,20 @@ class UserCubit extends Cubit<User?> {
       currentLng = position.longitude;
     } catch (e) {
       print("Error getting user location: $e");
+    }
+  }
+
+  Future<String?> getUserId() async {
+    try {
+      final token = await getUserToken();
+      if (token.isEmpty) return null;
+
+      final decodedToken = JwtDecoder.decode(token);
+
+      return decodedToken["id"]?.toString();
+    } catch (e) {
+      print("Error decoding user id: $e");
+      return null;
     }
   }
 }

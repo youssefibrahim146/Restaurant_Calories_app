@@ -5,6 +5,8 @@ import 'package:restaurant_calorie/features/home/data/repo/ads_repo.dart';
 import 'package:restaurant_calorie/features/home/logic/ads_cubit.dart';
 import 'package:restaurant_calorie/features/login/data/repo/login_repo.dart';
 
+import '../../features/edit_profile/data/repo/edit_profile_repo.dart';
+import '../../features/edit_profile/logic/edit_profile_cubit.dart';
 import '../../features/filter_result/logic/filter_result_cubit.dart';
 import '../../features/forget_password/data/repo/forgot_password_repo.dart';
 import '../../features/forget_password/logic/forgot_password_cubit.dart';
@@ -13,6 +15,7 @@ import '../../features/location_search/data/repos/location_search_repo.dart';
 import '../../features/location_search/logic/location_search_cubit.dart';
 import '../../features/match/logic/match_cubit.dart';
 import '../../features/nearby/logic/nearby_cubit.dart';
+import '../../features/profile/logic/logout_cubit.dart';
 import '../../features/reset_password/data/repo/reset_password_repo.dart';
 import '../../features/reset_password/logic/reset_password_cubit.dart';
 import '../../features/login/logic/login_cubit.dart';
@@ -23,6 +26,8 @@ import '../../features/signup/logic/signup_cubit.dart';
 import '../../features/story/logic/story_cubit.dart';
 import '../networking/api_service.dart';
 import '../networking/dio_factory.dart';
+import '../shared/profile/logic/profile_cubit.dart';
+import '../shared/profile/repo/profile_repo.dart';
 
 final getIt = GetIt.instance;
 
@@ -41,7 +46,7 @@ Future<void> setupGetIt() async {
 
   // login
   getIt.registerLazySingleton<LoginRepo>(() => LoginRepo(getIt<ApiService>()),);
-  getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginRepo>(), getIt<UserCubit>()));
+  getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginRepo>(), getIt<UserCubit>(), getIt<ProfileCubit>()));
 
   // forgot password
   getIt.registerLazySingleton<ForgotPasswordRepo>(() => ForgotPasswordRepo(getIt<ApiService>()));
@@ -76,4 +81,13 @@ Future<void> setupGetIt() async {
 
   // story
   getIt.registerFactory<StoryCubit>(() => StoryCubit());
+
+  // profile
+  getIt.registerLazySingleton<ProfileRepo>(() => ProfileRepo(getIt<ApiService>()));
+  getIt.registerLazySingleton<ProfileCubit>(() => ProfileCubit(getIt<ProfileRepo>(), getIt<UserCubit>()));
+  getIt.registerFactory<LogoutCubit>(() => LogoutCubit(getIt<UserCubit>()));
+
+  // edit profile
+  getIt.registerLazySingleton<EditProfileRepo>(() => EditProfileRepo(getIt<ApiService>()));
+  getIt.registerFactory<EditProfileCubit>(() => EditProfileCubit(getIt<EditProfileRepo>(), getIt<ProfileCubit>(), getIt<UserCubit>()));
 }

@@ -3,13 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
+import 'package:restaurant_calorie/core/shared/profile/logic/profile_cubit.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/search_filter_widget.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/categories_list.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/home_list.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/offers_slider.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../core/helpers/constants.dart';
+import '../../../core/shared/profile/logic/profile_state.dart';
 import '../../../core/theming/colors.dart';
 import '../../../mock_data/meal.dart';
 import '../logic/ads_cubit.dart';
@@ -22,11 +25,11 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   @override
   void initState() {
     super.initState();
     context.read<AdsCubit>().getAds();
+    context.read<ProfileCubit>().getProfile();
   }
 
   @override
@@ -44,18 +47,11 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
             ),
             2.margin,
-            Icon(
-              Icons.keyboard_arrow_down_sharp,
-              color: const Color(0xFF6D6F6B),
-            ),
+            Icon(Icons.keyboard_arrow_down_sharp, color: const Color(0xFF6D6F6B)),
             const Spacer(),
             IconButton(
               onPressed: () => context.pushNamed(Routes.notificationsScreen),
-              icon: Icon(
-                Icons.notifications_none,
-                size: 24,
-                color: const Color(0xFF6D6F6B),
-              ),
+              icon: Icon(Icons.notifications_none, size: 24, color: const Color(0xFF6D6F6B)),
             ),
           ],
         ),
@@ -64,18 +60,36 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Container(
               padding: EdgeInsets.all(2),
-              decoration: BoxDecoration(
-                color: const Color(0xFFCAE9C9),
-                shape: BoxShape.circle,
-              ),
+              decoration: BoxDecoration(color: const Color(0xFFCAE9C9), shape: BoxShape.circle),
               child: Icon(Icons.person_outline, color: ColorsManager.primary),
             ),
             4.margin,
-            Text(
-              'Khaled Mahmoud',
-              style: TextStyles.font14Medium.copyWith(
-                color: const Color(0xFF252725),
-              ),
+            BlocBuilder<ProfileCubit, ProfileState>(
+              builder: (context, state) {
+                return state.when(
+                  initial: () => SizedBox.shrink(),
+                  loading: () => Container(
+                    width: 120,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Shimmer.fromColors(
+                      baseColor: Colors.grey.shade300,
+                      highlightColor: Colors.grey.shade100,
+                      child: Container(color: Colors.grey),
+                    ),
+                  ),
+                  loaded: (profile) {
+                    return Text(
+                      profile.data!.username,
+                      style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
+                    );
+                  },
+                  error: (message) => SizedBox.shrink(),
+                );
+              },
             ),
           ],
         ),
@@ -101,9 +115,7 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               child: Text(
                 AppStrings.seeAll,
-                style: TextStyles.font12.copyWith(
-                  color: const Color(0xFF6D6F6B),
-                ),
+                style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
               ),
             ),
           ],
@@ -124,9 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               child: Text(
                 AppStrings.seeAll,
-                style: TextStyles.font12.copyWith(
-                  color: const Color(0xFF6D6F6B),
-                ),
+                style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
               ),
             ),
           ],
@@ -147,9 +157,7 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               child: Text(
                 AppStrings.seeAll,
-                style: TextStyles.font12.copyWith(
-                  color: const Color(0xFF6D6F6B),
-                ),
+                style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
               ),
             ),
           ],

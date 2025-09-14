@@ -20,9 +20,9 @@ class SignupCubit extends Cubit<SignupState> {
     emit(const SignupState.loading());
     final response = await _signupRepo.signup(
       SignupRequestBody(
-        fullName: _extractFullNameFromEmail(emailController.text),
-        email: emailController.text,
-        password: passwordController.text,
+        fullName: _extractUsernameFromEmail(emailController.text),
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
       ),
     );
 
@@ -34,7 +34,7 @@ class SignupCubit extends Cubit<SignupState> {
     );
   }
 
-  String _extractFullNameFromEmail(String email) {
+  String _extractUsernameFromEmail(String email) {
     return email.split('@')[0];
   }
 

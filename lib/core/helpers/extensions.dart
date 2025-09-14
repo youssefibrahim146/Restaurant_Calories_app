@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
+import 'package:geocoding/geocoding.dart';
 
 import '../theming/styles.dart';
 import '../widgets/app_button.dart';
@@ -295,5 +296,20 @@ extension FormatWithNewlines on String {
     }
 
     return buffer.toString().trim();
+  }
+}
+
+Future<String?> getAddressFromLatLng(double? latitude, double? longitude) async {
+  try {
+    if (latitude == null || longitude == null) return null;
+    List<Placemark> placemarks = await placemarkFromCoordinates(latitude, longitude);
+
+    if (placemarks.isNotEmpty) {
+      final Placemark place = placemarks.first;
+      return "${place.administrativeArea}, ${place.country}";
+    }
+    return null;
+  } catch (e) {
+    return null;
   }
 }

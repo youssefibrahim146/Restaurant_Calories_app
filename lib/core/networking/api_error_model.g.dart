@@ -8,6 +8,7 @@ part of 'api_error_model.dart';
 
 ApiErrorModel _$ApiErrorModelFromJson(Map<String, dynamic> json) =>
     ApiErrorModel(
+      statusCode: (json['statusCode'] as num?)?.toInt(),
       status: json['status'] as String?,
       message: json['message'] as String?,
       errors: json['data'],
@@ -15,6 +16,7 @@ ApiErrorModel _$ApiErrorModelFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ApiErrorModelToJson(ApiErrorModel instance) =>
     <String, dynamic>{
+      'statusCode': instance.statusCode,
       'status': instance.status,
       'message': instance.message,
       'data': instance.errors,

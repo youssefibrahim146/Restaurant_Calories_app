@@ -5,30 +5,43 @@ import 'api_error_model.dart';
 class ApiErrorHandler {
   static ApiErrorModel handle(dynamic error) {
     if (error is DioException) {
+      final response = error.response;
+
       switch (error.type) {
         case DioExceptionType.connectionError:
-          return ApiErrorModel(message: "Connection to server failed");
+          return ApiErrorModel(
+            statusCode: response?.statusCode,
+            message: "Connection to server failed",
+          );
         case DioExceptionType.cancel:
-          return ApiErrorModel(message: "Request to the server was cancelled");
+          return ApiErrorModel(
+            statusCode: response?.statusCode,
+            message: "Request to the server was cancelled",
+          );
         case DioExceptionType.connectionTimeout:
-          return ApiErrorModel(message: "Connection timeout with the server");
+          return ApiErrorModel(
+            statusCode: response?.statusCode,
+            message: "Connection timeout with the server",
+          );
         case DioExceptionType.unknown:
           return ApiErrorModel(
-            message:
-                "Connection to the server failed due to internet connection",
+            statusCode: response?.statusCode,
+            message: "Connection to the server failed due to internet connection",
           );
         case DioExceptionType.receiveTimeout:
           return ApiErrorModel(
+            statusCode: response?.statusCode,
             message: "Receive timeout in connection with the server",
           );
         case DioExceptionType.badResponse:
-          return _handleError(error.response?.data);
+          return _handleError(response?.data, response?.statusCode);
         case DioExceptionType.sendTimeout:
           return ApiErrorModel(
+            statusCode: response?.statusCode,
             message: "Send timeout in connection with the server",
           );
         default:
-          return ApiErrorModel(message: "Something went wrong");
+          return ApiErrorModel(statusCode: response?.statusCode, message: "Something went wrong");
       }
     } else {
       return ApiErrorModel(message: "Unknown error occurred");
@@ -36,4 +49,5 @@ class ApiErrorHandler {
   }
 }
 
-ApiErrorModel _handleError(dynamic data) => ApiErrorModel.fromJson(data);
+ApiErrorModel _handleError(dynamic data, int? statusCode) =>
+    ApiErrorModel.fromJson(data, statusCode: statusCode);

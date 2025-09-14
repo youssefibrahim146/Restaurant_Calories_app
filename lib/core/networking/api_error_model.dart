@@ -4,14 +4,15 @@ part 'api_error_model.g.dart';
 
 @JsonSerializable()
 class ApiErrorModel {
+  int? statusCode;
   String? status;
   String? message;
   @JsonKey(name: 'data')
   dynamic errors;
 
-  ApiErrorModel({this.status, this.message, this.errors});
+  ApiErrorModel({this.statusCode, this.status, this.message, this.errors});
 
-  factory ApiErrorModel.fromJson(Map<String, dynamic> json) {
+  factory ApiErrorModel.fromJson(Map<String, dynamic> json, {int? statusCode}) {
     dynamic errorsMsg;
 
     switch (json['data']) {
@@ -36,6 +37,7 @@ class ApiErrorModel {
     }
 
     return ApiErrorModel(
+      statusCode: statusCode,
       status: json['status'] ?? 'Unknown Code',
       message: json['message'] ?? 'Something went wrong..! Please try again.',
       errors: errorsMsg,

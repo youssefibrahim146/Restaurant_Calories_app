@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/shared/profile/logic/profile_cubit.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
+import 'package:restaurant_calorie/features/edit_profile/logic/edit_profile_cubit.dart';
+import 'package:restaurant_calorie/features/edit_profile/ui/widgets/edit_profile_bloc_listener.dart';
 
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
@@ -43,18 +47,40 @@ class EditProfileScreen extends StatelessWidget {
                       ],
                     ),
                     16.margin,
-                    _buildTextFormFieldWithLabel("Name"),
-                    12.margin,
-                    _buildTextFormFieldWithLabel("User name"),
-                    12.margin,
-                    _buildTextFormFieldWithLabel("Location"),
+                    Form(
+                      key: context.read<EditProfileCubit>().formKey,
+                      child: Column(
+                        children: [
+                          _buildTextFormFieldWithLabel(
+                            "Name",
+                            context.read<EditProfileCubit>().nameController,
+                            context.read<ProfileCubit>().profile!.data!.user.fullName,
+                          ),
+                          12.margin,
+                          _buildTextFormFieldWithLabel(
+                            "User name",
+                            context.read<EditProfileCubit>().usernameController,
+                            context.read<ProfileCubit>().profile!.data!.username,
+                          ),
+                          12.margin,
+                          _buildTextFormFieldWithLabel(
+                            "Location",
+                            context.read<EditProfileCubit>().locationController,
+                            context.read<ProfileCubit>().profile!.data!.location ?? '',
+                          ),
+                        ],
+                      ),
+                    ),
                     const Spacer(),
                     AppButton(
                       buttonText: AppStrings.saveChanges,
                       buttonWidth: MediaQuery.of(context).size.width,
-                      onPressed: () {},
+                      onPressed: () {
+                        context.read<EditProfileCubit>().validateThenUpdate();
+                      },
                       icon: SvgPicture.asset(AppStrings.arrowRight),
                     ),
+                    EditProfileBlocListener(),
                   ],
                 ),
               ),
@@ -65,7 +91,11 @@ class EditProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTextFormFieldWithLabel(String label) {
+  Widget _buildTextFormFieldWithLabel(
+    String label,
+    TextEditingController controller,
+    String initialValue,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -74,9 +104,17 @@ class EditProfileScreen extends StatelessWidget {
         SizedBox(
           height: 40,
           child: AppTextFormField(
+            initialValue: initialValue,
+            controller: controller,
             filled: false,
             borderRadius: 4,
             borderColor: const Color(0xFFAFB2AE),
+            validator: (value) {
+              if (value!.isEmpty) {
+                return 'Please enter a valid value';
+              }
+              return null;
+            },
           ),
         ),
       ],

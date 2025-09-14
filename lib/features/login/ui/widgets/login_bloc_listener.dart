@@ -1,6 +1,7 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/helpers/constants.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/routing/routes.dart';
 import '../../logic/login_cubit.dart';
@@ -19,14 +20,12 @@ class LoginBlocListener extends StatelessWidget {
 
         state.whenOrNull(
           loading: () {
-              context.showLoadingDialog();
+            context.showLoadingDialog();
           },
           success: () {
             context.pop();
-            context.pushNamedAndRemoveUntil(
-              Routes.mainScreens,
-              predicate: (_) => false,
-            );
+            isLoggedInUser = true;
+            context.pushNamedAndRemoveUntil(Routes.splashScreen, predicate: (_) => false);
           },
           error: (message) {
             context.pop();

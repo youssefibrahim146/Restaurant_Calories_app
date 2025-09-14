@@ -5,11 +5,11 @@ import '../helpers/constants.dart';
 
 class AuthInterceptor extends Interceptor {
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     final requiresAuth = options.extra["requiresAuth"] ?? false;
 
     if (requiresAuth) {
-      final token = SharedPrefHelper.getString(SharedPrefKeys.token);
+      final token = await SharedPrefHelper.getString(SharedPrefKeys.token);
       if (token != null && token.isNotEmpty) {
         options.headers['Authorization'] = 'Bearer $token';
       }

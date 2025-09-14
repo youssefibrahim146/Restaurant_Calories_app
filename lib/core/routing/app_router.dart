@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/di/dependency_injection.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
+import 'package:restaurant_calorie/features/chat/ui/chat_screen.dart';
 import 'package:restaurant_calorie/features/filter_result/logic/filter_result_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/logic/forgot_password_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
@@ -45,6 +46,7 @@ import '../../features/reviews/ui/reviews_screen.dart';
 import '../../features/splash/ui/splash_screen.dart';
 import '../../features/story/logic/story_cubit.dart';
 import '../../features/submit_review/ui/submit_review_screen.dart';
+import '../../mock_data/chat.dart';
 import '../../mock_data/meal.dart';
 import '../../mock_data/restaurant.dart';
 import '../../mock_data/story.dart';
@@ -161,6 +163,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => LastMatchedMealScreen());
       case Routes.changePasswordScreen:
         return MaterialPageRoute(builder: (context) => ChangePasswordScreen());
+      case Routes.chatScreen:
+        return MaterialPageRoute(builder: (context) => ChatScreen(chat: arguments as Chat));
       case Routes.filterResultScreen:
         return MaterialPageRoute(
           builder: (context) =>

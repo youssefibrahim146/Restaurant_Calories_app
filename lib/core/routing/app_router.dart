@@ -4,6 +4,8 @@ import 'package:restaurant_calorie/core/di/dependency_injection.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
 import 'package:restaurant_calorie/features/chat/ui/chat_screen.dart';
+import 'package:restaurant_calorie/features/create_group_new_frinds/ui/friend_screen.dart';
+import 'package:restaurant_calorie/features/create_group_new_frinds/ui/widgets/app_bar_config.dart';
 import 'package:restaurant_calorie/features/filter_result/logic/filter_result_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/logic/forgot_password_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
@@ -60,8 +62,10 @@ class AppRouter {
     switch (settings.name) {
       case Routes.splashScreen:
         return MaterialPageRoute(
-          builder: (context) =>
-              BlocProvider.value(value: getIt<UserCubit>(), child: const SplashScreen()),
+          builder: (context) => BlocProvider.value(
+            value: getIt<UserCubit>(),
+            child: const SplashScreen(),
+          ),
         );
       case Routes.onboardingScreen:
         return MaterialPageRoute(
@@ -82,8 +86,10 @@ class AppRouter {
         );
       case Routes.signupScreen:
         return MaterialPageRoute(
-          builder: (context) =>
-              BlocProvider(create: (context) => getIt<SignupCubit>(), child: const SignupScreen()),
+          builder: (context) => BlocProvider(
+            create: (context) => getIt<SignupCubit>(),
+            child: const SignupScreen(),
+          ),
         );
       case Routes.mainScreens:
         return MaterialPageRoute(
@@ -126,19 +132,24 @@ class AppRouter {
         );
       case Routes.restaurantsScreen:
         return MaterialPageRoute(
-          builder: (context) => RestaurantsScreen(type: arguments as RestaurantType),
+          builder: (context) =>
+              RestaurantsScreen(type: arguments as RestaurantType),
         );
       case Routes.restaurantDetailsScreen:
         return MaterialPageRoute(
-          builder: (context) => RestaurantDetailsScreen(restaurant: arguments as Restaurant),
+          builder: (context) =>
+              RestaurantDetailsScreen(restaurant: arguments as Restaurant),
         );
       case Routes.mealsScreen:
         return MaterialPageRoute(
-          builder: (context) =>
-              MealsScreen(meals: arguments as (List<Meal>, String, RestaurantType?)),
+          builder: (context) => MealsScreen(
+            meals: arguments as (List<Meal>, String, RestaurantType?),
+          ),
         );
       case Routes.mealDetailsScreen:
-        return MaterialPageRoute(builder: (context) => MealDetailsScreen(meal: arguments as Meal));
+        return MaterialPageRoute(
+          builder: (context) => MealDetailsScreen(meal: arguments as Meal),
+        );
       case Routes.notificationsScreen:
         return MaterialPageRoute(builder: (context) => NotificationsScreen());
       case Routes.reviewsScreen:
@@ -156,19 +167,45 @@ class AppRouter {
           ),
         );
       case Routes.likedRestaurantsScreen:
-        return MaterialPageRoute(builder: (context) => LikedRestaurantsScreen());
+        return MaterialPageRoute(
+          builder: (context) => LikedRestaurantsScreen(),
+        );
       case Routes.likedMealsScreen:
         return MaterialPageRoute(builder: (context) => LikedMealsScreen());
       case Routes.lastMatchedMealsScreen:
         return MaterialPageRoute(builder: (context) => LastMatchedMealScreen());
       case Routes.changePasswordScreen:
         return MaterialPageRoute(builder: (context) => ChangePasswordScreen());
+      case Routes.createGroup:
+        return MaterialPageRoute(
+          builder: (context) => FriendScreen(
+            title: "Create Group",
+            buttonText: "Create Group",
+            showGroupName: true,
+            isGroupMode: true,
+            appBarConfig: mockAppBars[0],
+          ),
+        );
+      case Routes.newFriends:
+        return MaterialPageRoute(
+          builder: (context) => FriendScreen(
+            title: "Add New Friend",
+            buttonText: "Add Friend",
+            showGroupName: false,
+            isGroupMode: false,
+            appBarConfig: mockAppBars[1],
+          ),
+        );
       case Routes.chatScreen:
-        return MaterialPageRoute(builder: (context) => ChatScreen(chat: arguments as Chat));
+        return MaterialPageRoute(
+          builder: (context) => ChatScreen(chat: arguments as Chat),
+        );
       case Routes.filterResultScreen:
         return MaterialPageRoute(
-          builder: (context) =>
-              BlocProvider(create: (context) => FilterResultCubit(), child: FilterResultScreen()),
+          builder: (context) => BlocProvider(
+            create: (context) => FilterResultCubit(),
+            child: FilterResultScreen(),
+          ),
         );
       case Routes.locationSearchScreen:
         return MaterialPageRoute(
@@ -188,7 +225,9 @@ class AppRouter {
           ),
         );
       default:
-        return MaterialPageRoute(builder: (context) => unknownRoute(settings.name));
+        return MaterialPageRoute(
+          builder: (context) => unknownRoute(settings.name),
+        );
     }
   }
 

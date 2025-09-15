@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-import 'package:restaurant_calorie/core/shared/profile/logic/profile_cubit.dart';
+
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
@@ -19,20 +19,29 @@ class EditProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.editProfile,
-        actionIcon: SvgPicture.asset(AppStrings.editFilled, width: 24, height: 24),
+        actionIcon: SvgPicture.asset(
+          AppStrings.editFilled,
+          width: 24,
+          height: 24,
+        ),
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight - 60),
+              constraints: BoxConstraints(
+                minHeight: constraints.maxHeight - 60,
+              ),
               child: IntrinsicHeight(
                 child: Column(
                   children: [
                     Stack(
                       children: [
-                        CircleAvatar(radius: 50, backgroundImage: AssetImage('assets/avatar.jpg')),
+                        CircleAvatar(
+                          radius: 50,
+                          backgroundImage: AssetImage('assets/avatar.jpg'),
+                        ),
                         Positioned(
                           bottom: 5,
                           right: 5,
@@ -40,7 +49,10 @@ class EditProfileScreen extends StatelessWidget {
                             width: 24,
                             height: 24,
                             padding: EdgeInsets.all(2),
-                            decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                            ),
                             child: SvgPicture.asset(AppStrings.editPen),
                           ),
                         ),
@@ -103,7 +115,10 @@ class EditProfileScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyles.font16Medium.copyWith(color: Color(0xFF3D3D3C))),
+        Text(
+          label,
+          style: TextStyles.font16Medium.copyWith(color: Color(0xFF3D3D3C)),
+        ),
         4.margin,
         SizedBox(
           height: 40,

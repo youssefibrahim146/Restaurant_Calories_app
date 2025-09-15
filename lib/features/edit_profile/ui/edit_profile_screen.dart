@@ -47,6 +47,7 @@ class EditProfileScreen extends StatelessWidget {
                       ],
                     ),
                     16.margin,
+                    // TODO: change later
                     Form(
                       key: context.read<EditProfileCubit>().formKey,
                       child: Column(
@@ -54,19 +55,22 @@ class EditProfileScreen extends StatelessWidget {
                           _buildTextFormFieldWithLabel(
                             "Name",
                             context.read<EditProfileCubit>().nameController,
-                            context.read<ProfileCubit>().profile!.data!.user.fullName,
+                            '',
+                            // context.read<ProfileCubit>().profile!.data!.user.fullName,
                           ),
                           12.margin,
                           _buildTextFormFieldWithLabel(
                             "User name",
                             context.read<EditProfileCubit>().usernameController,
-                            context.read<ProfileCubit>().profile!.data!.username,
+                            '',
+                            // context.read<ProfileCubit>().profile!.data!.username,
                           ),
                           12.margin,
                           _buildTextFormFieldWithLabel(
                             "Location",
                             context.read<EditProfileCubit>().locationController,
-                            context.read<ProfileCubit>().profile!.data!.location ?? '',
+                            '',
+                            // context.read<ProfileCubit>().profile!.data!.location ?? '',
                           ),
                         ],
                       ),

@@ -17,15 +17,10 @@ class CommunityScreen extends StatefulWidget {
   State<CommunityScreen> createState() => _CommunityScreenState();
 }
 
-class _CommunityScreenState extends State<CommunityScreen>
-    with SingleTickerProviderStateMixin {
+class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
-  final List<Tab> tabs = const [
-    Tab(text: 'All'),
-    Tab(text: 'Groups'),
-    Tab(text: 'Friends'),
-  ];
+  final List<Tab> tabs = const [Tab(text: 'All'), Tab(text: 'Groups'), Tab(text: 'Friends')];
 
   @override
   void initState() {
@@ -68,10 +63,7 @@ class _CommunityScreenState extends State<CommunityScreen>
                   story: index == 0 ? null : stories[index - 1],
                   addItem: index == 0,
                   onStoryTap: () {
-                    context.pushNamed(
-                      Routes.storyScreen,
-                      arguments: stories[index - 1],
-                    );
+                    context.pushNamed(Routes.storyScreen, arguments: stories[index - 1]);
                   },
                 );
               },
@@ -92,7 +84,11 @@ class _CommunityScreenState extends State<CommunityScreen>
           Expanded(
             child: TabBarView(
               controller: _tabController,
-              children: [ChatsListView(), ChatsListView(), ChatsListView()],
+              children: [
+                ChatsListView(tabType: TabType.all),
+                ChatsListView(tabType: TabType.friends),
+                ChatsListView(tabType: TabType.groups),
+              ],
             ),
           ),
         ],

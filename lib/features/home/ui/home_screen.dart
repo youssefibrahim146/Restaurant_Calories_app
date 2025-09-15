@@ -28,8 +28,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<AdsCubit>().getAds();
-    context.read<ProfileCubit>().getProfile();
+    // TODO: change later
+    // context.read<AdsCubit>().getAds();
+    // context.read<ProfileCubit>().getProfile();
   }
 
   @override
@@ -64,33 +65,35 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Icon(Icons.person_outline, color: ColorsManager.primary),
             ),
             4.margin,
-            BlocBuilder<ProfileCubit, ProfileState>(
-              builder: (context, state) {
-                return state.when(
-                  initial: () => SizedBox.shrink(),
-                  loading: () => Container(
-                    width: 120,
-                    height: 16,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Shimmer.fromColors(
-                      baseColor: Colors.grey.shade300,
-                      highlightColor: Colors.grey.shade100,
-                      child: Container(color: Colors.grey),
-                    ),
-                  ),
-                  loaded: (profile) {
-                    return Text(
-                      profile.data!.username,
-                      style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
-                    );
-                  },
-                  error: (message) => SizedBox.shrink(),
-                );
-              },
-            ),
+            // TODO: change later
+            // BlocBuilder<ProfileCubit, ProfileState>(
+            //   builder: (context, state) {
+            //     return state.when(
+            //       initial: () => SizedBox.shrink(),
+            //       loading: () => Container(
+            //         width: 120,
+            //         height: 16,
+            //         decoration: BoxDecoration(
+            //           color: Colors.grey.shade300,
+            //           borderRadius: BorderRadius.circular(4),
+            //         ),
+            //         child: Shimmer.fromColors(
+            //           baseColor: Colors.grey.shade300,
+            //           highlightColor: Colors.grey.shade100,
+            //           child: Container(color: Colors.grey),
+            //         ),
+            //       ),
+            //       loaded: (profile) {
+            //         return Text(
+            //           profile.data!.username,
+            //           style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
+            //         );
+            //       },
+            //       error: (message) => SizedBox.shrink(),
+            //     );
+            //   },
+            // ),
+            Text("Khaled", style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725))),
           ],
         ),
         12.margin,

@@ -50,26 +50,18 @@ class LoginScreen extends StatelessWidget {
                               ),
                               6.margin,
                               Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 30,
-                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 30),
                                 child: Text(
                                   AppStrings.loginMessage,
                                   textAlign: TextAlign.center,
-                                  style: TextStyles.font14.copyWith(
-                                    color: const Color(0xFF6D6F6B),
-                                  ),
+                                  style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
                                 ),
                               ),
                               16.margin,
                               EmailAndPasswordFields(
                                 formKey: context.read<LoginCubit>().formKey,
-                                emailController: context
-                                    .read<LoginCubit>()
-                                    .emailController,
-                                passwordController: context
-                                    .read<LoginCubit>()
-                                    .passwordController,
+                                emailController: context.read<LoginCubit>().emailController,
+                                passwordController: context.read<LoginCubit>().passwordController,
                               ),
                               4.margin,
                               Row(
@@ -79,10 +71,7 @@ class LoginScreen extends StatelessWidget {
                                     onChanged: (value) {},
                                     activeColor: ColorsManager.primary,
                                     checkColor: Colors.white,
-                                    side: const BorderSide(
-                                      color: Color(0xFFE7E7E6),
-                                      width: 2,
-                                    ),
+                                    side: const BorderSide(color: Color(0xFFE7E7E6), width: 2),
                                   ),
                                   Text(
                                     AppStrings.rememberMe,
@@ -100,9 +89,7 @@ class LoginScreen extends StatelessWidget {
                                       style: TextStyles.font14.copyWith(
                                         color: const Color(0xFF306C30),
                                         decoration: TextDecoration.underline,
-                                        decorationColor: const Color(
-                                          0xFF306C30,
-                                        ),
+                                        decorationColor: const Color(0xFF306C30),
                                         decorationThickness: 2,
                                       ),
                                     ),
@@ -113,9 +100,11 @@ class LoginScreen extends StatelessWidget {
                               AppButton(
                                 buttonText: AppStrings.login,
                                 onPressed: () {
-                                  context
-                                      .read<LoginCubit>()
-                                      .validateThenLogin();
+                                  // TODO: change later
+                                  // context
+                                  //     .read<LoginCubit>()
+                                  //     .validateThenLogin();
+                                  context.pushNamed(Routes.mainScreens);
                                 },
                                 buttonWidth: MediaQuery.of(context).size.width,
                               ),
@@ -123,9 +112,7 @@ class LoginScreen extends StatelessWidget {
                               RichText(
                                 text: TextSpan(
                                   text: AppStrings.dontHaveAccount,
-                                  style: TextStyles.font14.copyWith(
-                                    color: const Color(0xFF6D6F6B),
-                                  ),
+                                  style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
                                   children: [
                                     TextSpan(
                                       text: AppStrings.signUp,
@@ -137,9 +124,7 @@ class LoginScreen extends StatelessWidget {
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () =>
-                                            context.pushReplacementNamed(
-                                              Routes.signupScreen,
-                                            ),
+                                            context.pushReplacementNamed(Routes.signupScreen),
                                     ),
                                   ],
                                 ),

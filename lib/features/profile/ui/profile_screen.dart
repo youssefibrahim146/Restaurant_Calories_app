@@ -29,73 +29,44 @@ class ProfileScreen extends StatelessWidget {
               CircleAvatar(radius: 35, backgroundImage: const AssetImage('assets/avatar.jpg')),
               12.margin,
               Expanded(
-                // TODO: change later
-                // child: BlocBuilder<ProfileCubit, ProfileState>(
-                //   builder: (context, state) {
-                //     return state.when(
-                //       initial: () => const SizedBox.shrink(),
-                //       loading: () => _buildProfileShimmer(),
-                //       loaded: (profile) => Column(
-                //         crossAxisAlignment: CrossAxisAlignment.start,
-                //         children: [
-                //           Text(
-                //             profile.data!.user.fullName,
-                //             style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
-                //           ),
-                //           Text(
-                //             profile.data!.username,
-                //             style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
-                //           ),
-                //           6.margin,
-                //           if (profile.data!.location != null)
-                //             Row(
-                //               children: [
-                //                 SvgPicture.asset(AppStrings.location),
-                //                 4.margin,
-                //                 Expanded(
-                //                   child: Text(
-                //                     profile.data!.location!,
-                //                     style: TextStyles.font14.copyWith(
-                //                       color: const Color(0xFF6D6F6B),
-                //                     ),
-                //                     overflow: TextOverflow.ellipsis,
-                //                   ),
-                //                 ),
-                //               ],
-                //             ),
-                //         ],
-                //       ),
-                //       error: (msg) => const SizedBox.shrink(),
-                //     );
-                //   },
-                // ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Full Name',
-                      style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
-                    ),
-                    Text(
-                      'Username',
-                      style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
-                    ),
-                    6.margin,
-
-                    Row(
-                      children: [
-                        SvgPicture.asset(AppStrings.location),
-                        4.margin,
-                        Expanded(
-                          child: Text(
-                            'Location',
-                            style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
-                            overflow: TextOverflow.ellipsis,
+                child: BlocBuilder<ProfileCubit, ProfileState>(
+                  builder: (context, state) {
+                    return state.when(
+                      initial: () => const SizedBox.shrink(),
+                      loading: () => _buildProfileShimmer(),
+                      loaded: (profile) => Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            profile.data!.user.fullName,
+                            style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          Text(
+                            profile.data!.username,
+                            style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
+                          ),
+                          6.margin,
+                          if (profile.data!.location != null)
+                            Row(
+                              children: [
+                                SvgPicture.asset(AppStrings.location),
+                                4.margin,
+                                Expanded(
+                                  child: Text(
+                                    profile.data!.location!,
+                                    style: TextStyles.font14.copyWith(
+                                      color: const Color(0xFF6D6F6B),
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
+                        ],
+                      ),
+                      error: (msg) => const SizedBox.shrink(),
+                    );
+                  },
                 ),
               ),
             ],

@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/features/community/ui/widgets/chats_list_view.dart';
 import 'package:restaurant_calorie/features/community/ui/widgets/story_item.dart';
-import 'package:restaurant_calorie/mock_data/friend.dart';
 
 import '../../../core/routing/routes.dart';
 import '../../../mock_data/story.dart';
@@ -18,15 +16,10 @@ class CommunityScreen extends StatefulWidget {
   State<CommunityScreen> createState() => _CommunityScreenState();
 }
 
-class _CommunityScreenState extends State<CommunityScreen>
-    with SingleTickerProviderStateMixin {
+class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
-  final List<Tab> tabs = const [
-    Tab(text: 'All'),
-    Tab(text: 'Groups'),
-    Tab(text: 'Friends'),
-  ];
+  final List<Tab> tabs = const [Tab(text: 'All'), Tab(text: 'Groups'), Tab(text: 'Friends')];
 
   @override
   void initState() {
@@ -69,10 +62,7 @@ class _CommunityScreenState extends State<CommunityScreen>
                   story: index == 0 ? null : stories[index - 1],
                   addItem: index == 0,
                   onStoryTap: () {
-                    context.pushNamed(
-                      Routes.storyScreen,
-                      arguments: stories[index - 1],
-                    );
+                    context.pushNamed(Routes.storyScreen, arguments: stories[index - 1]);
                   },
                 );
               },
@@ -96,24 +86,12 @@ class _CommunityScreenState extends State<CommunityScreen>
               children: [
                 ChatsListView(tabType: TabType.all),
                 ChatsListView(
-                  tabType: TabType.friends,
-                  onAddPressed: () {
-                    Navigator.pushNamed(
-                      context,
-                      Routes.friendScreen,
-                      arguments: friendsData[0],
-                    );
-                  },
+                  tabType: TabType.groups,
+                  onAddPressed: () => context.pushNamed(Routes.createGroupScreen),
                 ),
                 ChatsListView(
-                  tabType: TabType.groups,
-                  onAddPressed: () {
-                    Navigator.pushNamed(
-                      context,
-                      Routes.friendScreen,
-                      arguments: friendsData[1],
-                    );
-                  },
+                  tabType: TabType.friends,
+                  onAddPressed: () => context.pushNamed(Routes.addNewFriendScreen),
                 ),
               ],
             ),

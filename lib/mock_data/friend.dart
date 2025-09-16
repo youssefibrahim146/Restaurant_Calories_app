@@ -1,34 +1,16 @@
-import 'package:restaurant_calorie/features/create_group_new_frinds/ui/widgets/app_bar_config.dart';
-
 class Friend {
-  final String title;
-  final String buttonText;
-  final bool showGroupName;
-  final bool isGroupMode;
-  final AppBarConfig appBarConfig;
+  final String avatar;
+  final String name;
+  final String username;
 
-  Friend({
-    required this.title,
-    required this.buttonText,
-    required this.showGroupName,
-    required this.isGroupMode,
-    required this.appBarConfig,
-  });
+  Friend({required this.avatar, required this.name, required this.username});
 }
 
-List<Friend> friendsData = [
-  Friend(
-    title: "Create Group",
-    buttonText: "Create Group",
-    showGroupName: true,
-    isGroupMode: true,
-    appBarConfig: mockAppBars[0],
+final List<Friend> friends = List.generate(
+  10,
+  (index) => Friend(
+    avatar: 'https://i.pravatar.cc/150?img=5',
+    name: 'Name $index',
+    username: 'Username$index',
   ),
-  Friend(
-    title: "Add New Friend",
-    buttonText: "Add Friend",
-    showGroupName: false,
-    isGroupMode: false,
-    appBarConfig: mockAppBars[1],
-  ),
-];
+);

@@ -100,11 +100,7 @@ class LoginScreen extends StatelessWidget {
                               AppButton(
                                 buttonText: AppStrings.login,
                                 onPressed: () {
-                                  // TODO: change later
-                                  // context
-                                  //     .read<LoginCubit>()
-                                  //     .validateThenLogin();
-                                  context.pushNamed(Routes.mainScreens);
+                                  context.read<LoginCubit>().validateThenLogin();
                                 },
                                 buttonWidth: MediaQuery.of(context).size.width,
                               ),

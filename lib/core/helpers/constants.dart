@@ -1,6 +1,6 @@
 bool isLoggedInUser = false;
 bool hasLaunchedBefore = false;
-const String ipAddress = "192.168.1.110";
+const String ipAddress = "192.168.1.22";
 
 class SharedPrefKeys {
   static const String token = 'token';
@@ -82,8 +82,11 @@ class AppStrings {
   static const String cancel = "Cancel";
   static const String logoutButton = "Log out";
   static const String all = "All";
+  static const String pizzaLover = "Pizza Lover";
   static const String groups = "Groups";
   static const String friends = "Friends";
+  static const String addNewFriend = "Add New Friend";
+  static const String createGroups = "Create Group";
   static const String generateNewPassword = "Generate New Password";
   static const String enterYourNewPasswordHere =
       "Enter your new password here ,and make it different from previous.";
@@ -198,6 +201,10 @@ class AppStrings {
   static const String notificationsIcon = "$baseIconsUrl/bell.svg";
   static const String myLocation = "$baseIconsUrl/my_location.png";
   static const String sendButton = "$baseIconsUrl/send_button.svg";
+  static const String addSquareIcon = "$baseIconsUrl/add_square.svg";
+  static const String addSquareOutlineIcon = "$baseIconsUrl/add_square_outline.svg";
+  static const String tickSquareIcon = "$baseIconsUrl/tick_square.svg";
+  static const String profileAddFilledIcon = "$baseIconsUrl/profile_add_filled.svg";
 
   /// Jsons:-
   static const String noResults = "assets/jsons/no_result.json";

@@ -25,4 +25,6 @@ class Routes {
   static const String locationSearchScreen = '/locationSearchScreen';
   static const String storyScreen = '/storyScreen';
   static const String chatScreen = '/chatScreen';
+  static const String createGroupScreen = '/createGroupScreen';
+  static const String addNewFriendScreen = '/addNewFriendScreen';
 }

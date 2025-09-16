@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/features/community/ui/widgets/chats_list_view.dart';
@@ -86,8 +85,14 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
               controller: _tabController,
               children: [
                 ChatsListView(tabType: TabType.all),
-                ChatsListView(tabType: TabType.friends),
-                ChatsListView(tabType: TabType.groups),
+                ChatsListView(
+                  tabType: TabType.groups,
+                  onAddPressed: () => context.pushNamed(Routes.createGroupScreen),
+                ),
+                ChatsListView(
+                  tabType: TabType.friends,
+                  onAddPressed: () => context.pushNamed(Routes.addNewFriendScreen),
+                ),
               ],
             ),
           ),

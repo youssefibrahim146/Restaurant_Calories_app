@@ -10,9 +10,7 @@ import '../../data/models/ads_response.dart';
 import '../../data/models/offer.dart';
 
 class OfferCard extends StatelessWidget {
-  // TODO: change later
-  final Offer ad;
-  // final Ad ad;
+  final Ad ad;
   final int index;
 
   const OfferCard({super.key, required this.ad, required this.index});
@@ -48,27 +46,27 @@ class OfferCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Get', style: TextStyles.font12.copyWith(color: const Color(0xFFE7E7E6))),
-              RichText(
-                text: TextSpan(
-                  text: '${ad.percentage}%',
-                  style: TextStyles.font18Bold.copyWith(color: const Color(0xFF306C30)),
-                  children: [
-                    TextSpan(
-                      text: 'off',
-                      style: TextStyles.font12.copyWith(color: const Color(0xFFE7E7E6)),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                'on your first meal!',
-                style: TextStyles.font12.copyWith(color: Color(0xFFE7E7E6)),
-              ),
-              // Text(
-              //   ad.description.formatWithFirstAndRest(),
-              //   style: TextStyles.font14Medium.copyWith(color: const Color(0xFFE7E7E6)),
+              // Text('Get', style: TextStyles.font12.copyWith(color: const Color(0xFFE7E7E6))),
+              // RichText(
+              //   text: TextSpan(
+              //     text: '${ad.percentage}%',
+              //     style: TextStyles.font18Bold.copyWith(color: const Color(0xFF306C30)),
+              //     children: [
+              //       TextSpan(
+              //         text: 'off',
+              //         style: TextStyles.font12.copyWith(color: const Color(0xFFE7E7E6)),
+              //       ),
+              //     ],
+              //   ),
               // ),
+              // Text(
+              //   'on your first meal!',
+              //   style: TextStyles.font12.copyWith(color: Color(0xFFE7E7E6)),
+              // ),
+              Text(
+                ad.description.formatWithFirstAndRest(),
+                style: TextStyles.font14Medium.copyWith(color: const Color(0xFFE7E7E6)),
+              ),
               8.margin,
               AppButton(
                 buttonText: 'Order now',
@@ -78,8 +76,8 @@ class OfferCard extends StatelessWidget {
               ),
             ],
           ),
-          // ImageNetwork(url: ad.image, errorWidget: SizedBox.shrink()),
-          Image.asset(ad.image),
+          ImageNetwork(url: ad.imageUrl, errorWidget: SizedBox.shrink()),
+          // Image.asset(ad.image),
         ],
       ),
     );

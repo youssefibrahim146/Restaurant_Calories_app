@@ -20,8 +20,10 @@ import 'package:restaurant_calorie/features/liked_meals/ui/liked_meals_screen.da
 import 'package:restaurant_calorie/features/signup/logic/signup_cubit.dart';
 import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 import 'package:restaurant_calorie/features/story/ui/story_screen.dart';
+import '../../features/add_new_friend/ui/add_new_friend_screen.dart';
 import '../../features/change_password/ui/change_password_screen.dart';
 import '../../features/community/ui/community_screen.dart';
+import '../../features/create_group/ui/create_group_screen.dart';
 import '../../features/edit_profile/logic/edit_profile_cubit.dart';
 import '../../features/home/logic/ads_cubit.dart';
 import '../../features/last_matched_meals/ui/last_matched_meals_screen.dart';
@@ -187,6 +189,10 @@ class AppRouter {
             child: StoryScreen(story: arguments as Story),
           ),
         );
+      case Routes.createGroupScreen:
+        return MaterialPageRoute(builder: (context) => CreateGroupScreen());
+      case Routes.addNewFriendScreen:
+        return MaterialPageRoute(builder: (context) => AddNewFriendScreen());
       default:
         return MaterialPageRoute(builder: (context) => unknownRoute(settings.name));
     }

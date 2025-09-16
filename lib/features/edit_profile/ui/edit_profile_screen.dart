@@ -3,13 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-import 'package:restaurant_calorie/core/shared/profile/logic/profile_cubit.dart';
+
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
 import 'package:restaurant_calorie/features/edit_profile/logic/edit_profile_cubit.dart';
 import 'package:restaurant_calorie/features/edit_profile/ui/widgets/edit_profile_bloc_listener.dart';
+
+import '../../../core/shared/profile/logic/profile_cubit.dart';
+import '../../../core/widgets/text_form_field_with_label.dart';
 
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
@@ -47,30 +50,27 @@ class EditProfileScreen extends StatelessWidget {
                       ],
                     ),
                     16.margin,
-                    // TODO: change later
                     Form(
                       key: context.read<EditProfileCubit>().formKey,
                       child: Column(
                         children: [
-                          _buildTextFormFieldWithLabel(
-                            "Name",
-                            context.read<EditProfileCubit>().nameController,
-                            '',
-                            // context.read<ProfileCubit>().profile!.data!.user.fullName,
+                          TextFormFieldWithLabel(
+                            label: "Name",
+                            controller: context.read<EditProfileCubit>().nameController,
+                            initialValue: context.read<ProfileCubit>().profile!.data!.user.fullName,
                           ),
                           12.margin,
-                          _buildTextFormFieldWithLabel(
-                            "User name",
-                            context.read<EditProfileCubit>().usernameController,
-                            '',
-                            // context.read<ProfileCubit>().profile!.data!.username,
+                          TextFormFieldWithLabel(
+                            label: "User name",
+                            controller: context.read<EditProfileCubit>().usernameController,
+                            initialValue: context.read<ProfileCubit>().profile!.data!.username,
                           ),
                           12.margin,
-                          _buildTextFormFieldWithLabel(
-                            "Location",
-                            context.read<EditProfileCubit>().locationController,
-                            '',
-                            // context.read<ProfileCubit>().profile!.data!.location ?? '',
+                          TextFormFieldWithLabel(
+                            label: "Location",
+                            controller: context.read<EditProfileCubit>().locationController,
+                            initialValue:
+                                context.read<ProfileCubit>().profile!.data!.location ?? '',
                           ),
                         ],
                       ),
@@ -92,36 +92,6 @@ class EditProfileScreen extends StatelessWidget {
           );
         },
       ),
-    );
-  }
-
-  Widget _buildTextFormFieldWithLabel(
-    String label,
-    TextEditingController controller,
-    String initialValue,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: TextStyles.font16Medium.copyWith(color: Color(0xFF3D3D3C))),
-        4.margin,
-        SizedBox(
-          height: 40,
-          child: AppTextFormField(
-            initialValue: initialValue,
-            controller: controller,
-            filled: false,
-            borderRadius: 4,
-            borderColor: const Color(0xFFAFB2AE),
-            validator: (value) {
-              if (value!.isEmpty) {
-                return 'Please enter a valid value';
-              }
-              return null;
-            },
-          ),
-        ),
-      ],
     );
   }
 }

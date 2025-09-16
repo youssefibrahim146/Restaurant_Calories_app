@@ -5,7 +5,7 @@ import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
 import 'package:restaurant_calorie/features/chat/ui/chat_screen.dart';
 import 'package:restaurant_calorie/features/create_group_new_frinds/ui/friend_screen.dart';
-import 'package:restaurant_calorie/features/create_group_new_frinds/ui/widgets/app_bar_config.dart';
+
 import 'package:restaurant_calorie/features/filter_result/logic/filter_result_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/logic/forgot_password_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
@@ -22,6 +22,8 @@ import 'package:restaurant_calorie/features/liked_meals/ui/liked_meals_screen.da
 import 'package:restaurant_calorie/features/signup/logic/signup_cubit.dart';
 import 'package:restaurant_calorie/features/signup/ui/signup_screen.dart';
 import 'package:restaurant_calorie/features/story/ui/story_screen.dart';
+
+import 'package:restaurant_calorie/mock_data/friend.dart';
 import '../../features/change_password/ui/change_password_screen.dart';
 import '../../features/community/ui/community_screen.dart';
 import '../../features/edit_profile/logic/edit_profile_cubit.dart';
@@ -176,26 +178,11 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => LastMatchedMealScreen());
       case Routes.changePasswordScreen:
         return MaterialPageRoute(builder: (context) => ChangePasswordScreen());
-      case Routes.createGroup:
+      case Routes.friendScreen:
         return MaterialPageRoute(
-          builder: (context) => FriendScreen(
-            title: "Create Group",
-            buttonText: "Create Group",
-            showGroupName: true,
-            isGroupMode: true,
-            appBarConfig: mockAppBars[0],
-          ),
+          builder: (context) => FriendScreen(friend: arguments as Friend),
         );
-      case Routes.newFriends:
-        return MaterialPageRoute(
-          builder: (context) => FriendScreen(
-            title: "Add New Friend",
-            buttonText: "Add Friend",
-            showGroupName: false,
-            isGroupMode: false,
-            appBarConfig: mockAppBars[1],
-          ),
-        );
+
       case Routes.chatScreen:
         return MaterialPageRoute(
           builder: (context) => ChatScreen(chat: arguments as Chat),

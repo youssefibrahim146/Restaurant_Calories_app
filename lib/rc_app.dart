@@ -21,7 +21,7 @@ class RCApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: Routes.createGroup,
+      initialRoute: Routes.loginScreen,
       onGenerateRoute: appRouter.generateRoute,
       theme: ThemeData(
         primaryColor: ColorsManager.primary,

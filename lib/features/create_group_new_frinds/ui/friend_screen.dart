@@ -5,24 +5,14 @@ import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
-
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
-import 'package:restaurant_calorie/features/create_group_new_frinds/ui/widgets/app_bar_config.dart';
+
+import 'package:restaurant_calorie/mock_data/friend.dart';
 
 class FriendScreen extends StatefulWidget {
-  final String title;
-  final String buttonText;
-  final bool showGroupName;
-  final bool isGroupMode;
-  final AppBarConfig appBarConfig;
-  const FriendScreen({
-    super.key,
-    required this.title,
-    required this.buttonText,
-    required this.appBarConfig,
-    this.showGroupName = false,
-    this.isGroupMode = false,
-  });
+  final Friend friend;
+
+  const FriendScreen({super.key, required this.friend});
 
   @override
   State<FriendScreen> createState() => _FriendScreenState();
@@ -36,8 +26,8 @@ class _FriendScreenState extends State<FriendScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppBar(
-        title: widget.appBarConfig.title,
-        actionIcon: widget.appBarConfig.actionIcon,
+        title: widget.friend.appBarConfig.title,
+        actionIcon: widget.friend.appBarConfig.actionIcon,
       ),
       body: SafeArea(
         child: Column(
@@ -72,8 +62,10 @@ class _FriendScreenState extends State<FriendScreen> {
                 ],
               ),
             ),
+
             16.margin,
-            if (widget.showGroupName) ...[
+
+            if (widget.friend.showGroupName) ...[
               16.margin,
               Padding(
                 padding: EdgeInsets.only(left: 16.0),
@@ -89,7 +81,6 @@ class _FriendScreenState extends State<FriendScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 12),
                 child: AppTextFormField(
                   hintText: AppStrings.pizzaLover,
-
                   filled: false,
                   borderRadius: 8,
                   hintTextColor: const Color(0xFFAFB2AE),
@@ -100,6 +91,7 @@ class _FriendScreenState extends State<FriendScreen> {
             ],
 
             24.margin,
+
             SizedBox(
               height: 40,
               child: Padding(
@@ -118,6 +110,7 @@ class _FriendScreenState extends State<FriendScreen> {
                 ),
               ),
             ),
+
             8.margin,
 
             Expanded(
@@ -173,7 +166,7 @@ class _FriendScreenState extends State<FriendScreen> {
               child: AppButton(
                 buttonWidth: MediaQuery.of(context).size.width,
                 onPressed: () {},
-                buttonText: widget.buttonText,
+                buttonText: widget.friend.buttonText,
               ),
             ),
             8.margin,

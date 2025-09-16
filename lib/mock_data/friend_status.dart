@@ -1,12 +1,12 @@
 enum FriendStatus { added, notAdded }
 
-class Friend {
+class FriendStatusModel {
   final String name;
   final String username;
   final String? imageUrl;
   final FriendStatus status;
 
-  Friend({
+  FriendStatusModel({
     required this.name,
     required this.username,
     this.imageUrl,
@@ -14,8 +14,8 @@ class Friend {
   });
 }
 
-List<Friend> friends = List.generate(10, (index) {
-  return Friend(
+List<FriendStatusModel> friends = List.generate(10, (index) {
+  return FriendStatusModel(
     name: "Laila Ahmed $index",
     username: "LailaAhmed$index",
     imageUrl: index % 2 == 0 ? "assets/images/avatar.png" : null,

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/features/profile/data/models/profile_item_model.dart';
 import 'package:restaurant_calorie/features/profile/ui/widget/logout_bloc_listener.dart';
@@ -26,7 +27,13 @@ class ProfileScreen extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              CircleAvatar(radius: 35, backgroundImage: const AssetImage('assets/avatar.jpg')),
+              Container(
+                width: 60,
+                height: 60,
+                padding: EdgeInsets.all(2),
+                decoration: BoxDecoration(color: const Color(0xFFCAE9C9), shape: BoxShape.circle),
+                child: Icon(Icons.person_outline, color: ColorsManager.primary),
+              ),
               12.margin,
               Expanded(
                 child: BlocBuilder<ProfileCubit, ProfileState>(
@@ -46,14 +53,14 @@ class ProfileScreen extends StatelessWidget {
                             style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
                           ),
                           6.margin,
-                          if (profile.data!.location != null)
+                          if (profile.data!.address != null)
                             Row(
                               children: [
                                 SvgPicture.asset(AppStrings.location),
                                 4.margin,
                                 Expanded(
                                   child: Text(
-                                    profile.data!.location!,
+                                    profile.data!.address!,
                                     style: TextStyles.font14.copyWith(
                                       color: const Color(0xFF6D6F6B),
                                     ),
@@ -72,49 +79,49 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
           24.margin,
-          Text(
-            AppStrings.ordersDetails,
-            style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF252725)),
-          ),
-          8.margin,
-          Container(
-            width: double.infinity,
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-              child: Column(
-                children: ordersDetails
-                    .map(
-                      (item) => ProfileItemWidget(
-                        icon: item.icon,
-                        title: item.title,
-                        type: item.type,
-                        onTap: item.route != null ? () => context.pushNamed(item.route!) : null,
-                      ),
-                    )
-                    .toList(),
-              ),
-            ),
-          ),
-          16.margin,
-          Text(
-            AppStrings.setting,
-            style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF252725)),
-          ),
-          8.margin,
-          Container(
-            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-            width: double.infinity,
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
-            child: Column(
-              children: settings
-                  .map(
-                    (item) =>
-                        ProfileItemWidget(icon: item.icon, title: item.title, type: item.type),
-                  )
-                  .toList(),
-            ),
-          ),
+          // Text(
+          //   AppStrings.ordersDetails,
+          //   style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF252725)),
+          // ),
+          // 8.margin,
+          // Container(
+          //   width: double.infinity,
+          //   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+          //   child: Padding(
+          //     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          //     child: Column(
+          //       children: ordersDetails
+          //           .map(
+          //             (item) => ProfileItemWidget(
+          //               icon: item.icon,
+          //               title: item.title,
+          //               type: item.type,
+          //               onTap: item.route != null ? () => context.pushNamed(item.route!) : null,
+          //             ),
+          //           )
+          //           .toList(),
+          //     ),
+          //   ),
+          // ),
+          // 16.margin,
+          // Text(
+          //   AppStrings.setting,
+          //   style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF252725)),
+          // ),
+          // 8.margin,
+          // Container(
+          //   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+          //   width: double.infinity,
+          //   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+          //   child: Column(
+          //     children: settings
+          //         .map(
+          //           (item) =>
+          //               ProfileItemWidget(icon: item.icon, title: item.title, type: item.type),
+          //         )
+          //         .toList(),
+          //   ),
+          // ),
           16.margin,
           Container(
             padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),

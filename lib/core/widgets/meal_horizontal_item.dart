@@ -1,28 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
+import 'package:restaurant_calorie/core/shared/meals/models/meal.dart';
+import 'package:restaurant_calorie/core/shared/restaurants/models/restaurant.dart';
+import 'package:restaurant_calorie/core/widgets/image_network.dart';
+import 'package:restaurant_calorie/features/meal_details/data/models/meal_details_arguments.dart';
 
-import '../../mock_data/meal.dart';
 import '../helpers/constants.dart';
+import '../shared/user/logic/user_cubit.dart';
 import '../theming/colors.dart';
 import '../theming/styles.dart';
 
 class MealHorizontalItem extends StatelessWidget {
   final Meal meal;
+  final Restaurant restaurant;
 
-  const MealHorizontalItem({super.key, required this.meal});
+  const MealHorizontalItem({super.key, required this.meal, required this.restaurant});
 
   @override
   Widget build(BuildContext context) {
+    final userCubit = context.read<UserCubit>();
+
     return GestureDetector(
-      onTap: () => context.pushNamed(Routes.mealDetailsScreen, arguments: meal),
+      onTap: () => context.pushNamed(Routes.mealDetailsScreen, arguments: MealDetailsArguments(meal: meal, restaurant: restaurant)),
       child: Container(
         width: 250,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
-        ),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
         child: Column(
           children: [
             Stack(
@@ -35,7 +40,7 @@ class MealHorizontalItem extends StatelessWidget {
                   child: SizedBox(
                     width: double.infinity,
                     height: 120,
-                    child: Image.asset(meal.imageUrl, fit: BoxFit.cover),
+                    child: ImageNetwork(url: meal.imageUrl),
                   ),
                 ),
                 Positioned(
@@ -50,15 +55,11 @@ class MealHorizontalItem extends StatelessWidget {
                     child: RichText(
                       text: TextSpan(
                         text: '${meal.price} ',
-                        style: TextStyles.font16SemiBold.copyWith(
-                          color: ColorsManager.primary,
-                        ),
+                        style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
                         children: [
                           TextSpan(
                             text: AppStrings.currency,
-                            style: TextStyles.font12.copyWith(
-                              color: const Color(0xFF6D6F6B),
-                            ),
+                            style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
                           ),
                         ],
                       ),
@@ -78,23 +79,15 @@ class MealHorizontalItem extends StatelessWidget {
                       Expanded(
                         child: Text(
                           meal.name,
-                          style: TextStyles.font14SemiBold.copyWith(
-                            color: const Color(0xFF252725),
-                          ),
+                          style: TextStyles.font14SemiBold.copyWith(color: const Color(0xFF252725)),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      SvgPicture.asset(
-                        AppStrings.calories,
-                        width: 16,
-                        height: 16,
-                      ),
+                      SvgPicture.asset(AppStrings.calories, width: 16, height: 16),
                       2.margin,
                       Text(
-                        '${meal.ingredients.calories} cal',
-                        style: TextStyles.font12Medium.copyWith(
-                          color: const Color(0xFF6D6F6B),
-                        ),
+                        '${meal.calories} cal',
+                        style: TextStyles.font12Medium.copyWith(color: const Color(0xFF6D6F6B)),
                       ),
                     ],
                   ),
@@ -103,24 +96,21 @@ class MealHorizontalItem extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 15,
-                        backgroundImage: AssetImage(meal.restaurant.imageUrl),
+                        backgroundImage: ImageNetwork.imageProvider(restaurant!.imageUrl),
                       ),
                       4.margin,
                       Expanded(
                         child: Text(
-                          meal.restaurant.name,
-                          style: TextStyles.font12.copyWith(
-                            color: const Color(0xFF6D6F6B),
-                          ),
+                          restaurant!.name,
+                          style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      Text(
-                        '${meal.kilometers}km away',
-                        style: TextStyles.font12.copyWith(
-                          color: const Color(0xFFAFB2AE),
+                      if (userCubit.currentLat != null && userCubit.currentLng != null)
+                        Text(
+                          '${calculateDistance(userCubit.currentLat, userCubit.currentLng, restaurant.latitude, restaurant.longitude)!.toStringAsFixed(1)}km away',
+                          style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
                         ),
-                      ),
                     ],
                   ),
                 ],

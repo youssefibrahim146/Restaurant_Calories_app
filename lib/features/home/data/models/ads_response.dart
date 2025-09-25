@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:restaurant_calorie/features/home/data/models/restaurant.dart';
+
+import '../../../../core/shared/restaurants/models/restaurant.dart';
 
 part 'ads_response.g.dart';
 

@@ -5,9 +5,9 @@ import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 
 class InformationWidget extends StatelessWidget {
-  final String duration;
+  final int duration;
   final int howMany;
-  final int calories;
+  final double calories;
 
   const InformationWidget({
     super.key,
@@ -21,7 +21,7 @@ class InformationWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _buildInformationItem(AppStrings.timer, 'During', duration),
+        _buildInformationItem(AppStrings.timer, 'During', duration.toString()),
         _buildInformationItem(
           AppStrings.profileTick,
           'For',

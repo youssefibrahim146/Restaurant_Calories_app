@@ -10,7 +10,8 @@ CreateProfileRequestBody _$CreateProfileRequestBodyFromJson(
   Map<String, dynamic> json,
 ) => CreateProfileRequestBody(
   username: json['username'] as String,
-  location: json['location'] as String?,
+  latitude: (json['latitude'] as num?)?.toDouble(),
+  longitude: (json['longitude'] as num?)?.toDouble(),
   bio: json['bio'] as String?,
 );
 
@@ -18,6 +19,7 @@ Map<String, dynamic> _$CreateProfileRequestBodyToJson(
   CreateProfileRequestBody instance,
 ) => <String, dynamic>{
   'username': instance.username,
-  'location': instance.location,
+  'latitude': instance.latitude,
+  'longitude': instance.longitude,
   'bio': instance.bio,
 };

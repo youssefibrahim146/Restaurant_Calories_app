@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/shared/meals/models/meal.dart';
 import 'package:restaurant_calorie/core/widgets/meal_vertical_item.dart';
-import 'package:restaurant_calorie/mock_data/meal.dart';
 
 import '../../../core/widgets/common_app_bar.dart';
 
@@ -20,10 +20,10 @@ class LastMatchedMealScreen extends StatelessWidget {
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemBuilder: (context, index) {
-          return MealVerticalItem(meal: allMeals[index]);
+          return MealVerticalItem(meal: <Meal>[][index], restaurant: <Meal>[][index].restaurant!,);
         },
         separatorBuilder: (context, index) => 12.margin,
-        itemCount: allMeals.length,
+        itemCount: [].length,
       ),
     );
   }

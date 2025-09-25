@@ -3,10 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-
-import 'package:restaurant_calorie/core/theming/styles.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
-import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
 import 'package:restaurant_calorie/features/edit_profile/logic/edit_profile_cubit.dart';
 import 'package:restaurant_calorie/features/edit_profile/ui/widgets/edit_profile_bloc_listener.dart';
@@ -35,10 +33,19 @@ class EditProfileScreen extends StatelessWidget {
                   children: [
                     Stack(
                       children: [
-                        CircleAvatar(radius: 50, backgroundImage: AssetImage('assets/avatar.jpg')),
+                        Container(
+                          width: 80,
+                          height: 80,
+                          padding: EdgeInsets.all(2),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFCAE9C9),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(Icons.person_outline, color: ColorsManager.primary),
+                        ),
                         Positioned(
-                          bottom: 5,
-                          right: 5,
+                          bottom: 2,
+                          right: 2,
                           child: Container(
                             width: 24,
                             height: 24,
@@ -57,20 +64,20 @@ class EditProfileScreen extends StatelessWidget {
                           TextFormFieldWithLabel(
                             label: "Name",
                             controller: context.read<EditProfileCubit>().nameController,
-                            initialValue: context.read<ProfileCubit>().profile!.data!.user.fullName,
+                            initialValue:
+                                context.read<ProfileCubit>().profile?.data?.user.fullName ?? '',
                           ),
                           12.margin,
                           TextFormFieldWithLabel(
                             label: "User name",
                             controller: context.read<EditProfileCubit>().usernameController,
-                            initialValue: context.read<ProfileCubit>().profile!.data!.username,
+                            initialValue:
+                                context.read<ProfileCubit>().profile?.data?.username ?? '',
                           ),
                           12.margin,
                           TextFormFieldWithLabel(
                             label: "Location",
-                            controller: context.read<EditProfileCubit>().locationController,
-                            initialValue:
-                                context.read<ProfileCubit>().profile!.data!.location ?? '',
+                            initialValue: context.read<ProfileCubit>().profile?.data?.address ?? '',
                           ),
                         ],
                       ),

@@ -10,6 +10,7 @@ import '../../../core/shared/profile/models/profile_response.dart';
 import '../../../core/shared/user/logic/user_cubit.dart';
 import 'edit_profile_state.dart';
 
+// TODO: IMPLEMENT A WAY TO SELECT A LOCATION AND SEND LAT AND LONG IN THE UPDATE PROFILE REQUEST
 class EditProfileCubit extends Cubit<EditProfileState> {
   final EditProfileRepo _repo;
   final ProfileCubit _profileCubit;
@@ -21,7 +22,6 @@ class EditProfileCubit extends Cubit<EditProfileState> {
   final formKey = GlobalKey<FormState>();
   TextEditingController nameController = TextEditingController();
   TextEditingController usernameController = TextEditingController();
-  TextEditingController locationController = TextEditingController();
 
   void _updateProfile() async {
     emit(EditProfileState.loading());
@@ -34,12 +34,7 @@ class EditProfileCubit extends Cubit<EditProfileState> {
 
     final results = await Future.wait([
       _repo.updateUser(UpdateUserRequest(fullName: nameController.text.trim()), id),
-      _repo.updateProfile(
-        UpdateProfileRequest(
-          username: usernameController.text.trim(),
-          location: locationController.text.trim(),
-        ),
-      ),
+      _repo.updateProfile(UpdateProfileRequest(username: usernameController.text.trim())),
     ]);
 
     final updateProfileResult = results[1] as ApiResult<ProfileResponse>;
@@ -64,7 +59,6 @@ class EditProfileCubit extends Cubit<EditProfileState> {
     formKey.currentState?.dispose();
     nameController.dispose();
     usernameController.dispose();
-    locationController.dispose();
     await super.close();
   }
 }

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/shared/meals/models/meal.dart';
 
 import '../../../../core/widgets/meal_horizontal_item.dart';
-import '../../../../mock_data/meal.dart';
 
 class HomeList extends StatelessWidget {
   final List<Meal> meals;
@@ -17,7 +17,7 @@ class HomeList extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         itemCount: meals.length,
         itemBuilder: (context, index) {
-          return MealHorizontalItem(meal: meals[index]);
+          return MealHorizontalItem(meal: meals[index], restaurant: meals[index].restaurant!,);
         },
         separatorBuilder: (context, index) => 12.margin,
       ),

@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/shared/meals/models/meal.dart';
 
-import '../../../mock_data/meal.dart';
 import 'filter_result_state.dart';
 
 class FilterResultCubit extends Cubit<FilterResultState> {
@@ -8,14 +8,14 @@ class FilterResultCubit extends Cubit<FilterResultState> {
     : super(
         FilterResultState(
           selectedCategories: {"Luxury Restaurants", "Fast Food", "Coffee Shops"},
-          filteredMeals: fastFoodMeals,
+          filteredMeals: [],
         ),
       );
 
   final Map<String, List<Meal>> _mealCategories = {
-    "Luxury Restaurants": luxuryMeals,
-    "Fast Food": fastFoodMeals,
-    "Coffee Shops": coffeeMeals,
+    "Luxury Restaurants": [],
+    "Fast Food": [],
+    "Coffee Shops": [],
   };
 
   void toggleCategory(String category) {

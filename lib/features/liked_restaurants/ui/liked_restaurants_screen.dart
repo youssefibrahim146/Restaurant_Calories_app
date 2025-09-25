@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/shared/restaurants/models/restaurant.dart';
 
 import 'package:restaurant_calorie/core/widgets/restaurant_item.dart';
-import 'package:restaurant_calorie/mock_data/restaurant.dart';
 
 import '../../../core/widgets/common_app_bar.dart';
 
@@ -24,9 +24,9 @@ class LikedRestaurantsScreen extends StatelessWidget {
       ),
       body: ListView.separated(
         padding: EdgeInsets.all(16),
-        itemCount: fastFood.length,
+        itemCount: [].length,
         itemBuilder: (context, index) {
-          return RestaurantItem(restaurant: fastFood[index]);
+          return RestaurantItem(restaurant: <Restaurant>[][index]);
         },
         separatorBuilder: (context, index) => 12.margin,
       ),

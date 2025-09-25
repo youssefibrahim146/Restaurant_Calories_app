@@ -48,7 +48,10 @@ class FilterResultScreen extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.all(16),
                 itemBuilder: (context, index) {
-                  return MealVerticalItem(meal: state.filteredMeals[index]);
+                  return MealVerticalItem(
+                    meal: state.filteredMeals[index],
+                    restaurant: state.filteredMeals[index].restaurant!,
+                  );
                 },
                 separatorBuilder: (context, index) => 12.margin,
                 itemCount: state.filteredMeals.length,

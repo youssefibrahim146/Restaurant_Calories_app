@@ -15,7 +15,7 @@ class ChatInput extends StatelessWidget {
         children: [
           Expanded(
             child: AppTextFormField(
-              hintText: AppStrings.sendamessage,
+              hintText: AppStrings.sendAMessage,
               borderRadius: 8,
               hintTextColor: const Color(0xFFAFB2AE),
               borderColor: const Color(0xFF8C8C8C),

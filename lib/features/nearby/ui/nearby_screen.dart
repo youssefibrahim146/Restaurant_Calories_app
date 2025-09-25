@@ -4,8 +4,11 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
+import 'package:restaurant_calorie/features/nearby_result/data/nearby_result_arguments.dart';
+import 'package:restaurant_calorie/features/nearby_result/logic/search_for_nearby_meals_cubit.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/features/nearby/ui/widgets/gradient_button.dart';
+import 'package:restaurant_calorie/features/nearby_result/ui/nearby_result_screen.dart';
 
 import '../../location_search/data/models/mapbox_search_response.dart';
 import '../logic/nearby_cubit.dart';
@@ -208,7 +211,43 @@ class _NearbyScreenState extends State<NearbyScreen> {
                   text: 'Show result',
                   width: MediaQuery.of(context).size.width,
                   padding: EdgeInsets.symmetric(horizontal: 40),
-                  onPressed: () => context.pushNamed(Routes.filterResultScreen),
+                  onPressed: () async {
+                    final nearbyCubit = context.read<NearbyCubit>();
+
+                    double? latitude;
+                    double? longitude;
+
+                    if (nearbyCubit.state.lastMarker != null) {
+                      latitude = nearbyCubit.state.lastMarker!.geometry.coordinates.lat as double;
+                      longitude = nearbyCubit.state.lastMarker!.geometry.coordinates.lng as double;
+                    } else if (nearbyCubit.state.defaultMarker != null) {
+                      latitude =
+                          nearbyCubit.state.defaultMarker!.geometry.coordinates.lat as double;
+                      longitude =
+                          nearbyCubit.state.defaultMarker!.geometry.coordinates.lng as double;
+                    } else {
+                      final granted = await nearbyCubit.initDefaultMarker(_pointAnnotationManager!);
+                      if (!granted) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text("Location permission is required to continue"),
+                            ),
+                          );
+                        }
+                        return;
+                      }
+                      latitude = nearbyCubit.targetLat;
+                      longitude = nearbyCubit.targetLng;
+                    }
+
+                    if (latitude != null && longitude != null && context.mounted) {
+                      context.pushNamed(
+                        Routes.nearbyResultScreen,
+                        arguments: NearbyResultArguments(latitude: latitude, longitude: longitude),
+                      );
+                    }
+                  },
                 ),
               ),
             ],

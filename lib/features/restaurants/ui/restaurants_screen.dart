@@ -1,20 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/shared/restaurants/models/restaurant_type.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
+import 'package:restaurant_calorie/core/theming/styles.dart';
+import 'package:restaurant_calorie/core/widgets/restaurant_item_skeleton.dart';
+import 'package:restaurant_calorie/features/restaurants/logic/restaurants_cubit.dart';
+import 'package:restaurant_calorie/features/restaurants/logic/restaurants_state.dart';
 
 import '../../../core/helpers/constants.dart';
 import '../../../core/widgets/common_app_bar.dart';
 import '../../../core/widgets/restaurant_item.dart';
-import '../../../mock_data/restaurant.dart';
 
-class RestaurantsScreen extends StatelessWidget {
+class RestaurantsScreen extends StatefulWidget {
   final RestaurantType type;
 
   const RestaurantsScreen({super.key, required this.type});
 
+  @override
+  State<RestaurantsScreen> createState() => _RestaurantsScreenState();
+}
+
+class _RestaurantsScreenState extends State<RestaurantsScreen> {
   String get title {
-    switch (type) {
-      case RestaurantType.coffee:
+    switch (widget.type) {
+      case RestaurantType.coffeeShop:
         return "Coffee Shops";
       case RestaurantType.fastFood:
         return "Fast Food";
@@ -23,15 +34,10 @@ class RestaurantsScreen extends StatelessWidget {
     }
   }
 
-  List<Restaurant> get restaurants {
-    switch (type) {
-      case RestaurantType.coffee:
-        return coffeeShops;
-      case RestaurantType.fastFood:
-        return fastFood;
-      case RestaurantType.luxury:
-        return luxury;
-    }
+  @override
+  void initState() {
+    super.initState();
+    context.read<RestaurantsCubit>().getRestaurantsByType(widget.type.toJson());
   }
 
   @override
@@ -50,13 +56,46 @@ class RestaurantsScreen extends StatelessWidget {
           height: 24,
         ),
       ),
-      body: ListView.separated(
-        padding: EdgeInsets.all(16),
-        itemCount: restaurants.length,
-        itemBuilder: (context, index) {
-          return RestaurantItem(restaurant: restaurants[index]);
+      body: BlocBuilder<RestaurantsCubit, RestaurantsState>(
+        builder: (context, state) {
+          return state.when(
+            initial: () => SizedBox.shrink(),
+            loading: () {
+              return ListView.separated(
+                padding: EdgeInsets.all(16),
+                itemCount: 10,
+                itemBuilder: (context, index) {
+                  return RestaurantItemSkeleton();
+                },
+                separatorBuilder: (context, index) => 12.margin,
+              );
+            },
+            loaded: (restaurants) {
+              if (restaurants.isEmpty) {
+                return Center(
+                  child: Text(
+                    'No restaurants found',
+                    style: TextStyles.font16Medium.copyWith(color: ColorsManager.primary),
+                  ),
+                );
+              }
+              return ListView.separated(
+                padding: EdgeInsets.all(16),
+                itemCount: restaurants.length,
+                itemBuilder: (context, index) {
+                  return RestaurantItem(restaurant: restaurants[index]);
+                },
+                separatorBuilder: (context, index) => 12.margin,
+              );
+            },
+            error: (message) => Center(
+              child: Text(
+                'No restaurants found',
+                style: TextStyles.font16Medium.copyWith(color: ColorsManager.primary),
+              ),
+            ),
+          );
         },
-        separatorBuilder: (context, index) => 12.margin,
       ),
     );
   }

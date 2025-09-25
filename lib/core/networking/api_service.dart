@@ -1,5 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:restaurant_calorie/core/shared/meals/models/meals_response.dart';
+import 'package:restaurant_calorie/core/shared/review/models/reviews_response.dart';
 import 'package:restaurant_calorie/features/edit_profile/data/models/update_user_response.dart';
+import 'package:restaurant_calorie/features/submit_review/data/models/submit_review_request.dart';
+import 'package:restaurant_calorie/features/submit_review/data/models/submit_review_response.dart';
 import 'package:retrofit/retrofit.dart';
 import '../../features/edit_profile/data/models/update_profile_request.dart';
 import '../../features/edit_profile/data/models/update_user_request.dart';
@@ -14,6 +18,8 @@ import '../../features/signup/data/models/signup_request_body.dart';
 import '../../features/signup/data/models/signup_response.dart';
 import '../shared/profile/models/create_profile_request_body.dart';
 import '../shared/profile/models/profile_response.dart';
+import '../shared/restaurants/models/restaurant_response.dart';
+import '../shared/restaurants/models/restaurants_response.dart';
 import 'api_constants.dart';
 
 part 'api_service.g.dart';
@@ -52,4 +58,32 @@ abstract class ApiService {
   @PUT(ApiConstants.profile)
   @Extra({"requiresAuth": true})
   Future<ProfileResponse> updateProfile(@Body() UpdateProfileRequest body);
+
+  @GET(ApiConstants.meals)
+  Future<MealsResponse> getMeals();
+
+  @GET(ApiConstants.nearbyMeals)
+  Future<MealsResponse> getNearbyMeals(
+    @Query('lat') double latitude,
+    @Query('lon') double longitude,
+    @Query('maxDistance') double? maxDistance,
+  );
+
+  @GET('${ApiConstants.restaurants}/{id}')
+  @Extra({"requiresAuth": true})
+  Future<RestaurantResponse> getRestaurantById(@Path('id') String id);
+
+  @GET('${ApiConstants.restaurantsByType}/{type}')
+  Future<RestaurantsResponse> getRestaurantsByType(@Path('type') String type);
+
+  @POST(ApiConstants.review)
+  @Extra({"requiresAuth": true})
+  Future<SubmitReviewResponse> submitReview(@Body() SubmitReviewRequest body);
+
+  @GET('${ApiConstants.reviewsForRestaurant}/{id}')
+  Future<ReviewsResponse> getReviewsForRestaurant(@Path('id') String id);
+
+  @DELETE('${ApiConstants.review}/{id}')
+  @Extra({"requiresAuth": true})
+  Future<void> deleteReview(@Path('id') String id);
 }

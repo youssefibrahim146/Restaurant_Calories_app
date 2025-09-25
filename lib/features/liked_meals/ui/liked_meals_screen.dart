@@ -6,7 +6,7 @@ import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
 import 'package:restaurant_calorie/core/widgets/meal_vertical_item.dart';
 
-import 'package:restaurant_calorie/mock_data/meal.dart';
+import '../../../core/shared/meals/models/meal.dart';
 
 class LikedMealsScreen extends StatelessWidget {
   const LikedMealsScreen({super.key});
@@ -21,10 +21,10 @@ class LikedMealsScreen extends StatelessWidget {
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemBuilder: (context, index) {
-          return MealVerticalItem(meal: allMeals[index]);
+          return MealVerticalItem(meal: <Meal>[][index], restaurant: <Meal>[][index].restaurant!,);
         },
         separatorBuilder: (context, index) => 12.margin,
-        itemCount: allMeals.length,
+        itemCount: [].length,
       ),
     );
   }

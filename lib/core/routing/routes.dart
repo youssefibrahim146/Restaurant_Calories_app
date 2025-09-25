@@ -13,8 +13,8 @@ class Routes {
   static const String mealsScreen = '/mealsScreen';
   static const String mealDetailsScreen = '/mealDetailsScreen';
   static const String notificationsScreen = '/notificationsScreen';
-  static const String reviewsScreen = '/reviewsScreen';
-  static const String submitReviewsScreen = '/submitReviewsScreen';
+  // static const String reviewsScreen = '/reviewsScreen';
+  // static const String submitReviewsScreen = '/submitReviewsScreen';
   static const String profileScreen = '/profileScreen';
   static const String editProfileScreen = '/editProfileScreen';
   static const String likedRestaurantsScreen = '/likedRestaurants';
@@ -27,4 +27,5 @@ class Routes {
   static const String chatScreen = '/chatScreen';
   static const String createGroupScreen = '/createGroupScreen';
   static const String addNewFriendScreen = '/addNewFriendScreen';
+  static const String nearbyResultScreen = '/nearbyResultScreen';
 }

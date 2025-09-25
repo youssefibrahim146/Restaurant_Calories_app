@@ -1,6 +1,6 @@
 bool isLoggedInUser = false;
 bool hasLaunchedBefore = false;
-const String ipAddress = "192.168.1.22";
+const String ipAddress = "192.168.1.110";
 
 class SharedPrefKeys {
   static const String token = 'token';
@@ -11,7 +11,7 @@ class SharedPrefKeys {
 class AppStrings {
   static const String appName = "Restaurant Calories";
   static const String community = "Community";
-  static const String sendamessage = "send a message";
+  static const String sendAMessage = "send a message";
   static const String currency = "EGP";
   static const String developedBy = "Developed By";
   static const String heda = " HEDA ";

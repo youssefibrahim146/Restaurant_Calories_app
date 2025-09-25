@@ -55,6 +55,11 @@ class UserCubit extends Cubit<User?> {
     }
   }
 
+  void updateLocation(double lat, double lng) {
+    currentLat = lat;
+    currentLng = lng;
+  }
+
   Future<String?> getUserId() async {
     try {
       final token = await getUserToken();

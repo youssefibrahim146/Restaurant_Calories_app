@@ -10,12 +10,14 @@ UpdateProfileRequest _$UpdateProfileRequestFromJson(
   Map<String, dynamic> json,
 ) => UpdateProfileRequest(
   username: json['username'] as String,
-  location: json['location'] as String,
+  latitude: (json['latitude'] as num?)?.toDouble(),
+  longitude: (json['longitude'] as num?)?.toDouble(),
 );
 
 Map<String, dynamic> _$UpdateProfileRequestToJson(
   UpdateProfileRequest instance,
 ) => <String, dynamic>{
   'username': instance.username,
-  'location': instance.location,
+  'latitude': instance.latitude,
+  'longitude': instance.longitude,
 };

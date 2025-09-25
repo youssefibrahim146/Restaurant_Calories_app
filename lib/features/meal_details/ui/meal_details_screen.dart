@@ -1,24 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/font_weight_helper.dart';
+import 'package:restaurant_calorie/core/widgets/image_network.dart';
+import 'package:restaurant_calorie/features/meal_details/data/models/meal_details_arguments.dart';
 import 'package:restaurant_calorie/features/meal_details/ui/widgets/information_widget.dart';
 import 'package:restaurant_calorie/features/meal_details/ui/widgets/ingredient_widget.dart';
 import 'package:restaurant_calorie/features/meal_details/ui/widgets/selectable_circles.dart';
 
 import '../../../core/helpers/constants.dart';
+import '../../../core/shared/user/logic/user_cubit.dart';
 import '../../../core/theming/colors.dart';
 import '../../../core/theming/styles.dart';
 import '../../../core/widgets/common_app_bar.dart';
-import '../../../mock_data/meal.dart';
 
 class MealDetailsScreen extends StatelessWidget {
-  final Meal meal;
+  final MealDetailsArguments arguments;
 
-  const MealDetailsScreen({super.key, required this.meal});
+  const MealDetailsScreen({super.key, required this.arguments});
 
   @override
   Widget build(BuildContext context) {
+    final userCubit = context.read<UserCubit>();
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.mealDetails,
@@ -29,49 +33,43 @@ class MealDetailsScreen extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.asset(
-              meal.imageUrl,
-              fit: BoxFit.cover,
-              width: double.infinity,
-              height: 150,
-            ),
+            child: ImageNetwork(url: arguments.meal.imageUrl, width: double.infinity, height: 150),
           ),
           12.margin,
           Row(
             children: [
               CircleAvatar(
                 radius: 15,
-                backgroundImage: AssetImage(meal.restaurant.imageUrl),
+                backgroundImage: ImageNetwork.imageProvider(
+                  arguments.restaurant != null
+                      ? arguments.restaurant!.imageUrl
+                      : arguments.meal.restaurant!.imageUrl,
+                ),
               ),
               4.margin,
               Expanded(
                 child: Text(
-                  meal.restaurant.name,
-                  style: TextStyles.font12.copyWith(
-                    color: const Color(0xFF6D6F6B),
-                  ),
+                  arguments.restaurant != null
+                      ? arguments.restaurant!.name
+                      : arguments.meal.restaurant!.name,
+                  style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Text(
-                '${meal.kilometers}km away',
-                style: TextStyles.font12.copyWith(
-                  color: const Color(0xFFAFB2AE),
+              if (userCubit.currentLat != null && userCubit.currentLng != null)
+                Text(
+                  '${calculateDistance(userCubit.currentLat, userCubit.currentLng, arguments.restaurant != null ? arguments.restaurant!.latitude : arguments.meal.restaurant!.latitude, arguments.restaurant != null ? arguments.restaurant!.longitude : arguments.meal.restaurant!.longitude)!.toStringAsFixed(1)}km away',
+                  style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
                 ),
-              ),
               const Spacer(),
               RichText(
                 text: TextSpan(
-                  text: '${meal.price} ',
-                  style: TextStyles.font16SemiBold.copyWith(
-                    color: ColorsManager.primary,
-                  ),
+                  text: '${arguments.meal.price} ',
+                  style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
                   children: [
                     TextSpan(
                       text: AppStrings.currency,
-                      style: TextStyles.font12.copyWith(
-                        color: const Color(0xFF6D6F6B),
-                      ),
+                      style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
                     ),
                   ],
                 ),
@@ -83,10 +81,8 @@ class MealDetailsScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                meal.name,
-                style: TextStyles.font18SemiBold.copyWith(
-                  color: const Color(0xFF252725),
-                ),
+                arguments.meal.name,
+                style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF252725)),
               ),
               SvgPicture.asset(AppStrings.send, height: 30, width: 30),
             ],
@@ -94,17 +90,21 @@ class MealDetailsScreen extends StatelessWidget {
           12.margin,
           Text(
             AppStrings.ingredients,
-            style: TextStyles.font14Medium.copyWith(
-              color: const Color(0xFF252725),
-            ),
+            style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
           ),
           8.margin,
-          IngredientWidget(ingredients: meal.ingredients),
+          IngredientWidget(
+            ingredient: arguments.meal.ingredients,
+            fat: arguments.meal.fat,
+            protein: arguments.meal.protein,
+            carbs: arguments.meal.carbs,
+            veggiesPercentage: arguments.meal.veggiesPct,
+          ),
           24.margin,
           InformationWidget(
-            duration: meal.duration,
-            howMany: meal.howMany,
-            calories: meal.ingredients.calories,
+            duration: arguments.meal.duration,
+            howMany: arguments.meal.persons,
+            calories: arguments.meal.calories,
           ),
           16.margin,
           Row(
@@ -115,12 +115,10 @@ class MealDetailsScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Choose Size',
-                    style: TextStyles.font16Medium.copyWith(
-                      color: const Color(0xFF252725),
-                    ),
+                    style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
                   ),
                   8.margin,
-                  SelectableCircles(items: ['S', 'M', 'L']),
+                  SelectableCircles(items: [arguments.meal.size[0]]),
                 ],
               ),
               Column(
@@ -128,12 +126,10 @@ class MealDetailsScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Single or Double?',
-                    style: TextStyles.font16Medium.copyWith(
-                      color: const Color(0xFF252725),
-                    ),
+                    style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
                   ),
                   8.margin,
-                  SelectableCircles(items: ['S', 'D']),
+                  SelectableCircles(items: [arguments.meal.option[0]]),
                 ],
               ),
             ],
@@ -154,9 +150,7 @@ class MealDetailsScreen extends StatelessWidget {
                     4.margin,
                     Text(
                       'Total Calories',
-                      style: TextStyles.font14.copyWith(
-                        color: const Color(0xFF6D6F6B),
-                      ),
+                      style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
                     ),
                   ],
                 ),
@@ -164,9 +158,7 @@ class MealDetailsScreen extends StatelessWidget {
                 RichText(
                   text: TextSpan(
                     text: '${1080} ',
-                    style: TextStyles.font16SemiBold.copyWith(
-                      color: ColorsManager.primary,
-                    ),
+                    style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
                     children: [
                       TextSpan(
                         text: 'Kcal',

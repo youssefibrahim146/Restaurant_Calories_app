@@ -36,12 +36,17 @@ class ProfileCubit extends Cubit<ProfileState> {
           final address = await getAddressFromLatLng(_userCubit.currentLat, _userCubit.currentLng);
 
           final createProfileResponse = await _profileRepo.createProfile(
-            CreateProfileRequestBody(username: _extractUsernameFromEmail(email), location: address),
+            CreateProfileRequestBody(
+              username: _extractUsernameFromEmail(email),
+              latitude: _userCubit.currentLat,
+              longitude: _userCubit.currentLng,
+            ),
           );
           createProfileResponse.when(
             success: (data) {
-              profile = data;
-              emit(ProfileState.loaded(data));
+              final updatedProfile = data.copyWith(data: data.data?.copyWith(address: address));
+              profile = updatedProfile;
+              emit(ProfileState.loaded(updatedProfile));
             },
             failure: (error) => emit(ProfileState.error(error.message!)),
           );
@@ -64,9 +69,11 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(const ProfileState.loading());
     final response = await _profileRepo.getProfile();
     response.when(
-      success: (data) {
-        profile = data;
-        emit(ProfileState.loaded(data));
+      success: (data) async {
+        final address = await getAddressFromLatLng(_userCubit.currentLat, _userCubit.currentLng);
+        final updatedProfile = data.copyWith(data: data.data?.copyWith(address: address));
+        profile = updatedProfile;
+        emit(ProfileState.loaded(updatedProfile));
       },
       failure: (error) => emit(ProfileState.error(error.message!)),
     );

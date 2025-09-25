@@ -1,6 +1,6 @@
 import 'package:restaurant_calorie/core/helpers/constants.dart';
+import 'package:restaurant_calorie/core/shared/restaurants/models/restaurant_type.dart';
 
-import '../../../../mock_data/restaurant.dart';
 
 class Category {
   final String image;
@@ -24,6 +24,6 @@ List<Category> categories = [
   Category(
     image: AppStrings.coffeeShop,
     name: AppStrings.coffeeShops,
-    type: RestaurantType.coffee,
+    type: RestaurantType.coffeeShop,
   ),
 ];

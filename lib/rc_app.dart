@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 
+import 'core/routing/app_navigator.dart';
 import 'core/routing/app_router.dart';
 import 'core/routing/routes.dart';
 
@@ -20,6 +21,7 @@ class RCApp extends StatelessWidget {
     );
 
     return MaterialApp(
+      navigatorKey: AppNavigator.navigatorKey,
       debugShowCheckedModeBanner: false,
       initialRoute: Routes.splashScreen,
       onGenerateRoute: appRouter.generateRoute,

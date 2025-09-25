@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-
-import '../../../mock_data/meal.dart';
+import 'package:restaurant_calorie/core/shared/meals/models/meal.dart';
 
 part 'filter_result_state.freezed.dart';
 

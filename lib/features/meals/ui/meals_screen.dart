@@ -1,27 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/shared/restaurants/models/restaurant_type.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
 import 'package:restaurant_calorie/core/widgets/meal_vertical_item.dart';
+import 'package:restaurant_calorie/features/meals/data/models/meals_arguments.dart';
 
 import '../../../core/helpers/constants.dart';
-import '../../../mock_data/meal.dart';
-import '../../../mock_data/restaurant.dart';
 
 class MealsScreen extends StatelessWidget {
-  final (List<Meal>, String, RestaurantType?) meals;
+  final MealsArguments mealsArguments;
 
-  const MealsScreen({super.key, required this.meals});
+  const MealsScreen({super.key, required this.mealsArguments});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppBar(
-        title: meals.$2,
-        actionIcon: meals.$3 != null
+        title: mealsArguments.title,
+        actionIcon: mealsArguments.type != null
             ? SvgPicture.asset(
-                meals.$3 == RestaurantType.luxury ||
-                        meals.$3 == RestaurantType.fastFood
+                mealsArguments.type == RestaurantType.luxury ||
+                        mealsArguments.type == RestaurantType.fastFood
                     ? AppStrings.hamburger
                     : AppStrings.coffee,
               )
@@ -29,11 +29,12 @@ class MealsScreen extends StatelessWidget {
       ),
       body: ListView.separated(
         padding: EdgeInsets.all(16),
-        itemBuilder: (context, index) {
-          return MealVerticalItem(meal: meals.$1[index]);
-        },
+        itemBuilder: (context, index) => MealVerticalItem(
+          meal: mealsArguments.meals[index],
+          restaurant: mealsArguments.restaurant,
+        ),
         separatorBuilder: (context, index) => 12.margin,
-        itemCount: meals.$1.length,
+        itemCount: mealsArguments.meals.length,
       ),
     );
   }

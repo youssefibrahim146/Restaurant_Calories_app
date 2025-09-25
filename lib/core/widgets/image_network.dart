@@ -5,8 +5,29 @@ import 'package:restaurant_calorie/core/theming/colors.dart';
 class ImageNetwork extends StatefulWidget {
   final String url;
   final Widget? errorWidget;
+  final int? memCacheWidth;
+  final int? memCacheHeight;
+  final BoxFit? fit;
+  final double? width;
+  final double? height;
 
-  const ImageNetwork({super.key, required this.url, this.errorWidget});
+  const ImageNetwork({
+    super.key,
+    required this.url,
+    this.errorWidget,
+    this.memCacheWidth = 600,
+    this.memCacheHeight = 400,
+    this.fit = BoxFit.cover,
+    this.width,
+    this.height,
+  });
+
+  static ImageProvider imageProvider(String url) {
+    return CachedNetworkImageProvider(
+      url,
+      cacheKey: url,
+    );
+  }
 
   @override
   State<ImageNetwork> createState() => _ImageNetworkState();
@@ -19,12 +40,14 @@ class _ImageNetworkState extends State<ImageNetwork> {
   Widget build(BuildContext context) {
     return CachedNetworkImage(
       imageUrl: widget.url,
-      fit: BoxFit.cover,
-      memCacheWidth: 600,
-      memCacheHeight: 400,
+      fit: widget.fit!,
+      memCacheWidth: widget.memCacheWidth,
+      memCacheHeight: widget.memCacheHeight,
       progressIndicatorBuilder: (_, __, ___) =>
           Center(child: CircularProgressIndicator(color: ColorsManager.primary)),
       errorWidget: (_, __, ___) => widget.errorWidget ?? errorWidget,
+      width: widget.width,
+      height: widget.height,
     );
   }
 }

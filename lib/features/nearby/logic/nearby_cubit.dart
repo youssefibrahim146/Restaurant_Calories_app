@@ -1,7 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart' show LocationPermission, Geolocator;
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
+import 'package:restaurant_calorie/core/helpers/extensions.dart';
 
 import '../../../core/shared/user/logic/user_cubit.dart';
 import 'nearby_state.dart';
@@ -63,5 +66,31 @@ class NearbyCubit extends Cubit<NearbyState> {
   bool isTappedDefault(double tapLat, double tapLng, {double tolerance = 0.0005}) {
     if (!hasTargetLocation) return false;
     return (tapLat - targetLat!).abs() < tolerance && (tapLng - targetLng!).abs() < tolerance;
+  }
+
+  Future<bool> initDefaultMarker(PointAnnotationManager manager) async {
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+    if (permission == LocationPermission.deniedForever ||
+        (permission != LocationPermission.always && permission != LocationPermission.whileInUse)) {
+      return false;
+    }
+    final position = await Geolocator.getCurrentPosition();
+    _userCubit.updateLocation(position.latitude, position.longitude);
+
+    final bytes = await AppStrings.myLocation.loadAssetAsUint8List();
+    final marker = await manager.create(
+      PointAnnotationOptions(
+        geometry: Point(coordinates: Position(position.longitude, position.latitude)),
+        image: bytes,
+        iconSize: 0.2,
+        iconAnchor: IconAnchor.BOTTOM,
+      ),
+    );
+
+    updateDefaultMarker(marker);
+    return true;
   }
 }

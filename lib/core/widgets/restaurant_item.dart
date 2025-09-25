@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
+import 'package:restaurant_calorie/core/shared/restaurants/models/restaurant.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
+import 'package:restaurant_calorie/core/widgets/image_network.dart';
+import 'package:shimmer/shimmer.dart';
 
-import '../../mock_data/restaurant.dart';
+import '../shared/user/logic/user_cubit.dart';
 
 class RestaurantItem extends StatelessWidget {
   final Restaurant restaurant;
@@ -15,29 +19,26 @@ class RestaurantItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final userCubit = context.read<UserCubit>();
+
     return GestureDetector(
-      onTap: () =>
-          context.pushNamed(Routes.restaurantDetailsScreen, arguments: restaurant),
+      onTap: () => context.pushNamed(Routes.restaurantDetailsScreen, arguments: restaurant),
       child: LayoutBuilder(
         builder: (context, constraints) {
           return Container(
             height: 110,
             padding: EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: Colors.white,
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: Colors.white),
             child: Row(
               children: [
                 Stack(
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(4),
-                      child: Image.asset(
-                        restaurant.imageUrl,
+                      child: ImageNetwork(
+                        url: restaurant.imageUrl,
                         width: constraints.maxWidth * 0.3,
                         height: constraints.maxHeight,
-                        fit: BoxFit.cover,
                       ),
                     ),
                     Positioned(
@@ -80,62 +81,85 @@ class RestaurantItem extends StatelessWidget {
                           ),
                           Text(
                             restaurant.rating.toString(),
-                            style: TextStyles.font14Bold.copyWith(
-                              color: ColorsManager.primary,
-                            ),
+                            style: TextStyles.font14Bold.copyWith(color: ColorsManager.primary),
                           ),
                         ],
                       ),
                       4.margin,
-                      Text(
-                        restaurant.locationDetails,
-                        style: TextStyles.font14.copyWith(
-                          color: const Color(0xFF6D6F6B),
+                      if (userCubit.currentLat != null && userCubit.currentLng != null)
+                        FutureBuilder<String?>(
+                          future: getAddressFromLatLng(restaurant.latitude, restaurant.longitude),
+                          builder: (context, snapshot) {
+                            if (snapshot.connectionState == ConnectionState.waiting) {
+                              return Container(
+                                width: 120,
+                                height: 16,
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade300,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Shimmer.fromColors(
+                                  baseColor: Colors.grey.shade300,
+                                  highlightColor: Colors.grey.shade100,
+                                  child: Container(color: Colors.grey),
+                                ),
+                              );
+                            } else if (snapshot.hasError || snapshot.data == null) {
+                              return SizedBox.shrink();
+                            } else {
+                              return Text(
+                                snapshot.data!,
+                                style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
+                              );
+                            }
+                          },
                         ),
-                      ),
                       4.margin,
-                      Row(
-                        children: [
-                          SvgPicture.asset(AppStrings.timer),
-                          4.margin,
-                          Text(
-                            restaurant.time,
-                            style: TextStyles.font12.copyWith(
-                              color: const Color(0xFFAFB2AE),
+                      if (userCubit.currentLat != null && userCubit.currentLng != null)
+                        Row(
+                          children: [
+                            SvgPicture.asset(AppStrings.timer),
+                            4.margin,
+                            Text(
+                              calculateTimeFormatted(
+                                userCubit.currentLat,
+                                userCubit.currentLng,
+                                restaurant.latitude,
+                                restaurant.longitude,
+                              )!,
+                              style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
                             ),
-                          ),
-                          const Spacer(),
-                          SvgPicture.asset(AppStrings.mapPinGray),
-                          4.margin,
-                          Text(
-                            restaurant.distance,
-                            style: TextStyles.font12.copyWith(
-                              color: const Color(0xFFAFB2AE),
+                            const Spacer(),
+                            SvgPicture.asset(AppStrings.mapPinGray),
+                            4.margin,
+                            Text(
+                              '${calculateDistance(userCubit.currentLat, userCubit.currentLng, restaurant.latitude, restaurant.longitude)!.toStringAsFixed(1)}km away',
+                              style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
                             ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
                       4.margin,
                       Row(
                         children: [
                           ...List.generate(
                             5,
-                            (index) => const Icon(
+                            (index) => Icon(
                               Icons.star,
                               size: 14,
-                              color: Color(0xFFE5E100),
+                              color: index < restaurant.rating.toInt()
+                                  ? const Color(0xFFE5E100)
+                                  : const Color(0xFFD0D2CF),
                             ),
                           ),
                           7.margin,
-                          Expanded(
-                            child: Text(
-                              "(${restaurant.reviews} Reviews)",
-                              style: TextStyles.font12.copyWith(
-                                color: const Color(0xFFAFB2AE),
+                          if (restaurant.reviews != null && restaurant.reviews!.isNotEmpty)
+                            Expanded(
+                              child: Text(
+                                "(${restaurant.reviews!.length} Reviews)",
+                                style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
                         ],
                       ),
                     ],

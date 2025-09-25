@@ -313,3 +313,71 @@ Future<String?> getAddressFromLatLng(double? latitude, double? longitude) async 
     return null;
   }
 }
+
+double? calculateDistance(
+  double? userLatitude,
+  double? userLongitude,
+  double? targetLatitude,
+  double? targetLongitude,
+) {
+  try {
+    if (userLatitude == null ||
+        userLongitude == null ||
+        targetLatitude == null ||
+        targetLongitude == null) {
+      return null;
+    }
+
+    double distanceInMeters = Geolocator.distanceBetween(
+      userLatitude,
+      userLongitude,
+      targetLatitude,
+      targetLongitude,
+    );
+
+    double distanceInKm = distanceInMeters / 1000;
+
+    return distanceInKm;
+  } catch (e) {
+    return null;
+  }
+}
+
+String? calculateTimeFormatted(
+  double? userLatitude,
+  double? userLongitude,
+  double? targetLatitude,
+  double? targetLongitude, {
+  double avgSpeedKmh = 60,
+}) {
+  try {
+    if (userLatitude == null ||
+        userLongitude == null ||
+        targetLatitude == null ||
+        targetLongitude == null) {
+      return null;
+    }
+
+    double distanceInKm = calculateDistance(
+      userLatitude,
+      userLongitude,
+      targetLatitude,
+      targetLongitude,
+    )!;
+
+    double timeInHours = distanceInKm / avgSpeedKmh;
+
+    int hours = timeInHours.floor();
+    int minutes = ((timeInHours - hours) * 60).floor();
+    int seconds = (((timeInHours - hours) * 60 - minutes) * 60).floor();
+
+    String formattedTime =
+        '${hours.toString().padLeft(2, '0')}h:'
+        '${minutes.toString().padLeft(2, '0')}m:'
+        '${seconds.toString().padLeft(2, '0')}s';
+
+    return formattedTime;
+  } catch (e) {
+    return null;
+  }
+}

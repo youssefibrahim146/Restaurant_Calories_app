@@ -3,18 +3,23 @@ import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
+import 'package:shimmer/shimmer.dart';
 
 class RestaurantDetails extends StatelessWidget {
-  final String locationDetails;
+  final double latitude;
+  final double longitude;
   final String restaurantName;
+  final double rating;
   final int reviewsCount;
-  final String time;
-  final String distance;
+  final String? time;
+  final String? distance;
 
   const RestaurantDetails({
     super.key,
-    required this.locationDetails,
+    required this.latitude,
+    required this.longitude,
     required this.restaurantName,
+    required this.rating,
     required this.reviewsCount,
     required this.time,
     required this.distance,
@@ -29,9 +34,32 @@ class RestaurantDetails extends StatelessWidget {
           children: [
             SvgPicture.asset(AppStrings.location),
             4.margin,
-            Text(
-              locationDetails,
-              style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
+            FutureBuilder<String?>(
+              future: getAddressFromLatLng(latitude, longitude),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Container(
+                    width: 120,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Shimmer.fromColors(
+                      baseColor: Colors.grey.shade300,
+                      highlightColor: Colors.grey.shade100,
+                      child: Container(color: Colors.grey),
+                    ),
+                  );
+                } else if (snapshot.hasError || snapshot.data == null) {
+                  return SizedBox.shrink();
+                } else {
+                  return Text(
+                    snapshot.data!,
+                    style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
+                  );
+                }
+              },
             ),
           ],
         ),
@@ -41,9 +69,7 @@ class RestaurantDetails extends StatelessWidget {
           children: [
             Text(
               restaurantName,
-              style: TextStyles.font18SemiBold.copyWith(
-                color: const Color(0xFF0F2410),
-              ),
+              style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF0F2410)),
             ),
             SvgPicture.asset(AppStrings.send),
           ],
@@ -53,14 +79,18 @@ class RestaurantDetails extends StatelessWidget {
           children: [
             ...List.generate(
               5,
-              (index) =>
-                  const Icon(Icons.star, size: 14, color: Color(0xFFE5E100)),
+              (index) => Icon(
+                Icons.star,
+                size: 14,
+                color: index < rating.toInt() ? const Color(0xFFE5E100) : const Color(0xFFD0D2CF),
+              ),
             ),
             7.margin,
-            Text(
-              "($reviewsCount Reviews)",
-              style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
-            ),
+            if (reviewsCount > 0)
+              Text(
+                "($reviewsCount Reviews)",
+                style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
+              ),
           ],
         ),
         2.margin,
@@ -68,17 +98,13 @@ class RestaurantDetails extends StatelessWidget {
           children: [
             SvgPicture.asset(AppStrings.timer),
             4.margin,
-            Text(
-              time,
-              style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
-            ),
+            if (time != null)
+              Text(time!, style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE))),
             40.margin,
             SvgPicture.asset(AppStrings.mapPinGray),
             4.margin,
-            Text(
-              distance,
-              style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
-            ),
+            if (distance != null)
+              Text(distance!, style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE))),
           ],
         ),
       ],

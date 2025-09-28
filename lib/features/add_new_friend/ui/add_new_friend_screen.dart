@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
+import 'package:restaurant_calorie/core/widgets/friend_item_skeleton.dart';
+import 'package:restaurant_calorie/features/add_new_friend/logic/all_users_cubit.dart';
+import 'package:restaurant_calorie/features/add_new_friend/logic/all_users_state.dart';
 
 import '../../../core/helpers/constants.dart';
 import '../../../core/widgets/app_button.dart';
@@ -9,8 +13,20 @@ import '../../../core/widgets/app_text_form_field.dart';
 import '../../../core/widgets/friend_item.dart';
 import '../../../mock_data/friend.dart';
 
-class AddNewFriendScreen extends StatelessWidget {
+class AddNewFriendScreen extends StatefulWidget {
   const AddNewFriendScreen({super.key});
+
+  @override
+  State<AddNewFriendScreen> createState() => _AddNewFriendScreenState();
+}
+
+class _AddNewFriendScreenState extends State<AddNewFriendScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<AllUsersCubit>().getAllUsers();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,22 +49,36 @@ class AddNewFriendScreen extends StatelessWidget {
             ),
             24.margin,
             ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.of(context).size.height * 0.3,
-              ),
-              child: ListView.separated(
-                itemCount: friends.length,
-                shrinkWrap: true,
-                itemBuilder: (context, index) => FriendItem(friend: friends[index]),
-                separatorBuilder: (context, index) => 2.margin,
+              constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.3),
+              child: BlocBuilder<AllUsersCubit, AllUsersState>(
+                builder: (context, state) {
+                  return state.when(
+                    initial: () => SizedBox.shrink(),
+                    loading: () => ListView.separated(
+                      itemCount: 5,
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) => FriendItemSkeleton(),
+                      separatorBuilder: (context, index) => 2.margin,
+                    ),
+                    success: (users) {
+                      return ListView.separated(
+                        itemCount: users.length,
+                        shrinkWrap: true,
+                        itemBuilder: (context, index) => FriendItem(friend: users[index]),
+                        separatorBuilder: (context, index) => 2.margin,
+                      );
+                    },
+                    error: (error) => SizedBox.shrink(),
+                  );
+                },
               ),
             ),
-            60.margin,
-            AppButton(
-              buttonText: "Add Friend",
-              buttonWidth: MediaQuery.of(context).size.width,
-              onPressed: () {},
-            ),
+            // 60.margin,
+            // AppButton(
+            //   buttonText: "Add Friend",
+            //   buttonWidth: MediaQuery.of(context).size.width,
+            //   onPressed: () {},
+            // ),
           ],
         ),
       ),

@@ -10,8 +10,8 @@ ReviewsResponse _$ReviewsResponseFromJson(Map<String, dynamic> json) =>
     ReviewsResponse(
       status: json['status'] as String,
       message: json['message'] as String,
-      reviews: (json['data'] as List<dynamic>)
-          .map((e) => Review.fromJson(e as Map<String, dynamic>))
+      reviews: (json['data'] as List<dynamic>?)
+          ?.map((e) => Review.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 

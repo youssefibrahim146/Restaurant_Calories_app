@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:restaurant_calorie/core/helpers/constants.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
-import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
+import 'package:restaurant_calorie/features/community/logic/conversations_cubit.dart';
+import 'package:restaurant_calorie/features/community/logic/conversations_state.dart';
+import 'package:restaurant_calorie/features/community/logic/groups_cubit.dart';
+import 'package:restaurant_calorie/features/community/logic/groups_state.dart';
+import 'package:restaurant_calorie/features/community/logic/stories_cubit.dart';
+import 'package:restaurant_calorie/features/community/logic/stories_state.dart';
 import 'package:restaurant_calorie/features/community/ui/widgets/chats_list_view.dart';
 import 'package:restaurant_calorie/features/community/ui/widgets/story_item.dart';
+import 'package:restaurant_calorie/features/community/ui/widgets/story_item_skeleton.dart';
 
 import '../../../core/routing/routes.dart';
-import '../../../mock_data/story.dart';
+import 'widgets/chat_item_skeleton.dart';
 
 class CommunityScreen extends StatefulWidget {
   const CommunityScreen({super.key});
@@ -25,6 +31,9 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
   void initState() {
     super.initState();
     _tabController = TabController(length: tabs.length, vsync: this);
+    context.read<ConversationsCubit>().loadConversations();
+    context.read<GroupsCubit>().loadGroups();
+    context.read<StoriesCubit>().loadStories();
   }
 
   @override
@@ -39,35 +48,58 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
       padding: EdgeInsets.fromLTRB(16, 16, 16, 90),
       child: Column(
         children: [
-          SizedBox(
-            height: 40,
-            child: AppTextFormField(
-              iconWidget: Icon(Icons.search, color: const Color(0xFFAFB2AE)),
-              hintText: AppStrings.search,
-              filled: false,
-              borderRadius: 8,
-              hintTextColor: const Color(0xFFAFB2AE),
-              borderColor: const Color(0xFFE7E7E6),
-              keyboardType: TextInputType.text,
-            ),
-          ),
-          12.margin,
-          SizedBox(
-            height: 100,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: stories.length + 1,
-              itemBuilder: (context, index) {
-                return StoryItem(
-                  story: index == 0 ? null : stories[index - 1],
-                  addItem: index == 0,
-                  onStoryTap: () {
-                    context.pushNamed(Routes.storyScreen, arguments: stories[index - 1]);
-                  },
-                );
-              },
-              separatorBuilder: (context, index) => 8.margin,
-            ),
+          // SizedBox(
+          //   height: 40,
+          //   child: AppTextFormField(
+          //     iconWidget: Icon(Icons.search, color: const Color(0xFFAFB2AE)),
+          //     hintText: AppStrings.search,
+          //     filled: false,
+          //     borderRadius: 8,
+          //     hintTextColor: const Color(0xFFAFB2AE),
+          //     borderColor: const Color(0xFFE7E7E6),
+          //     keyboardType: TextInputType.text,
+          //   ),
+          // ),
+          // 12.margin,
+          BlocBuilder<StoriesCubit, StoriesState>(
+            builder: (context, state) {
+              return state.when(
+                initial: () => SizedBox.shrink(),
+                loading: () {
+                  return SizedBox(
+                    height: 100,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: 5,
+                      itemBuilder: (context, index) {
+                        return StoryItemSkeleton();
+                      },
+                      separatorBuilder: (context, index) => 8.margin,
+                    ),
+                  );
+                },
+                success: (data) {
+                  return SizedBox(
+                    height: 100,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: data.userStories!.length + 1,
+                      itemBuilder: (context, index) {
+                        return StoryItem(
+                          story: index == 0 ? null : data.userStories![index - 1],
+                          addItem: index == 0,
+                          onStoryTap: () {
+                            context.pushNamed(Routes.storyScreen, arguments: data.userStories![index - 1]);
+                          },
+                        );
+                      },
+                      separatorBuilder: (context, index) => 8.margin,
+                    ),
+                  );
+                },
+                error: (message) => SizedBox.shrink(),
+              );
+            },
           ),
           TabBar(
             controller: _tabController,
@@ -84,14 +116,42 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
             child: TabBarView(
               controller: _tabController,
               children: [
-                ChatsListView(tabType: TabType.all),
-                ChatsListView(
-                  tabType: TabType.groups,
-                  onAddPressed: () => context.pushNamed(Routes.createGroupScreen),
+                BlocBuilder<ConversationsCubit, ConversationsState>(
+                  builder: (context, state) {
+                    return state.when(
+                      initial: () => SizedBox.shrink(),
+                      loading: () => ListView.separated(
+                        itemBuilder: (context, index) => ChatItemSkeleton(),
+                        separatorBuilder: (context, index) => 4.margin,
+                        itemCount: 5,
+                      ),
+                      loaded: (conversations) {
+                        return ChatsListView(tabType: TabType.all, conversations: conversations);
+                      },
+                      error: (message) => SizedBox.shrink(),
+                    );
+                  },
+                ),
+                BlocBuilder<GroupsCubit, GroupsState>(
+                  builder: (context, state) {
+                    return state.when(
+                      initial: () => SizedBox.shrink(),
+                      loading: () => ListView.separated(
+                        itemBuilder: (context, index) => ChatItemSkeleton(),
+                        separatorBuilder: (context, index) => 4.margin,
+                        itemCount: 5,
+                      ),
+                      success: (groups) {
+                        return ChatsListView(tabType: TabType.groups, conversations: groups);
+                      },
+                      error: (message) => SizedBox.shrink(),
+                    );
+                  },
                 ),
                 ChatsListView(
                   tabType: TabType.friends,
                   onAddPressed: () => context.pushNamed(Routes.addNewFriendScreen),
+                  conversations: [],
                 ),
               ],
             ),

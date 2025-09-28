@@ -78,4 +78,9 @@ class ProfileCubit extends Cubit<ProfileState> {
       failure: (error) => emit(ProfileState.error(error.message!)),
     );
   }
+
+  Future<void> clearProfileState() async {
+    profile = null;
+    emit(const ProfileState.initial());
+  }
 }

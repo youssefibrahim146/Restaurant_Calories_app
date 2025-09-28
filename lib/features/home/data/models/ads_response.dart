@@ -8,7 +8,7 @@ part 'ads_response.g.dart';
 class AdsResponse {
   final String status;
   final String message;
-  final List<Ad> data;
+  final List<Ad>? data;
 
   AdsResponse({required this.status, required this.message, required this.data});
 

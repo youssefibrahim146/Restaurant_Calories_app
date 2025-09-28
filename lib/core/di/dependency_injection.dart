@@ -1,5 +1,19 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:restaurant_calorie/core/networking/socket_service.dart';
+import 'package:restaurant_calorie/core/shared/friends/repo/friends_repo.dart';
+import 'package:restaurant_calorie/core/shared/group/repo/groups_repo.dart';
+import 'package:restaurant_calorie/core/shared/user/repo/get_all_users_repo.dart';
+import 'package:restaurant_calorie/features/add_new_friend/logic/all_users_cubit.dart';
+import 'package:restaurant_calorie/features/chat/data/repo/chat_repo.dart';
+import 'package:restaurant_calorie/features/chat/logic/chat_cubit.dart';
+import 'package:restaurant_calorie/features/community/data/repo/conversation_repo.dart';
+import 'package:restaurant_calorie/features/community/data/repo/stories_repo.dart';
+import 'package:restaurant_calorie/features/community/logic/conversations_cubit.dart';
+import 'package:restaurant_calorie/features/community/logic/groups_cubit.dart';
+import 'package:restaurant_calorie/features/community/logic/stories_cubit.dart';
+import 'package:restaurant_calorie/features/create_group/logic/my_friends_cubit.dart';
+import 'package:restaurant_calorie/features/create_group/logic/selected_friends_cubit.dart';
 import 'package:restaurant_calorie/features/nearby_result/logic/search_for_nearby_meals_cubit.dart';
 import 'package:restaurant_calorie/core/shared/restaurants/repo/restaurants_repo.dart';
 import 'package:restaurant_calorie/core/shared/review/logic/reviews_cubit.dart';
@@ -45,8 +59,10 @@ Future<void> setupGetIt() async {
   Dio dio = await DioFactory.getDio();
   getIt.registerLazySingleton<ApiService>(() => ApiService(dio));
   getIt.registerLazySingleton<MapboxApiService>(() => MapboxApiService(dio));
+  getIt.registerLazySingleton<SocketService>(() => SocketService());
 
   // user
+  getIt.registerLazySingleton<GetAllUsersRepo>(() => GetAllUsersRepo(getIt<ApiService>()));
   getIt.registerLazySingleton<UserCubit>(() => UserCubit());
 
   // signup
@@ -54,12 +70,16 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<SignupCubit>(() => SignupCubit(getIt<SignupRepo>()));
 
   // login
-  getIt.registerLazySingleton<LoginRepo>(() => LoginRepo(getIt<ApiService>()),);
-  getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginRepo>(), getIt<UserCubit>(), getIt<ProfileCubit>()));
+  getIt.registerLazySingleton<LoginRepo>(() => LoginRepo(getIt<ApiService>()));
+  getIt.registerFactory<LoginCubit>(
+    () => LoginCubit(getIt<LoginRepo>(), getIt<UserCubit>(), getIt<ProfileCubit>()),
+  );
 
   // forgot password
   getIt.registerLazySingleton<ForgotPasswordRepo>(() => ForgotPasswordRepo(getIt<ApiService>()));
-  getIt.registerFactory<ForgotPasswordCubit>(() => ForgotPasswordCubit(getIt<ForgotPasswordRepo>()));
+  getIt.registerFactory<ForgotPasswordCubit>(
+    () => ForgotPasswordCubit(getIt<ForgotPasswordRepo>()),
+  );
 
   // reset password
   getIt.registerLazySingleton<ResetPasswordRepo>(() => ResetPasswordRepo(getIt<ApiService>()));
@@ -81,8 +101,12 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<NearbyCubit>(() => NearbyCubit(getIt<UserCubit>()));
 
   // location search
-  getIt.registerLazySingleton<LocationSearchRepo>(() => LocationSearchRepo(getIt<MapboxApiService>()));
-  getIt.registerFactory<LocationSearchCubit>(() => LocationSearchCubit(getIt<LocationSearchRepo>()));
+  getIt.registerLazySingleton<LocationSearchRepo>(
+    () => LocationSearchRepo(getIt<MapboxApiService>()),
+  );
+  getIt.registerFactory<LocationSearchCubit>(
+    () => LocationSearchCubit(getIt<LocationSearchRepo>()),
+  );
 
   // ad
   getIt.registerLazySingleton<AdsRepo>(() => AdsRepo(getIt<ApiService>()));
@@ -93,20 +117,28 @@ Future<void> setupGetIt() async {
 
   // profile
   getIt.registerLazySingleton<ProfileRepo>(() => ProfileRepo(getIt<ApiService>()));
-  getIt.registerLazySingleton<ProfileCubit>(() => ProfileCubit(getIt<ProfileRepo>(), getIt<UserCubit>()));
-  getIt.registerFactory<LogoutCubit>(() => LogoutCubit(getIt<UserCubit>()));
+  getIt.registerLazySingleton<ProfileCubit>(
+    () => ProfileCubit(getIt<ProfileRepo>(), getIt<UserCubit>()),
+  );
+  getIt.registerFactory<LogoutCubit>(() => LogoutCubit(getIt<UserCubit>(), getIt<ProfileCubit>()));
 
   // edit profile
   getIt.registerLazySingleton<EditProfileRepo>(() => EditProfileRepo(getIt<ApiService>()));
-  getIt.registerFactory<EditProfileCubit>(() => EditProfileCubit(getIt<EditProfileRepo>(), getIt<ProfileCubit>(), getIt<UserCubit>()));
+  getIt.registerFactory<EditProfileCubit>(
+    () => EditProfileCubit(getIt<EditProfileRepo>(), getIt<ProfileCubit>(), getIt<UserCubit>()),
+  );
 
   // meals
   getIt.registerLazySingleton<MealsRepo>(() => MealsRepo(getIt<ApiService>()));
   getIt.registerFactory<MealsCubit>(() => MealsCubit(getIt<MealsRepo>()));
 
   // nearby meals
-  getIt.registerFactory<UserNearbyMealsCubit>(() => UserNearbyMealsCubit(getIt<MealsRepo>(), getIt<UserCubit>()));
-  getIt.registerFactory<SearchForNearbyMealsCubit>(() => SearchForNearbyMealsCubit(getIt<MealsRepo>()));
+  getIt.registerFactory<UserNearbyMealsCubit>(
+    () => UserNearbyMealsCubit(getIt<MealsRepo>(), getIt<UserCubit>()),
+  );
+  getIt.registerFactory<SearchForNearbyMealsCubit>(
+    () => SearchForNearbyMealsCubit(getIt<MealsRepo>()),
+  );
 
   // restaurants
   getIt.registerLazySingleton<RestaurantsRepo>(() => RestaurantsRepo(getIt<ApiService>()));
@@ -116,4 +148,34 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<ReviewsRepo>(() => ReviewsRepo(getIt<ApiService>()));
   getIt.registerFactory<SubmitReviewCubit>(() => SubmitReviewCubit(getIt<ReviewsRepo>()));
   getIt.registerFactory<ReviewsCubit>(() => ReviewsCubit());
+
+  // conversations
+  getIt.registerLazySingleton<ConversationRepo>(() => ConversationRepo(getIt<ApiService>()));
+  getIt.registerFactory<ConversationsCubit>(
+    () => ConversationsCubit(getIt<ConversationRepo>(), getIt<SocketService>(), getIt<UserCubit>()),
+  );
+
+  // chats
+  getIt.registerLazySingleton<ChatRepo>(() => ChatRepo(getIt<ApiService>()));
+  getIt.registerFactory<ChatCubit>(
+    () => ChatCubit(getIt<ChatRepo>(), getIt<SocketService>(), getIt<UserCubit>()),
+  );
+
+  // friends
+  getIt.registerLazySingleton<FriendsRepo>(() => FriendsRepo(getIt<ApiService>()));
+
+  // add new friend
+  getIt.registerLazySingleton<AllUsersCubit>(() => AllUsersCubit(getIt<GetAllUsersRepo>()));
+
+  // create group
+  getIt.registerLazySingleton<MyFriendsCubit>(() => MyFriendsCubit(getIt<FriendsRepo>(), getIt<UserCubit>()));
+  getIt.registerFactory<SelectedFriendsCubit>(() => SelectedFriendsCubit());
+
+  // groups
+  getIt.registerLazySingleton<GroupsRepo>(() => GroupsRepo(getIt<ApiService>()));
+  getIt.registerFactory<GroupsCubit>(() => GroupsCubit(getIt<GroupsRepo>()));
+
+  // stories
+  getIt.registerLazySingleton<StoriesRepo>(() => StoriesRepo(getIt<ApiService>()));
+  getIt.registerFactory<StoriesCubit>(() => StoriesCubit(getIt<StoriesRepo>()));
 }

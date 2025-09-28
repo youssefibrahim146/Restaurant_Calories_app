@@ -1,6 +1,26 @@
 import 'package:dio/dio.dart';
 import 'package:restaurant_calorie/core/shared/meals/models/meals_response.dart';
 import 'package:restaurant_calorie/core/shared/review/models/reviews_response.dart';
+import 'package:restaurant_calorie/core/shared/friends/models/friends_response.dart';
+import 'package:restaurant_calorie/core/shared/friends/models/get_all_users_response.dart';
+import 'package:restaurant_calorie/core/shared/friends/models/respond_to_friend_request_body.dart';
+import 'package:restaurant_calorie/core/shared/friends/models/respond_to_friend_request_response.dart';
+import 'package:restaurant_calorie/core/shared/friends/models/send_friend_request_body.dart';
+import 'package:restaurant_calorie/core/shared/friends/models/send_friend_request_response.dart';
+import 'package:restaurant_calorie/features/chat/data/models/get_conversation_messages_response.dart';
+import 'package:restaurant_calorie/features/community/data/models/create_story_request.dart';
+import 'package:restaurant_calorie/features/community/data/models/create_story_response.dart';
+import 'package:restaurant_calorie/features/community/data/models/get_conversations_response.dart';
+import 'package:restaurant_calorie/features/chat/data/models/send_message_request.dart';
+import 'package:restaurant_calorie/features/chat/data/models/send_message_response.dart';
+import 'package:restaurant_calorie/core/shared/group/models/get_groups_response.dart';
+import 'package:restaurant_calorie/core/shared/group/models/join_group_request.dart';
+import 'package:restaurant_calorie/core/shared/group/models/join_group_response.dart';
+import 'package:restaurant_calorie/features/community/data/models/start_conversation_request.dart';
+import 'package:restaurant_calorie/features/community/data/models/start_conversation_response.dart';
+import 'package:restaurant_calorie/core/shared/group/models/create_group_request.dart';
+import 'package:restaurant_calorie/core/shared/group/models/create_group_response.dart';
+import 'package:restaurant_calorie/features/community/data/models/stories_response.dart';
 import 'package:restaurant_calorie/features/edit_profile/data/models/update_user_response.dart';
 import 'package:restaurant_calorie/features/submit_review/data/models/submit_review_request.dart';
 import 'package:restaurant_calorie/features/submit_review/data/models/submit_review_response.dart';
@@ -44,6 +64,10 @@ abstract class ApiService {
   @Extra({"requiresAuth": true})
   Future<UpdateUserResponse> updateUser(@Body() UpdateUserRequest body, @Path('id') String id);
 
+  @GET(ApiConstants.auth)
+  @Extra({"requiresAuth": true})
+  Future<GetAllUsersResponse> getAllUsers();
+
   @GET(ApiConstants.ads)
   Future<AdsResponse> getAds();
 
@@ -86,4 +110,58 @@ abstract class ApiService {
   @DELETE('${ApiConstants.review}/{id}')
   @Extra({"requiresAuth": true})
   Future<void> deleteReview(@Path('id') String id);
+
+  @POST(ApiConstants.chat)
+  @Extra({"requiresAuth": true})
+  Future<StartConversationResponse> startConversation(@Body() StartConversationRequest body);
+
+  @GET(ApiConstants.chat)
+  @Extra({"requiresAuth": true})
+  Future<GetConversationsResponse> getConversations();
+
+  @POST('${ApiConstants.chat}/{id}/${ApiConstants.messages}')
+  @Extra({"requiresAuth": true})
+  Future<SendMessageResponse> sendMessage(@Body() SendMessageRequest body, @Path('id') String id);
+
+  @GET('${ApiConstants.chat}/{id}/${ApiConstants.messages}')
+  @Extra({"requiresAuth": true})
+  Future<GetConversationMessagesResponse> getMessages(@Path('id') String id);
+
+  @POST(ApiConstants.sendFriendRequest)
+  @Extra({"requiresAuth": true})
+  Future<SendFriendRequestResponse> sendFriendRequest(@Body() SendFriendRequestBody body);
+
+  @PUT(ApiConstants.respondToFriendRequest)
+  @Extra({"requiresAuth": true})
+  Future<RespondToFriendRequestResponse> respondToFriendRequest(
+    @Body() RespondToFriendRequestBody body,
+  );
+
+  @GET(ApiConstants.pendingRequests)
+  @Extra({"requiresAuth": true})
+  Future<FriendsResponse> getPendingRequests();
+
+  @GET(ApiConstants.friends)
+  @Extra({"requiresAuth": true})
+  Future<FriendsResponse> getFriends();
+
+  @POST(ApiConstants.group)
+  @Extra({"requiresAuth": true})
+  Future<CreateGroupResponse> createGroup(@Body() CreateGroupRequest body);
+
+  @GET(ApiConstants.group)
+  @Extra({"requiresAuth": true})
+  Future<GetGroupsResponse> getGroups();
+
+  @POST(ApiConstants.joinGroup)
+  @Extra({"requiresAuth": true})
+  Future<JoinGroupResponse> joinGroup(@Body() JoinGroupRequest body);
+
+  @POST(ApiConstants.story)
+  @Extra({"requiresAuth": true})
+  Future<CreateStoryResponse> createStory(@Body() CreateStoryRequest body);
+
+  @GET(ApiConstants.story)
+  @Extra({"requiresAuth": true})
+  Future<StoriesResponse> getStories();
 }

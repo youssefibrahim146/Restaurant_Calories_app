@@ -10,6 +10,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool enableBack;
   final bool centerTitle;
   final Widget? actionIcon;
+  final Function? onBack;
 
   const CommonAppBar({
     super.key,
@@ -18,6 +19,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.centerTitle = true,
     this.titleColor = const Color(0xFF101010),
     this.actionIcon,
+    this.onBack,
   });
 
   @override
@@ -33,6 +35,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
           ? GestureDetector(
               onTap: () {
                 Navigator.pop(context);
+                onBack?.call();
               },
               child: Padding(
                 padding: const EdgeInsets.all(12),

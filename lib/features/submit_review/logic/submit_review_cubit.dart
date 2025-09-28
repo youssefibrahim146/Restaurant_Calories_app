@@ -25,7 +25,7 @@ class SubmitReviewCubit extends Cubit<SubmitReviewState> {
       ),
     );
     result.when(
-      success: (data) => emit(SubmitReviewState.success(data.review)),
+      success: (data) => emit(SubmitReviewState.success(data.review!)),
       failure: (error) => emit(SubmitReviewState.error(error.message!)),
     );
   }

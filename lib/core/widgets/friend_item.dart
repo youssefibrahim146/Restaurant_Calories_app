@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/shared/user/models/user.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
 
 import '../../mock_data/friend.dart';
 import '../helpers/constants.dart';
 import '../theming/styles.dart';
 
 class FriendItem extends StatelessWidget {
-  final Friend friend;
+  final User friend;
+  final bool isSelected;
+  final VoidCallback? onSelected;
 
-  const FriendItem({super.key, required this.friend});
+  const FriendItem({super.key, required this.friend, this.isSelected = false, this.onSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -20,25 +24,36 @@ class FriendItem extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CircleAvatar(radius: 18, backgroundImage: NetworkImage(friend.avatar)),
+          CircleAvatar(
+            radius: 18,
+            backgroundColor: const Color(0xFFCAE9C9),
+            child: Icon(Icons.person_outline, color: ColorsManager.primary),
+          ),
           4.margin,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  friend.name,
+                  friend.fullName,
                   style: TextStyles.font12Medium.copyWith(color: const Color(0xFF252725)),
                 ),
-                4.margin,
-                Text(
-                  friend.username,
-                  style: TextStyles.font10.copyWith(color: const Color(0xFF6D6F6B)),
-                ),
+                // 4.margin,
+                // Text(
+                //   friend.username,
+                //   style: TextStyles.font10.copyWith(color: const Color(0xFF6D6F6B)),
+                // ),
               ],
             ),
           ),
-          SvgPicture.asset(AppStrings.addSquareOutlineIcon, width: 20, height: 20),
+          GestureDetector(
+            onTap: onSelected,
+            child: SvgPicture.asset(
+              isSelected ? AppStrings.tickSquareIcon : AppStrings.addSquareOutlineIcon,
+              width: 20,
+              height: 20,
+            ),
+          ),
         ],
       ),
     );

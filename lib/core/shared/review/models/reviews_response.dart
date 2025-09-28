@@ -8,7 +8,7 @@ class ReviewsResponse {
   final String status;
   final String message;
   @JsonKey(name: 'data')
-  final List<Review> reviews;
+  final List<Review>? reviews;
 
   ReviewsResponse({required this.status, required this.message, required this.reviews});
 

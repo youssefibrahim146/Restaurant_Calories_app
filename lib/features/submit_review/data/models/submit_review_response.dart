@@ -8,7 +8,7 @@ class SubmitReviewResponse {
   final String status;
   final String message;
   @JsonKey(name: 'data')
-  final Review review;
+  final Review? review;
 
   SubmitReviewResponse({required this.status, required this.message, required this.review});
 

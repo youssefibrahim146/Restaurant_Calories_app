@@ -8,7 +8,7 @@ class UpdateUserResponse {
   final String status;
   final String? message;
   @JsonKey(name: 'data')
-  final User userData;
+  final User? userData;
 
   UpdateUserResponse({required this.status, required this.message, required this.userData});
 

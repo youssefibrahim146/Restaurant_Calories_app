@@ -11,7 +11,9 @@ SubmitReviewResponse _$SubmitReviewResponseFromJson(
 ) => SubmitReviewResponse(
   status: json['status'] as String,
   message: json['message'] as String,
-  review: Review.fromJson(json['data'] as Map<String, dynamic>),
+  review: json['data'] == null
+      ? null
+      : Review.fromJson(json['data'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$SubmitReviewResponseToJson(

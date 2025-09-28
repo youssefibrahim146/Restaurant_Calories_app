@@ -24,6 +24,7 @@ class AppTextFormField extends StatefulWidget {
   final VoidCallback? onTap;
   final void Function(String value)? onFieldSubmitted;
   final bool autofocus;
+  final void Function(String value)? onChanged;
 
   const AppTextFormField({
     super.key,
@@ -44,6 +45,7 @@ class AppTextFormField extends StatefulWidget {
     this.onTap,
     this.onFieldSubmitted,
     this.autofocus = false,
+    this.onChanged,
   });
 
   @override
@@ -78,11 +80,11 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       controller: widget.controller,
       validator: widget.isPasswordField
           ? (text) {
-        if (text == null || text.isEmpty || !AppRegex.isPasswordValid(text)) {
-          return 'Please enter a valid password';
-        }
-        return null;
-      }
+              if (text == null || text.isEmpty || !AppRegex.isPasswordValid(text)) {
+                return 'Please enter a valid password';
+              }
+              return null;
+            }
           : widget.validator,
       obscureText: isVisible,
       style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
@@ -102,6 +104,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         suffixIcon: widget.isPasswordField ? passwordIcon() : null,
       ),
       onFieldSubmitted: widget.onFieldSubmitted,
+      onChanged: widget.onChanged,
     );
   }
 

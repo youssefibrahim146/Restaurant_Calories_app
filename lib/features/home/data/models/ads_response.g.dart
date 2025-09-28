@@ -9,8 +9,8 @@ part of 'ads_response.dart';
 AdsResponse _$AdsResponseFromJson(Map<String, dynamic> json) => AdsResponse(
   status: json['status'] as String,
   message: json['message'] as String,
-  data: (json['data'] as List<dynamic>)
-      .map((e) => Ad.fromJson(e as Map<String, dynamic>))
+  data: (json['data'] as List<dynamic>?)
+      ?.map((e) => Ad.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 

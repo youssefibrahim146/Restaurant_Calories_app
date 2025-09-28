@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-
 import 'package:restaurant_calorie/core/theming/colors.dart';
-import 'package:restaurant_calorie/mock_data/chat.dart';
+import 'package:restaurant_calorie/core/theming/styles.dart';
+import 'package:restaurant_calorie/features/community/data/models/get_conversations_response.dart';
+import 'package:restaurant_calorie/features/community/logic/conversations_cubit.dart';
+import 'package:restaurant_calorie/features/community/logic/conversations_state.dart';
+import 'package:restaurant_calorie/features/community/ui/widgets/chat_item_skeleton.dart';
 
 import 'chat_item.dart';
 
@@ -10,18 +14,24 @@ enum TabType { all, groups, friends }
 
 class ChatsListView extends StatelessWidget {
   final TabType tabType;
+  final List<Conversation> conversations;
   final VoidCallback? onAddPressed;
 
-  const ChatsListView({super.key, required this.tabType, this.onAddPressed});
+  const ChatsListView({
+    super.key,
+    required this.tabType,
+    this.onAddPressed,
+    required this.conversations,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         ListView.separated(
-          itemCount: chats.length,
+          itemCount: conversations.length,
           itemBuilder: (context, index) {
-            return ChatItem(chat: chats[index]);
+            return ChatItem(conversation: conversations[index]);
           },
           separatorBuilder: (context, index) => 4.margin,
         ),

@@ -23,7 +23,7 @@ class AdsCubit extends Cubit<AdsState> {
     response.when(
       success: (data) {
         final now = DateTime.now();
-        final filteredAds = data.data.where((ad) {
+        final filteredAds = data.data!.where((ad) {
           try {
             final endDate = DateTime.parse(ad.endDate);
             return endDate.isAfter(now);

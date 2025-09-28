@@ -2,6 +2,7 @@ import '../helpers/constants.dart';
 
 class ApiConstants {
   static const baseUrl = 'http://$ipAddress:3000/api/';
+  static const socketUrl = 'http://$ipAddress:3000';
 
   /// Auth Endpoints:-
   static const auth = 'auth';
@@ -15,7 +16,8 @@ class ApiConstants {
 
   /// Meals Endpoints:-
   static const meals = 'meal';
-  static const nearbyMeals = 'meal/nearby';
+  static const nearbyMeals = '$meals/nearby';
+  static const filterMeals = '$meals/filter';
 
   /// Profile Endpoints:-
   static const profile = 'profile';
@@ -27,4 +29,21 @@ class ApiConstants {
   /// Reviews Endpoints:-
   static const review = 'review';
   static const reviewsForRestaurant = '$review/restaurant';
+
+  /// Chat Endpoints:-
+  static const chat = 'chat';
+  static const messages = 'messages';
+
+  /// Friends Endpoints:-
+  static const friends = 'friends';
+  static const sendFriendRequest = '$friends/request';
+  static const respondToFriendRequest = '$friends/respond';
+  static const pendingRequests = '$friends/pending';
+
+  /// Group Endpoints:-
+  static const group = 'group';
+  static const joinGroup = '$group/join';
+
+  /// Stories Endpoints:-
+  static const story = 'story';
 }

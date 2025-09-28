@@ -1,73 +1,76 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:restaurant_calorie/core/helpers/constants.dart';
-import 'package:restaurant_calorie/core/helpers/extensions.dart';
-import 'package:restaurant_calorie/core/theming/styles.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
+import 'package:restaurant_calorie/features/chat/logic/chat_cubit.dart';
+import 'package:restaurant_calorie/features/chat/logic/chat_state.dart';
 import 'package:restaurant_calorie/features/chat/ui/widgets/chat_input.dart';
 import 'package:restaurant_calorie/features/chat/ui/widgets/massage_bubble.dart';
+import 'package:restaurant_calorie/features/community/data/models/get_conversations_response.dart';
+import 'package:restaurant_calorie/features/community/logic/conversations_cubit.dart';
 
-import '../../../mock_data/chat.dart';
+import 'widgets/message_bubble_skeleton.dart';
 
-class ChatScreen extends StatelessWidget {
-  final Chat chat;
+class ChatScreen extends StatefulWidget {
+  final Conversation conversation;
 
-  const ChatScreen({super.key, required this.chat});
+  const ChatScreen({super.key, required this.conversation});
+
+  @override
+  State<ChatScreen> createState() => _ChatScreenState();
+}
+
+class _ChatScreenState extends State<ChatScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<ChatCubit>().selectConversation(widget.conversation);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        automaticallyImplyLeading: false,
-        title: Row(
-          children: [
-            GestureDetector(
-              onTap: () => Navigator.pop(context),
-              child: SvgPicture.asset(AppStrings.arrowLeft, height: 24, width: 24),
-            ),
-            8.margin,
-            chat.type == ChatType.group
-                ? SizedBox()
-                : CircleAvatar(
-                    radius: 18,
-                    backgroundImage: NetworkImage("https://i.pravatar.cc/150?img=5"),
-                  ),
-
-            8.margin,
-            Text(
-              chat.name,
-              style: chat.type == ChatType.group
-                  ? TextStyles.font18SemiBold.copyWith(color: const Color(0xFF101010))
-                  : TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
-            ),
-          ],
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        context.read<ConversationsCubit>().markConversationAsRead(widget.conversation.id);
+      },
+      child: Scaffold(
+        appBar: CommonAppBar(
+          title: widget.conversation.name!,
+          onBack: () {
+            context.read<ConversationsCubit>().markConversationAsRead(widget.conversation.id);
+          },
         ),
-        actions: chat.type == ChatType.group
-            ? [
-                Padding(
-                  padding: const EdgeInsets.only(right: 16.0),
-                  child: SvgPicture.asset(AppStrings.notificationsIcon, height: 20, width: 20),
-                ),
-              ]
-            : null,
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(12),
-              reverse: true,
-              itemCount: chat.messages.length,
-              itemBuilder: (context, index) => MessageBubble(
-                text: chat.messages[index].message,
-                isMe: chat.messages[index].isMe,
-                sender: chat.messages[index].senderName,
+        body: Column(
+          children: [
+            Expanded(
+              child: BlocBuilder<ChatCubit, ChatState>(
+                builder: (context, state) {
+                  return state.when(
+                    initial: () => SizedBox.shrink(),
+                    loading: () => ListView.builder(
+                      itemCount: 10,
+                      itemBuilder: (context, index) => MessageBubbleSkeleton(isMe: index % 2 == 0),
+                    ),
+                    loaded: (messages) {
+                      return ListView.builder(
+                        padding: const EdgeInsets.all(12),
+                        reverse: true,
+                        itemCount: messages.length,
+                        itemBuilder: (context, index) => MessageBubble(
+                          text: messages[index].content,
+                          isMe: messages[index].isMe!,
+                          sender: messages[index].sender.fullName,
+                          isTyping: messages[index].isTyping ?? false,
+                        ),
+                      );
+                    },
+                    error: (message) => SizedBox.shrink(),
+                  );
+                },
               ),
             ),
-          ),
-          ChatInput(),
-        ],
+            ChatInput(conversation: widget.conversation),
+          ],
+        ),
       ),
     );
   }

@@ -9,19 +9,16 @@ part of 'create_story_response.dart';
 CreateStoryResponse _$CreateStoryResponseFromJson(Map<String, dynamic> json) =>
     CreateStoryResponse(
       status: json['status'] as String,
-      message: json['message'] as String,
-      data: CreateStoryResponseData.fromJson(
-        json['data'] as Map<String, dynamic>,
-      ),
+      data: json['data'] == null
+          ? null
+          : CreateStoryResponseData.fromJson(
+              json['data'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$CreateStoryResponseToJson(
   CreateStoryResponse instance,
-) => <String, dynamic>{
-  'status': instance.status,
-  'message': instance.message,
-  'data': instance.data,
-};
+) => <String, dynamic>{'status': instance.status, 'data': instance.data};
 
 CreateStoryResponseData _$CreateStoryResponseDataFromJson(
   Map<String, dynamic> json,

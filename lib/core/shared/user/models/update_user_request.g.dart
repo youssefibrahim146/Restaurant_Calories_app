@@ -7,7 +7,13 @@ part of 'update_user_request.dart';
 // **************************************************************************
 
 UpdateUserRequest _$UpdateUserRequestFromJson(Map<String, dynamic> json) =>
-    UpdateUserRequest(fullName: json['fullName'] as String);
+    UpdateUserRequest(
+      fullName: json['fullName'] as String?,
+      password: json['password'] as String?,
+    );
 
 Map<String, dynamic> _$UpdateUserRequestToJson(UpdateUserRequest instance) =>
-    <String, dynamic>{'fullName': instance.fullName};
+    <String, dynamic>{
+      'fullName': instance.fullName,
+      'password': instance.password,
+    };

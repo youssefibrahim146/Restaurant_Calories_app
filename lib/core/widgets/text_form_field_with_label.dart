@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 
+import '../helpers/constants.dart';
 import '../theming/styles.dart';
 import 'app_text_form_field.dart';
 
@@ -25,23 +26,20 @@ class TextFormFieldWithLabel extends StatelessWidget {
       children: [
         Text(label, style: TextStyles.font16Medium.copyWith(color: Color(0xFF3D3D3C))),
         4.margin,
-        SizedBox(
-          height: 40,
-          child: AppTextFormField(
-            initialValue: initialValue,
-            controller: controller,
-            filled: false,
-            borderRadius: 4,
-            borderColor: const Color(0xFFAFB2AE),
-            validator: validate
-                ? (value) {
-                    if (value!.isEmpty) {
-                      return 'Please enter a valid value';
-                    }
-                    return null;
+        AppTextFormField(
+          initialValue: initialValue,
+          controller: controller,
+          filled: false,
+          borderRadius: 4,
+          borderColor: const Color(0xFFAFB2AE),
+          validator: validate
+              ? (value) {
+                  if (value!.isEmpty) {
+                    return AppStrings.pleaseEnterAValidValue;
                   }
-                : null,
-          ),
+                  return null;
+                }
+              : null,
         ),
       ],
     );

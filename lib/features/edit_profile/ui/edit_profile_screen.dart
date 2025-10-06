@@ -20,12 +20,12 @@ class EditProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.editProfile,
-        actionIcon: SvgPicture.asset(AppStrings.editFilled, width: 24, height: 24),
+        actionIcon: SvgPicture.asset(AppAssets.editFilled, width: 24, height: 24, matchTextDirection: true,),
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsetsDirectional.all(16),
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: constraints.maxHeight - 60),
               child: IntrinsicHeight(
@@ -36,22 +36,22 @@ class EditProfileScreen extends StatelessWidget {
                         Container(
                           width: 80,
                           height: 80,
-                          padding: EdgeInsets.all(2),
+                          padding: EdgeInsetsDirectional.all(2),
                           decoration: BoxDecoration(
                             color: const Color(0xFFCAE9C9),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(Icons.person_outline, color: ColorsManager.primary),
                         ),
-                        Positioned(
+                        PositionedDirectional(
                           bottom: 2,
-                          right: 2,
+                          end: 2,
                           child: Container(
                             width: 24,
                             height: 24,
-                            padding: EdgeInsets.all(2),
+                            padding: EdgeInsetsDirectional.all(2),
                             decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                            child: SvgPicture.asset(AppStrings.editPen),
+                            child: SvgPicture.asset(AppAssets.editPen, matchTextDirection: true,),
                           ),
                         ),
                       ],
@@ -62,23 +62,23 @@ class EditProfileScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           TextFormFieldWithLabel(
-                            label: "Name",
+                            label: AppStrings.name,
                             controller: context.read<EditProfileCubit>().nameController,
                             initialValue:
                                 context.read<ProfileCubit>().profile?.data?.user.fullName ?? '',
                           ),
                           12.margin,
                           TextFormFieldWithLabel(
-                            label: "User name",
+                            label: AppStrings.userName,
                             controller: context.read<EditProfileCubit>().usernameController,
                             initialValue:
                                 context.read<ProfileCubit>().profile?.data?.username ?? '',
                           ),
                           12.margin,
-                          TextFormFieldWithLabel(
-                            label: "Location",
-                            initialValue: context.read<ProfileCubit>().profile?.data?.address ?? '',
-                          ),
+                          // TextFormFieldWithLabel(
+                          //   label: "Location",
+                          //   initialValue: context.read<ProfileCubit>().profile?.data?.address ?? '',
+                          // ),
                         ],
                       ),
                     ),
@@ -89,7 +89,7 @@ class EditProfileScreen extends StatelessWidget {
                       onPressed: () {
                         context.read<EditProfileCubit>().validateThenUpdate();
                       },
-                      icon: SvgPicture.asset(AppStrings.arrowRight),
+                      icon: SvgPicture.asset(AppAssets.arrowRight, matchTextDirection: true,),
                     ),
                     EditProfileBlocListener(),
                   ],

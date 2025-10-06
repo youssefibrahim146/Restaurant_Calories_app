@@ -11,7 +11,7 @@ class MessageBubbleSkeleton extends StatelessWidget {
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsetsDirectional.all(16),
         child: Row(
           children: [
             if (!isMe) ...[const CircleAvatar(radius: 16, backgroundColor: Colors.grey)],
@@ -20,7 +20,7 @@ class MessageBubbleSkeleton extends StatelessWidget {
                 baseColor: Colors.grey.shade300,
                 highlightColor: Colors.grey.shade100,
                 child: Container(
-                  margin: const EdgeInsets.all(4),
+                  margin: const EdgeInsetsDirectional.all(4),
                   height: 40,
                   decoration: BoxDecoration(
                     color: Colors.grey,

@@ -25,10 +25,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(
-        title,
-        style: TextStyles.font20SemiBold.copyWith(color: titleColor),
-      ),
+      title: Text(title, style: TextStyles.font20SemiBold.copyWith(color: titleColor)),
       centerTitle: centerTitle,
       automaticallyImplyLeading: false,
       leading: enableBack
@@ -38,14 +35,14 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                 onBack?.call();
               },
               child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: SvgPicture.asset(AppStrings.arrowLeft),
+                padding: const EdgeInsetsDirectional.all(12),
+                child: SvgPicture.asset(AppAssets.arrowLeft, matchTextDirection: true),
               ),
             )
           : null,
       actions: [
         actionIcon != null
-            ? Padding(padding: const EdgeInsets.all(12), child: actionIcon!)
+            ? Padding(padding: const EdgeInsetsDirectional.all(12), child: actionIcon!)
             : const SizedBox(),
       ],
     );

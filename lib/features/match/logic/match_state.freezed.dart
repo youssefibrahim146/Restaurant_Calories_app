@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MatchState {
 
- List<String> get mealTypes; List<String> get customizations; RangeValues get calories; RangeValues get price;
+ List<String> get mealTypes; List<String> get customizations; RangeValues get calories; RangeValues get price; List<Meal>? get meals; bool get isLoading; String? get error;
 /// Create a copy of MatchState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $MatchStateCopyWith<MatchState> get copyWith => _$MatchStateCopyWithImpl<MatchSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchState&&const DeepCollectionEquality().equals(other.mealTypes, mealTypes)&&const DeepCollectionEquality().equals(other.customizations, customizations)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.price, price) || other.price == price));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchState&&const DeepCollectionEquality().equals(other.mealTypes, mealTypes)&&const DeepCollectionEquality().equals(other.customizations, customizations)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.price, price) || other.price == price)&&const DeepCollectionEquality().equals(other.meals, meals)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(mealTypes),const DeepCollectionEquality().hash(customizations),calories,price);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(mealTypes),const DeepCollectionEquality().hash(customizations),calories,price,const DeepCollectionEquality().hash(meals),isLoading,error);
 
 @override
 String toString() {
-  return 'MatchState(mealTypes: $mealTypes, customizations: $customizations, calories: $calories, price: $price)';
+  return 'MatchState(mealTypes: $mealTypes, customizations: $customizations, calories: $calories, price: $price, meals: $meals, isLoading: $isLoading, error: $error)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $MatchStateCopyWith<$Res>  {
   factory $MatchStateCopyWith(MatchState value, $Res Function(MatchState) _then) = _$MatchStateCopyWithImpl;
 @useResult
 $Res call({
- List<String> mealTypes, List<String> customizations, RangeValues calories, RangeValues price
+ List<String> mealTypes, List<String> customizations, RangeValues calories, RangeValues price, List<Meal>? meals, bool isLoading, String? error
 });
 
 
@@ -62,13 +62,16 @@ class _$MatchStateCopyWithImpl<$Res>
 
 /// Create a copy of MatchState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? mealTypes = null,Object? customizations = null,Object? calories = null,Object? price = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? mealTypes = null,Object? customizations = null,Object? calories = null,Object? price = null,Object? meals = freezed,Object? isLoading = null,Object? error = freezed,}) {
   return _then(_self.copyWith(
 mealTypes: null == mealTypes ? _self.mealTypes : mealTypes // ignore: cast_nullable_to_non_nullable
 as List<String>,customizations: null == customizations ? _self.customizations : customizations // ignore: cast_nullable_to_non_nullable
 as List<String>,calories: null == calories ? _self.calories : calories // ignore: cast_nullable_to_non_nullable
 as RangeValues,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as RangeValues,
+as RangeValues,meals: freezed == meals ? _self.meals : meals // ignore: cast_nullable_to_non_nullable
+as List<Meal>?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -153,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<String> mealTypes,  List<String> customizations,  RangeValues calories,  RangeValues price)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<String> mealTypes,  List<String> customizations,  RangeValues calories,  RangeValues price,  List<Meal>? meals,  bool isLoading,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MatchState() when $default != null:
-return $default(_that.mealTypes,_that.customizations,_that.calories,_that.price);case _:
+return $default(_that.mealTypes,_that.customizations,_that.calories,_that.price,_that.meals,_that.isLoading,_that.error);case _:
   return orElse();
 
 }
@@ -174,10 +177,10 @@ return $default(_that.mealTypes,_that.customizations,_that.calories,_that.price)
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<String> mealTypes,  List<String> customizations,  RangeValues calories,  RangeValues price)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<String> mealTypes,  List<String> customizations,  RangeValues calories,  RangeValues price,  List<Meal>? meals,  bool isLoading,  String? error)  $default,) {final _that = this;
 switch (_that) {
 case _MatchState():
-return $default(_that.mealTypes,_that.customizations,_that.calories,_that.price);case _:
+return $default(_that.mealTypes,_that.customizations,_that.calories,_that.price,_that.meals,_that.isLoading,_that.error);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -194,10 +197,10 @@ return $default(_that.mealTypes,_that.customizations,_that.calories,_that.price)
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<String> mealTypes,  List<String> customizations,  RangeValues calories,  RangeValues price)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<String> mealTypes,  List<String> customizations,  RangeValues calories,  RangeValues price,  List<Meal>? meals,  bool isLoading,  String? error)?  $default,) {final _that = this;
 switch (_that) {
 case _MatchState() when $default != null:
-return $default(_that.mealTypes,_that.customizations,_that.calories,_that.price);case _:
+return $default(_that.mealTypes,_that.customizations,_that.calories,_that.price,_that.meals,_that.isLoading,_that.error);case _:
   return null;
 
 }
@@ -209,7 +212,7 @@ return $default(_that.mealTypes,_that.customizations,_that.calories,_that.price)
 
 
 class _MatchState implements MatchState {
-  const _MatchState({required final  List<String> mealTypes, required final  List<String> customizations, required this.calories, required this.price}): _mealTypes = mealTypes,_customizations = customizations;
+  const _MatchState({required final  List<String> mealTypes, required final  List<String> customizations, required this.calories, required this.price, final  List<Meal>? meals, this.isLoading = false, this.error}): _mealTypes = mealTypes,_customizations = customizations,_meals = meals;
   
 
  final  List<String> _mealTypes;
@@ -228,6 +231,17 @@ class _MatchState implements MatchState {
 
 @override final  RangeValues calories;
 @override final  RangeValues price;
+ final  List<Meal>? _meals;
+@override List<Meal>? get meals {
+  final value = _meals;
+  if (value == null) return null;
+  if (_meals is EqualUnmodifiableListView) return _meals;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+@override@JsonKey() final  bool isLoading;
+@override final  String? error;
 
 /// Create a copy of MatchState
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +253,16 @@ _$MatchStateCopyWith<_MatchState> get copyWith => __$MatchStateCopyWithImpl<_Mat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchState&&const DeepCollectionEquality().equals(other._mealTypes, _mealTypes)&&const DeepCollectionEquality().equals(other._customizations, _customizations)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.price, price) || other.price == price));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MatchState&&const DeepCollectionEquality().equals(other._mealTypes, _mealTypes)&&const DeepCollectionEquality().equals(other._customizations, _customizations)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.price, price) || other.price == price)&&const DeepCollectionEquality().equals(other._meals, _meals)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_mealTypes),const DeepCollectionEquality().hash(_customizations),calories,price);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_mealTypes),const DeepCollectionEquality().hash(_customizations),calories,price,const DeepCollectionEquality().hash(_meals),isLoading,error);
 
 @override
 String toString() {
-  return 'MatchState(mealTypes: $mealTypes, customizations: $customizations, calories: $calories, price: $price)';
+  return 'MatchState(mealTypes: $mealTypes, customizations: $customizations, calories: $calories, price: $price, meals: $meals, isLoading: $isLoading, error: $error)';
 }
 
 
@@ -259,7 +273,7 @@ abstract mixin class _$MatchStateCopyWith<$Res> implements $MatchStateCopyWith<$
   factory _$MatchStateCopyWith(_MatchState value, $Res Function(_MatchState) _then) = __$MatchStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<String> mealTypes, List<String> customizations, RangeValues calories, RangeValues price
+ List<String> mealTypes, List<String> customizations, RangeValues calories, RangeValues price, List<Meal>? meals, bool isLoading, String? error
 });
 
 
@@ -276,13 +290,16 @@ class __$MatchStateCopyWithImpl<$Res>
 
 /// Create a copy of MatchState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? mealTypes = null,Object? customizations = null,Object? calories = null,Object? price = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? mealTypes = null,Object? customizations = null,Object? calories = null,Object? price = null,Object? meals = freezed,Object? isLoading = null,Object? error = freezed,}) {
   return _then(_MatchState(
 mealTypes: null == mealTypes ? _self._mealTypes : mealTypes // ignore: cast_nullable_to_non_nullable
 as List<String>,customizations: null == customizations ? _self._customizations : customizations // ignore: cast_nullable_to_non_nullable
 as List<String>,calories: null == calories ? _self.calories : calories // ignore: cast_nullable_to_non_nullable
 as RangeValues,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as RangeValues,
+as RangeValues,meals: freezed == meals ? _self._meals : meals // ignore: cast_nullable_to_non_nullable
+as List<Meal>?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

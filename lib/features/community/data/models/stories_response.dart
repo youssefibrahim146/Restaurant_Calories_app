@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:restaurant_calorie/core/shared/user/models/user.dart';
 
 part 'stories_response.g.dart';
 
@@ -29,9 +30,10 @@ class UserStories {
 class Story {
   final String id;
   final String content;
-  final String imageUrl;
+  final String? imageUrl;
   final String createdAt;
   final String? expiresAt;
+  final User? user;
 
   Story({
     required this.id,
@@ -39,6 +41,7 @@ class Story {
     required this.imageUrl,
     required this.createdAt,
     required this.expiresAt,
+    required this.user,
   });
 
   factory Story.fromJson(Map<String, dynamic> json) => _$StoryFromJson(json);

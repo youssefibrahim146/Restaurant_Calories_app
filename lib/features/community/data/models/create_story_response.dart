@@ -6,10 +6,9 @@ part 'create_story_response.g.dart';
 @JsonSerializable()
 class CreateStoryResponse {
   final String status;
-  final String message;
-  final CreateStoryResponseData data;
+  final CreateStoryResponseData? data;
 
-  CreateStoryResponse({required this.status, required this.message, required this.data});
+  CreateStoryResponse({required this.status, required this.data});
 
   factory CreateStoryResponse.fromJson(Map<String, dynamic> json) => _$CreateStoryResponseFromJson(json);
 }

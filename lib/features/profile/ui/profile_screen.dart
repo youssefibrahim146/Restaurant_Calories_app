@@ -6,6 +6,7 @@ import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/features/profile/data/models/profile_item_model.dart';
+import 'package:restaurant_calorie/features/profile/logic/delete_user_cubit.dart';
 import 'package:restaurant_calorie/features/profile/ui/widget/logout_bloc_listener.dart';
 import 'package:restaurant_calorie/features/profile/ui/widget/profile_item_widget.dart';
 import 'package:shimmer/shimmer.dart';
@@ -13,6 +14,7 @@ import 'package:shimmer/shimmer.dart';
 import '../../../core/shared/profile/logic/profile_cubit.dart';
 import '../../../core/shared/profile/logic/profile_state.dart';
 import '../logic/logout_cubit.dart';
+import 'widget/delete_user_bloc_listener.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -20,7 +22,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(16, 16, 16, 90),
+      padding: EdgeInsetsDirectional.fromSTEB(16, 16, 16, 90),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -30,7 +32,7 @@ class ProfileScreen extends StatelessWidget {
               Container(
                 width: 60,
                 height: 60,
-                padding: EdgeInsets.all(2),
+                padding: EdgeInsetsDirectional.all(2),
                 decoration: BoxDecoration(color: const Color(0xFFCAE9C9), shape: BoxShape.circle),
                 child: Icon(Icons.person_outline, color: ColorsManager.primary),
               ),
@@ -56,7 +58,7 @@ class ProfileScreen extends StatelessWidget {
                           if (profile.data!.address != null)
                             Row(
                               children: [
-                                SvgPicture.asset(AppStrings.location),
+                                SvgPicture.asset(AppAssets.location, matchTextDirection: true),
                                 4.margin,
                                 Expanded(
                                   child: Text(
@@ -79,30 +81,30 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
           24.margin,
-          // Text(
-          //   AppStrings.ordersDetails,
-          //   style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF252725)),
-          // ),
-          // 8.margin,
-          // Container(
-          //   width: double.infinity,
-          //   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
-          //   child: Padding(
-          //     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-          //     child: Column(
-          //       children: ordersDetails
-          //           .map(
-          //             (item) => ProfileItemWidget(
-          //               icon: item.icon,
-          //               title: item.title,
-          //               type: item.type,
-          //               onTap: item.route != null ? () => context.pushNamed(item.route!) : null,
-          //             ),
-          //           )
-          //           .toList(),
-          //     ),
-          //   ),
-          // ),
+          Text(
+            AppStrings.ordersDetails,
+            style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF252725)),
+          ),
+          8.margin,
+          Container(
+            width: double.infinity,
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 8, vertical: 12),
+              child: Column(
+                children: ordersDetails
+                    .map(
+                      (item) => ProfileItemWidget(
+                        icon: item.icon,
+                        title: item.title,
+                        type: item.type,
+                        onTap: item.route != null ? () => context.pushNamed(item.route!) : null,
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+          ),
           // 16.margin,
           // Text(
           //   AppStrings.setting,
@@ -110,7 +112,7 @@ class ProfileScreen extends StatelessWidget {
           // ),
           // 8.margin,
           // Container(
-          //   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+          //   padding: EdgeInsetsDirectional.symmetric(vertical: 12, horizontal: 8),
           //   width: double.infinity,
           //   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
           //   child: Column(
@@ -124,7 +126,7 @@ class ProfileScreen extends StatelessWidget {
           // ),
           16.margin,
           Container(
-            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+            padding: EdgeInsetsDirectional.symmetric(vertical: 12, horizontal: 8),
             width: double.infinity,
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
             child: Column(
@@ -136,43 +138,41 @@ class ProfileScreen extends StatelessWidget {
                       type: item.type,
                       onTap: item.route != null
                           ? () => context.pushNamed(item.route!)
-                          : item.title == 'Delete Account'
+                          : item.title == AppStrings.deleteAccount
                           ? () {
                               context.showAppDialog(
                                 showButtons: true,
                                 question: true,
                                 titleSuffixColor: const Color(0xFFFF4141),
                                 titleColor: const Color(0xFF252725),
-                                titleSuffix: 'delete your account',
-                                icon: AppStrings.deleteAccountDialogIcon,
+                                titleSuffix: AppStrings.deleteYourAccount,
+                                icon: AppAssets.deleteAccountDialogIcon,
                                 title: AppStrings.questionDialogTitle,
                                 message: AppStrings.deleteAccountDialogTitle,
                                 backgroundColor: const Color(0xFFFF4141),
                                 confirmButtonTextStyle: TextStyles.font16Medium.copyWith(
                                   color: Colors.white,
                                 ),
-                                confirmText: 'Delete',
-                                onConfirmTap: () {
-                                  context.pop();
-                                },
+                                confirmText: AppStrings.delete,
+                                onConfirmTap: () => context.read<DeleteUserCubit>().deleteUser(),
                               );
                             }
-                          : item.title == 'Logout'
+                          : item.title == AppStrings.logout
                           ? () {
                               context.showAppDialog(
                                 question: true,
                                 titleSuffixColor: const Color(0xFFFF4141),
-                                titleSuffix: 'log out',
+                                titleSuffix: AppStrings.logout,
                                 showButtons: true,
                                 titleColor: const Color(0xFF252725),
-                                icon: AppStrings.logoutDialogIcon,
+                                icon: AppAssets.logoutDialogIcon,
                                 title: AppStrings.questionDialogTitle,
                                 message: AppStrings.passwordChangedMessage,
                                 backgroundColor: const Color(0xFFFF4141),
                                 confirmButtonTextStyle: TextStyles.font16Medium.copyWith(
                                   color: Colors.white,
                                 ),
-                                confirmText: 'Logout',
+                                confirmText: AppStrings.logout,
                                 onConfirmTap: () => context.read<LogoutCubit>().logout(),
                               );
                             }
@@ -183,6 +183,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const LogoutBlocListener(),
+          const DeleteUserBlocListener(),
         ],
       ),
     );

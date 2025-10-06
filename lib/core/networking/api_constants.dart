@@ -17,7 +17,7 @@ class ApiConstants {
   /// Meals Endpoints:-
   static const meals = 'meal';
   static const nearbyMeals = '$meals/nearby';
-  static const filterMeals = '$meals/filter';
+  static const filterMeals = '$meals/filters/search';
 
   /// Profile Endpoints:-
   static const profile = 'profile';
@@ -46,4 +46,7 @@ class ApiConstants {
 
   /// Stories Endpoints:-
   static const story = 'story';
+
+  /// Wishlist Endpoints:-
+  static const wishlist = 'wishlist';
 }

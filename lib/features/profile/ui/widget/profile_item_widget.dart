@@ -31,21 +31,21 @@ class ProfileItemWidget extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 icon,
-                colorFilter: ColorFilter.mode(ColorsManager.gray, BlendMode.srcIn),
+                colorFilter: ColorFilter.mode(ColorsManager.gray, BlendMode.srcIn), matchTextDirection: true,
               ),
               4.margin,
               Expanded(
                 child: Text(
                   title,
                   style: TextStyles.font14Medium.copyWith(
-                    color: title == 'Logout' ? const Color(0xFFFF4141) : const Color(0xFF234424),
+                    color: title == AppStrings.logout ? const Color(0xFFFF4141) : const Color(0xFF234424),
                   ),
                 ),
               ),
               if (type == ProfileItemType.others)
                 RotatedBox(
                   quarterTurns: 2,
-                  child: SvgPicture.asset(AppStrings.arrowLeft, width: 20, height: 20),
+                  child: SvgPicture.asset(AppAssets.arrowLeft, width: 20, height: 20, matchTextDirection: true,),
                 ),
               if (type == ProfileItemType.settings)
                 Transform.scale(
@@ -57,7 +57,7 @@ class ProfileItemWidget extends StatelessWidget {
                     activeTrackColor: const Color(0xFF5E5FD2),
                     inactiveThumbColor: const Color(0xFF757575),
                     inactiveTrackColor: Colors.white,
-                    padding: EdgeInsets.zero,
+                    padding: EdgeInsetsDirectional.zero,
                   ),
                 ),
             ],

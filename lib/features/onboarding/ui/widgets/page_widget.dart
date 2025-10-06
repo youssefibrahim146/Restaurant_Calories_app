@@ -23,7 +23,7 @@ class PageWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: EdgeInsetsDirectional.all(16),
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(
@@ -42,7 +42,7 @@ class PageWidget extends StatelessWidget {
         children: [
           Container(
             width: MediaQuery.of(context).size.width * 0.65,
-            padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+            padding: EdgeInsetsDirectional.symmetric(vertical: 5, horizontal: 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
               color: const Color(0xCC4E504D),
@@ -75,7 +75,7 @@ class PageWidget extends StatelessWidget {
                   return AnimatedOpacity(
                     opacity: state != 0 ? 1 : 0,
                     duration: const Duration(milliseconds: 100),
-                    child: _buildIcon(AppStrings.backward, () {
+                    child: _buildIcon(AppAssets.backward, () {
                       context.read<OnboardingCubit>().navigateToPreviousPage();
                       onPreviousPressed();
                     }),
@@ -84,7 +84,7 @@ class PageWidget extends StatelessWidget {
               ),
               Spacer(),
               Container(
-                padding: EdgeInsets.all(12),
+                padding: EdgeInsetsDirectional.all(12),
                 width: MediaQuery.of(context).size.width * 0.65,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30),
@@ -107,7 +107,7 @@ class PageWidget extends StatelessWidget {
                       },
                     ),
                     Spacer(),
-                    _buildIcon(AppStrings.forward, () {
+                    _buildIcon(AppAssets.forward, () {
                       context.read<OnboardingCubit>().navigateToNextPage();
                       onForwardPressed();
                     }),
@@ -125,12 +125,12 @@ class PageWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.all(8),
+        padding: EdgeInsetsDirectional.all(8),
         decoration: BoxDecoration(
           color: Color(0xFFD0D2CF),
           shape: BoxShape.circle,
         ),
-        child: SvgPicture.asset(icon, width: 20, height: 20),
+        child: SvgPicture.asset(icon, width: 20, height: 20, matchTextDirection: true,),
       ),
     );
   }

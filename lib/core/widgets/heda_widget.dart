@@ -22,7 +22,8 @@ class HedaWidget extends StatelessWidget {
                 text: AppStrings.heda,
                 style: TextStyles.font14Bold.copyWith(color: Colors.black),
               ),
-              TextSpan(text: AppStrings.team),
+              if (Localizations.localeOf(context).languageCode == 'en')
+                TextSpan(text: AppStrings.team),
             ],
           ),
         ),

@@ -68,7 +68,7 @@ class SearchFilterWidget extends StatelessWidget {
           8.margin,
           IconButton(
             onPressed: () => readOnly ? null : null,
-            icon: SvgPicture.asset(AppStrings.filter),
+            icon: SvgPicture.asset(AppAssets.filter, matchTextDirection: true,),
             style: ButtonStyle(
               shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

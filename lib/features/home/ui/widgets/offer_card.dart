@@ -7,7 +7,6 @@ import 'package:restaurant_calorie/core/widgets/app_button.dart';
 import '../../../../core/helpers/constants.dart';
 import '../../../../core/widgets/image_network.dart';
 import '../../data/models/ads_response.dart';
-import '../../data/models/offer.dart';
 
 class OfferCard extends StatelessWidget {
   final Ad ad;
@@ -29,8 +28,8 @@ class OfferCard extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.all(20),
-      margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+      padding: const EdgeInsetsDirectional.all(20),
+      margin: const EdgeInsetsDirectional.symmetric(horizontal: 4, vertical: 8),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: getColors(index),
@@ -69,10 +68,10 @@ class OfferCard extends StatelessWidget {
               ),
               8.margin,
               AppButton(
-                buttonText: 'Order now',
+                buttonText: AppStrings.seeNow,
                 onPressed: () {},
                 textStyle: TextStyles.font14Medium.copyWith(color: Colors.white),
-                icon: SvgPicture.asset(AppStrings.arrowRight),
+                icon: SvgPicture.asset(AppAssets.arrowRight, matchTextDirection: true,),
               ),
             ],
           ),

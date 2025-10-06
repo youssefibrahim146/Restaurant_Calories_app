@@ -12,7 +12,7 @@ class ReviewsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      padding: shrinkWrap ? null : EdgeInsets.all(16),
+      padding: shrinkWrap ? null : EdgeInsetsDirectional.all(16),
       shrinkWrap: shrinkWrap,
       physics: shrinkWrap ? const NeverScrollableScrollPhysics() : null,
       itemCount: reviews.length,

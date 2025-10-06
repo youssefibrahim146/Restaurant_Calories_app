@@ -31,6 +31,9 @@ Conversation _$ConversationFromJson(Map<String, dynamic> json) => Conversation(
       .map((e) => Member.fromJson(e as Map<String, dynamic>))
       .toList(),
   name: json['name'] as String?,
+  messages: (json['messages'] as List<dynamic>?)
+      ?.map((e) => Message.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
 Map<String, dynamic> _$ConversationToJson(Conversation instance) =>
@@ -39,4 +42,5 @@ Map<String, dynamic> _$ConversationToJson(Conversation instance) =>
       'createdAt': instance.createdAt,
       'members': instance.members,
       'name': instance.name,
+      'messages': instance.messages,
     };

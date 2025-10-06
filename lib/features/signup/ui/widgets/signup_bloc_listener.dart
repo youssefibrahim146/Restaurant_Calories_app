@@ -1,6 +1,7 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 
 import '../../../../core/routing/routes.dart';
@@ -27,10 +28,10 @@ class SignupBlocListener extends StatelessWidget {
           error: (message) {
             context.pop();
             context.showCustomDialog(
-              title: 'Authentication Error',
+              title: AppStrings.authenticationError,
               message: message,
               dialogType: DialogType.error,
-              btnOkText: 'Got it',
+              btnOkText: AppStrings.gotIt,
             );
           },
         );

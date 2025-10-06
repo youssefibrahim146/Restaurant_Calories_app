@@ -12,17 +12,17 @@ class Category {
 
 List<Category> categories = [
   Category(
-    image: AppStrings.luxuryRestaurantIcon,
+    image: AppAssets.luxuryRestaurantIcon,
     name: AppStrings.luxuryRestaurant,
     type: RestaurantType.luxury,
   ),
   Category(
-    image: AppStrings.fastFoodRestaurantIcon,
+    image: AppAssets.fastFoodRestaurantIcon,
     name: AppStrings.fastFoodRestaurant,
     type: RestaurantType.fastFood,
   ),
   Category(
-    image: AppStrings.coffeeShop,
+    image: AppAssets.coffeeShop,
     name: AppStrings.coffeeShops,
     type: RestaurantType.coffeeShop,
   ),

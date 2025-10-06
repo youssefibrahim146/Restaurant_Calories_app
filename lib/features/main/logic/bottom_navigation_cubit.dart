@@ -5,11 +5,11 @@ class BottomNavigationCubit extends Cubit<int> {
   BottomNavigationCubit() : super(0);
 
   List<(int, String, String, String)> bottomNavigationBarItems = [
-    (0, 'Home', AppStrings.homeIcon, AppStrings.homeSelectedIcon),
-    (1, 'Match', AppStrings.matchIcon, AppStrings.matchSelectedIcon),
-    (2, 'Nearby', AppStrings.nearbyIcon, AppStrings.nearbySelectedIcon),
-    (3, 'Community', AppStrings.communityIcon, AppStrings.communitySelectedIcon),
-    (4, 'Profile', AppStrings.profileIcon, AppStrings.profileSelectedIcon),
+    (0, AppStrings.home, AppAssets.homeIcon, AppAssets.homeSelectedIcon),
+    (1, AppStrings.match, AppAssets.matchIcon, AppAssets.matchSelectedIcon),
+    (2, AppStrings.nearby, AppAssets.nearbyIcon, AppAssets.nearbySelectedIcon),
+    (3, AppStrings.community, AppAssets.communityIcon, AppAssets.communitySelectedIcon),
+    (4, AppStrings.profile, AppAssets.profileIcon, AppAssets.profileSelectedIcon),
   ];
 
   void navigateToTab(int index) {

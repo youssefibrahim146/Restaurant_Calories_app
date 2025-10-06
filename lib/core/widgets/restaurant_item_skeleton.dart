@@ -114,7 +114,7 @@ class RestaurantItemSkeleton extends StatelessWidget {
                     ...List.generate(
                       5,
                           (index) => Padding(
-                        padding: const EdgeInsets.only(right: 4),
+                        padding: const EdgeInsetsDirectional.only(end: 4),
                         child: Shimmer.fromColors(
                           baseColor: Colors.grey.shade300,
                           highlightColor: Colors.grey.shade100,

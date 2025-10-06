@@ -30,10 +30,10 @@ class LoginBlocListener extends StatelessWidget {
           error: (message) {
             context.pop();
             context.showCustomDialog(
-              title: 'Authentication Error',
+              title: AppStrings.authenticationError,
               message: message,
               dialogType: DialogType.error,
-              btnOkText: 'Got it',
+              btnOkText: AppStrings.gotIt,
             );
           },
         );

@@ -34,7 +34,7 @@ class _ChatScreenState extends State<ChatScreen> {
       },
       child: Scaffold(
         appBar: CommonAppBar(
-          title: widget.conversation.name!,
+          title: widget.conversation.name ?? '',
           onBack: () {
             context.read<ConversationsCubit>().markConversationAsRead(widget.conversation.id);
           },
@@ -52,7 +52,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     ),
                     loaded: (messages) {
                       return ListView.builder(
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsetsDirectional.all(12),
                         reverse: true,
                         itemCount: messages.length,
                         itemBuilder: (context, index) => MessageBubble(

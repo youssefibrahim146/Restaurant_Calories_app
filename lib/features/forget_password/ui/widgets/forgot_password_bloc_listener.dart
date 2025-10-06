@@ -1,6 +1,7 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/features/forget_password/logic/forgot_password_state.dart';
 
@@ -26,10 +27,10 @@ class ForgotPasswordBlocListener extends StatelessWidget {
           error: (message) {
             context.pop();
             context.showCustomDialog(
-              title: 'Error',
+              title: AppStrings.error,
               message: message,
               dialogType: DialogType.error,
-              btnOkText: 'Got it',
+              btnOkText: AppStrings.gotIt,
             );
           },
         );

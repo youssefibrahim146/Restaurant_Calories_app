@@ -14,7 +14,6 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_form_field.dart';
 import '../../../core/widgets/friend_item.dart';
 import '../../../core/widgets/text_form_field_with_label.dart';
-import '../../../mock_data/friend.dart';
 
 class CreateGroupScreen extends StatefulWidget {
   const CreateGroupScreen({super.key});
@@ -35,10 +34,10 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     return Scaffold(
       appBar: CommonAppBar(
         title: "Create Group",
-        actionIcon: SvgPicture.asset(AppStrings.addSquareIcon),
+        actionIcon: SvgPicture.asset(AppAssets.addSquareIcon, matchTextDirection: true,),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsetsDirectional.all(16),
         child: Column(
           children: [
             // Stack(
@@ -50,7 +49,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
             //       child: Container(
             //         width: 24,
             //         height: 24,
-            //         padding: EdgeInsets.all(2),
+            //         padding: EdgeInsetsDirectional.all(2),
             //         decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
             //         child: SvgPicture.asset(
             //           AppStrings.editPen,

@@ -1,3 +1,4 @@
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/networking/api_error_handler.dart';
 import 'package:restaurant_calorie/core/networking/api_result.dart';
 import 'package:restaurant_calorie/core/networking/api_service.dart';
@@ -31,7 +32,7 @@ class ReviewsRepo {
   Future<ApiResult<String>> deleteReview(String id) async {
     try {
       await _apiService.deleteReview(id);
-      return ApiResult.success('Review deleted successfully');
+      return ApiResult.success(AppStrings.reviewDeletedSuccessfully);
     } catch (error) {
       return ApiResult.failure(ApiErrorHandler.handle(error));
     }

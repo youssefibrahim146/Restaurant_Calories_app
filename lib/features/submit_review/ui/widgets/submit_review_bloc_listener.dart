@@ -23,9 +23,9 @@ class SubmitReviewBlocListener extends StatelessWidget {
             context.read<ReviewsCubit>().addReview(message);
             context.pop();
             context.showAppDialog(
-              icon: AppStrings.done,
-              title: 'Review submitted successfully',
-              message: 'Thank you for your review',
+              icon: AppAssets.done,
+              title: AppStrings.reviewSubmittedSuccessfully,
+              message: AppStrings.thankYouForYourReview,
               onConfirmTap: () {
                 context.pop();
                 context.pop();
@@ -36,10 +36,10 @@ class SubmitReviewBlocListener extends StatelessWidget {
           error: (message) {
             context.pop();
             context.showCustomDialog(
-              title: 'Error',
+              title: AppStrings.error,
               message: message,
               dialogType: DialogType.error,
-              btnOkText: 'Got it',
+              btnOkText: AppStrings.gotIt,
             );
           },
         );

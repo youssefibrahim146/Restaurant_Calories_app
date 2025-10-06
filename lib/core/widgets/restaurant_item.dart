@@ -27,7 +27,7 @@ class RestaurantItem extends StatelessWidget {
         builder: (context, constraints) {
           return Container(
             height: 110,
-            padding: EdgeInsets.all(8),
+            padding: EdgeInsetsDirectional.all(8),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: Colors.white),
             child: Row(
               children: [
@@ -41,25 +41,25 @@ class RestaurantItem extends StatelessWidget {
                         height: constraints.maxHeight,
                       ),
                     ),
-                    Positioned(
-                      top: 6,
-                      left: 6,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.8),
-                              blurRadius: 2,
-                              offset: Offset(0, 0),
-                            ),
-                          ],
-                        ),
-                        padding: const EdgeInsets.all(4),
-                        child: SvgPicture.asset(AppStrings.favorite),
-                      ),
-                    ),
+                    // PositionedDirectional(
+                    //   top: 6,
+                    //   start: 6,
+                    //   child: Container(
+                    //     decoration: BoxDecoration(
+                    //       color: Colors.white,
+                    //       shape: BoxShape.circle,
+                    //       boxShadow: [
+                    //         BoxShadow(
+                    //           color: Colors.black.withValues(alpha: 0.8),
+                    //           blurRadius: 2,
+                    //           offset: Offset(0, 0),
+                    //         ),
+                    //       ],
+                    //     ),
+                    //     padding: const EdgeInsetsDirectional.all(4),
+                    //     child: SvgPicture.asset(AppAssets.favorite, matchTextDirection: true),
+                    //   ),
+                    // ),
                   ],
                 ),
                 8.margin,
@@ -118,7 +118,7 @@ class RestaurantItem extends StatelessWidget {
                       if (userCubit.currentLat != null && userCubit.currentLng != null)
                         Row(
                           children: [
-                            SvgPicture.asset(AppStrings.timer),
+                            SvgPicture.asset(AppAssets.timer, matchTextDirection: true),
                             4.margin,
                             Text(
                               calculateTimeFormatted(
@@ -130,10 +130,10 @@ class RestaurantItem extends StatelessWidget {
                               style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
                             ),
                             const Spacer(),
-                            SvgPicture.asset(AppStrings.mapPinGray),
+                            SvgPicture.asset(AppAssets.mapPinGray, matchTextDirection: true),
                             4.margin,
                             Text(
-                              '${calculateDistance(userCubit.currentLat, userCubit.currentLng, restaurant.latitude, restaurant.longitude)!.toStringAsFixed(1)}km away',
+                              '${calculateDistance(userCubit.currentLat, userCubit.currentLng, restaurant.latitude, restaurant.longitude)!.toStringAsFixed(1)}${AppStrings.kmAway}',
                               style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
                             ),
                           ],
@@ -155,7 +155,7 @@ class RestaurantItem extends StatelessWidget {
                           if (restaurant.reviews != null && restaurant.reviews!.isNotEmpty)
                             Expanded(
                               child: Text(
-                                "(${restaurant.reviews!.length} Reviews)",
+                                "(${restaurant.reviews!.length} ${AppStrings.reviews})",
                                 style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
                                 overflow: TextOverflow.ellipsis,
                               ),

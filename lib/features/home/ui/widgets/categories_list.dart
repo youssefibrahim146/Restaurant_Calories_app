@@ -22,7 +22,7 @@ class CategoriesList extends StatelessWidget {
               arguments: categories[index].type,
             ),
             child: Container(
-              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+              padding: EdgeInsetsDirectional.symmetric(vertical: 4, horizontal: 8),
               width: 80,
               decoration: BoxDecoration(
                 color: Colors.white,

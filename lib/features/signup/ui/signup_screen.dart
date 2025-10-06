@@ -34,7 +34,7 @@ class SignupScreen extends StatelessWidget {
                       const AuthHeader(),
                       Expanded(
                         child: Container(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsetsDirectional.all(16),
                           decoration: const BoxDecoration(
                             borderRadius: BorderRadius.only(
                               topLeft: Radius.circular(30),
@@ -52,7 +52,7 @@ class SignupScreen extends StatelessWidget {
                               ),
                               6.margin,
                               Padding(
-                                padding: const EdgeInsets.symmetric(
+                                padding: const EdgeInsetsDirectional.symmetric(
                                   horizontal: 30,
                                 ),
                                 child: Text(

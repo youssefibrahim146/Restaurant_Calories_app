@@ -36,7 +36,7 @@ class _NearbyScreenState extends State<NearbyScreen> {
     }
 
     try {
-      final bytes = await AppStrings.myLocation.loadAssetAsUint8List();
+      final bytes = await AppAssets.myLocation.loadAssetAsUint8List();
       final marker = await _pointAnnotationManager!.create(
         PointAnnotationOptions(
           geometry: Point(coordinates: Position(cubit.targetLng!, cubit.targetLat!)),
@@ -58,12 +58,12 @@ class _NearbyScreenState extends State<NearbyScreen> {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
           child: SizedBox(
             height: 40,
             child: AppTextFormField(
               iconWidget: Icon(Icons.search, color: const Color(0xFFAFB2AE)),
-              hintText: 'Search location...',
+              hintText: AppStrings.searchLocation,
               borderRadius: 8,
               hintTextColor: const Color(0xFFAFB2AE),
               borderColor: const Color(0xFFE7E7E6),
@@ -81,7 +81,7 @@ class _NearbyScreenState extends State<NearbyScreen> {
                   );
 
                   if (_pointAnnotationManager != null) {
-                    final bytes = await AppStrings.marker.loadAssetAsUint8List();
+                    final bytes = await AppAssets.marker.loadAssetAsUint8List();
 
                     if (cubit.state.lastMarker != null) {
                       await _pointAnnotationManager!.delete(cubit.state.lastMarker!);
@@ -140,7 +140,7 @@ class _NearbyScreenState extends State<NearbyScreen> {
                     await _pointAnnotationManager!.delete(cubit.state.lastMarker!);
                   }
 
-                  final bytes = await AppStrings.marker.loadAssetAsUint8List();
+                  final bytes = await AppAssets.marker.loadAssetAsUint8List();
                   final newMarker = await _pointAnnotationManager!.create(
                     PointAnnotationOptions(
                       geometry: Point(coordinates: context.point.coordinates),
@@ -159,9 +159,9 @@ class _NearbyScreenState extends State<NearbyScreen> {
               ),
               BlocBuilder<NearbyCubit, NearbyState>(
                 builder: (context, state) {
-                  return Positioned(
+                  return PositionedDirectional(
                     bottom: 150,
-                    right: 16,
+                    end: 16,
                     child: AnimatedOpacity(
                       opacity:
                           (cubit.targetLat != null &&
@@ -188,7 +188,7 @@ class _NearbyScreenState extends State<NearbyScreen> {
                               }
                             : null,
                         child: Container(
-                          padding: const EdgeInsets.all(8),
+                          padding: const EdgeInsetsDirectional.all(8),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             shape: BoxShape.circle,
@@ -203,14 +203,14 @@ class _NearbyScreenState extends State<NearbyScreen> {
                   );
                 },
               ),
-              Positioned(
+              PositionedDirectional(
                 bottom: 100,
-                left: 0,
-                right: 0,
+                start: 0,
+                end: 0,
                 child: GradientButton(
-                  text: 'Show result',
+                  text: AppStrings.showResult,
                   width: MediaQuery.of(context).size.width,
-                  padding: EdgeInsets.symmetric(horizontal: 40),
+                  padding: EdgeInsetsDirectional.symmetric(horizontal: 40),
                   onPressed: () async {
                     final nearbyCubit = context.read<NearbyCubit>();
 
@@ -230,8 +230,8 @@ class _NearbyScreenState extends State<NearbyScreen> {
                       if (!granted) {
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Location permission is required to continue"),
+                            SnackBar(
+                              content: Text(AppStrings.locationPermissionIsRequiredToContinue),
                             ),
                           );
                         }

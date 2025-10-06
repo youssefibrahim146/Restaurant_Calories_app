@@ -26,11 +26,11 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
   String get title {
     switch (widget.type) {
       case RestaurantType.coffeeShop:
-        return "Coffee Shops";
+        return AppStrings.coffeeShops;
       case RestaurantType.fastFood:
-        return "Fast Food";
+        return AppStrings.fastFood;
       case RestaurantType.luxury:
-        return "Luxury";
+        return AppStrings.luxury;
     }
   }
 
@@ -46,14 +46,14 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
       appBar: CommonAppBar(
         title: title,
         actionIcon: SvgPicture.asset(
-          title == 'Luxury'
-              ? AppStrings.forkKnife
-              : title == 'Fast Food'
-              ? AppStrings.hamburger
-              : AppStrings.coffee,
+          title == AppStrings.luxury
+              ? AppAssets.forkKnife
+              : title == AppStrings.fastFood
+              ? AppAssets.hamburger
+              : AppAssets.coffee,
           colorFilter: ColorFilter.mode(const Color(0xFF234424), BlendMode.srcIn),
           width: 24,
-          height: 24,
+          height: 24, matchTextDirection: true,
         ),
       ),
       body: BlocBuilder<RestaurantsCubit, RestaurantsState>(
@@ -62,7 +62,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
             initial: () => SizedBox.shrink(),
             loading: () {
               return ListView.separated(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsetsDirectional.all(16),
                 itemCount: 10,
                 itemBuilder: (context, index) {
                   return RestaurantItemSkeleton();
@@ -74,13 +74,13 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
               if (restaurants.isEmpty) {
                 return Center(
                   child: Text(
-                    'No restaurants found',
+                    AppStrings.noRestaurantsFound,
                     style: TextStyles.font16Medium.copyWith(color: ColorsManager.primary),
                   ),
                 );
               }
               return ListView.separated(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsetsDirectional.all(16),
                 itemCount: restaurants.length,
                 itemBuilder: (context, index) {
                   return RestaurantItem(restaurant: restaurants[index]);
@@ -90,7 +90,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
             },
             error: (message) => Center(
               child: Text(
-                'No restaurants found',
+                AppStrings.noRestaurantsFound,
                 style: TextStyles.font16Medium.copyWith(color: ColorsManager.primary),
               ),
             ),

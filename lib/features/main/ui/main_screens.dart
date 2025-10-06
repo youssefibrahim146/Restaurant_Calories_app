@@ -26,21 +26,22 @@ class MainScreens extends StatelessWidget {
                   title: currentIndex == 1
                       ? AppStrings.calorieMatch
                       : currentIndex == 2
-                      ? 'Order Location'
+                      ? AppStrings.orderLocation
                       : currentIndex == 3
-                      ? 'Community'
-                      : 'Profile',
+                      ? AppStrings.community
+                      : AppStrings.profileNoSpace,
                   actionIcon: currentIndex == 1 || currentIndex == 2
-                      ? SvgPicture.asset(AppStrings.repeatCircle)
+                      ? SvgPicture.asset(AppAssets.repeatCircle, matchTextDirection: true,)
                       : currentIndex == 3
                       ? SvgPicture.asset(
-                          AppStrings.communitySelectedIcon,
+                          AppAssets.communitySelectedIcon,
                           colorFilter: ColorFilter.mode(const Color(0xFF285328), BlendMode.srcIn),
+                     matchTextDirection: true,
                         )
                       : currentIndex == 4
                       ? GestureDetector(
                           onTap: () => context.pushNamed(Routes.editProfileScreen),
-                          child: SvgPicture.asset(AppStrings.edit),
+                          child: SvgPicture.asset(AppAssets.edit, matchTextDirection: true,),
                         )
                       : null,
                 )
@@ -51,7 +52,7 @@ class MainScreens extends StatelessWidget {
                 Positioned.fill(child: screens[currentIndex]),
                 Align(
                   alignment: AlignmentGeometry.bottomCenter,
-                  child: Padding(padding: EdgeInsets.all(16), child: const BottomNavigation()),
+                  child: Padding(padding: EdgeInsetsDirectional.all(16), child: const BottomNavigation()),
                 ),
               ],
             ),

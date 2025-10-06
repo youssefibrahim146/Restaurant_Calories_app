@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 
 import '../../../../core/theming/styles.dart';
@@ -26,20 +27,23 @@ class IngredientWidget extends StatelessWidget {
       children: [
         Text(ingredient, style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B))),
         8.margin,
-        Text('🧀 Fat: ${fat}g', style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B))),
-        4.margin,
         Text(
-          '🍗 Protein: ${protein}g',
+          '🧀 ${AppStrings.fat}: $fat${AppStrings.g}',
           style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
         ),
         4.margin,
         Text(
-          '🌾 Carbs: ${carbs}g',
+          '🍗 ${AppStrings.protein}: $protein${AppStrings.g}',
           style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
         ),
         4.margin,
         Text(
-          '🥦 Veggies: $veggiesPercentage%',
+          '🌾 ${AppStrings.carbs}: $carbs${AppStrings.g}',
+          style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
+        ),
+        4.margin,
+        Text(
+          '🥦 ${AppStrings.veggies}: $veggiesPercentage%',
           style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
         ),
       ],

@@ -17,13 +17,13 @@ class LikedRestaurantsScreen extends StatelessWidget {
       appBar: CommonAppBar(
         title: AppStrings.likedRestaurants,
         actionIcon: SvgPicture.asset(
-          AppStrings.forkKnifeFilled,
+          AppAssets.forkKnifeFilled,
           width: 24,
-          height: 24,
+          height: 24, matchTextDirection: true,
         ),
       ),
       body: ListView.separated(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsetsDirectional.all(16),
         itemCount: [].length,
         itemBuilder: (context, index) {
           return RestaurantItem(restaurant: <Restaurant>[][index]);

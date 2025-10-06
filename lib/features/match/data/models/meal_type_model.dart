@@ -10,23 +10,23 @@ class MealTypeModel {
 
 List<MealTypeModel> mealTypes = [
   MealTypeModel(
-    image: AppStrings.breakfastImage,
-    selectedImage: AppStrings.breakfastImageSelected,
-    title: "Breakfast",
+    image: AppAssets.breakfastImage,
+    selectedImage: AppAssets.breakfastImageSelected,
+    title: AppStrings.breakfast,
   ),
   MealTypeModel(
-    image: AppStrings.lunchImage,
-    selectedImage: AppStrings.lunchImageSelected,
-    title: "Lunch",
+    image: AppAssets.lunchImage,
+    selectedImage: AppAssets.lunchImageSelected,
+    title: AppStrings.lunch,
   ),
   MealTypeModel(
-    image: AppStrings.dinnerImage,
-    selectedImage: AppStrings.dinnerImageSelected,
-    title: "Dinner",
+    image: AppAssets.dinnerImage,
+    selectedImage: AppAssets.dinnerImageSelected,
+    title: AppStrings.dinner,
   ),
   MealTypeModel(
-    image: AppStrings.snacksImage,
-    selectedImage: AppStrings.snacksImageSelected,
-    title: "Snacks",
+    image: AppAssets.snacksImage,
+    selectedImage: AppAssets.snacksImageSelected,
+    title: AppStrings.snacks,
   ),
 ];

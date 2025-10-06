@@ -36,9 +36,9 @@ class ChatsListView extends StatelessWidget {
           separatorBuilder: (context, index) => 4.margin,
         ),
         if (tabType != TabType.all)
-          Positioned(
+          PositionedDirectional(
             bottom: 40,
-            right: 16,
+            end: 16,
             child: FloatingActionButton(
               onPressed: onAddPressed,
               backgroundColor: ColorsManager.primary,

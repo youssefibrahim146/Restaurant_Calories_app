@@ -23,7 +23,7 @@ class BottomNavigationItem extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: isSelected ? const EdgeInsets.all(5) : null,
+        padding: isSelected ? const EdgeInsetsDirectional.all(5) : null,
         decoration: isSelected
             ? BoxDecoration(
                 shape: BoxShape.circle,
@@ -35,11 +35,11 @@ class BottomNavigationItem extends StatelessWidget {
               )
             : null,
         child: isSelected
-            ? SvgPicture.asset(item.$4, width: 22, height: 22)
+            ? SvgPicture.asset(item.$4, width: 22, height: 22, matchTextDirection: true,)
             : Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SvgPicture.asset(item.$3, width: 24, height: 24),
+                  SvgPicture.asset(item.$3, width: 24, height: 24, matchTextDirection: true,),
                   Text(
                     item.$2,
                     style: TextStyles.font12.copyWith(

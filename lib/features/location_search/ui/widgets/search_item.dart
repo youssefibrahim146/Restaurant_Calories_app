@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 
 import '../../../../core/theming/colors.dart';
@@ -23,7 +24,7 @@ class SearchItem extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        padding: const EdgeInsetsDirectional.symmetric(vertical: 8.0),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -37,7 +38,7 @@ class SearchItem extends StatelessWidget {
                 ),
                 if (distance != null)
                   Text(
-                    '${distance!.toStringAsFixed(1)} km',
+                    '${distance!.toStringAsFixed(1)} ${AppStrings.km}',
                     style: TextStyles.font12.copyWith(color: ColorsManager.gray),
                   ),
               ],

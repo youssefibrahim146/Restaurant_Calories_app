@@ -23,7 +23,7 @@ class MealCustomizationItem extends StatelessWidget {
         return GestureDetector(
           onTap: () => context.read<MatchCubit>().toggleCustomization(mealCustomization.title),
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: EdgeInsetsDirectional.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(8),
@@ -35,7 +35,7 @@ class MealCustomizationItem extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: EdgeInsets.all(3),
+                  padding: EdgeInsetsDirectional.all(3),
                   height: 20,
                   width: 20,
                   decoration: BoxDecoration(

@@ -13,61 +13,60 @@ class ProfileItemModel {
 }
 
 List<ProfileItemModel> ordersDetails = [
+  // ProfileItemModel(
+  //   title: 'Last Matched Meal',
+  //   icon: AppAssets.bowlSteam,
+  //   route: Routes.lastMatchedMealsScreen,
+  //   type: ProfileItemType.others,
+  // ),
   ProfileItemModel(
-    title: 'Last Matched Meal',
-    icon: AppStrings.bowlSteam,
-    route: Routes.lastMatchedMealsScreen,
-    type: ProfileItemType.others,
-  ),
-  ProfileItemModel(
-    title: 'Liked Meals',
-    icon: AppStrings.heart,
+    title: AppStrings.likedMeals,
+    icon: AppAssets.heart,
     route: Routes.likedMealsScreen,
     type: ProfileItemType.others,
   ),
-  ProfileItemModel(
-    title: 'Liked Restaurants',
-    icon: AppStrings.forkKnife,
-    route: Routes.likedRestaurantsScreen,
-    type: ProfileItemType.others,
-  ),
-  ProfileItemModel(
-    title: 'Cart',
-    icon: AppStrings.cartIcon,
-    route: Routes.lastMatchedMealsScreen,
-    type: ProfileItemType.others,
-  ),
+  // ProfileItemModel(
+  //   title: 'Liked Restaurants',
+  //   icon: AppAssets.forkKnife,
+  //   route: Routes.likedRestaurantsScreen,
+  //   type: ProfileItemType.others,
+  // ),
+  // ProfileItemModel(
+  //   title: 'Cart',
+  //   icon: AppAssets.cartIcon,
+  //   route: Routes.lastMatchedMealsScreen,
+  //   type: ProfileItemType.others,
+  // ),
 ];
 
 List<ProfileItemModel> settings = [
+  // ProfileItemModel(
+  //   title: 'Notifications',
+  //   icon: AppAssets.notification,
+  //   type: ProfileItemType.settings,
+  // ),
   ProfileItemModel(
-    title: 'Notifications',
-    icon: AppStrings.notification,
-    type: ProfileItemType.settings,
+    title: 'Language',
+    icon: AppAssets.translateIcon,
+    type: ProfileItemType.others,
   ),
 ];
 
 List<ProfileItemModel> userActions = [
   ProfileItemModel(
-    title: 'Create Group',
-    icon: AppStrings.communityIcon,
-    type: ProfileItemType.others,
-  ),
-  ProfileItemModel(
-    title: 'Add new friend',
-    icon: AppStrings.profileAddIcon,
-    type: ProfileItemType.others,
-  ),
-  ProfileItemModel(
-    title: 'Change Password',
-    icon: AppStrings.changePasswordIcon,
+    title: AppStrings.changePassword,
+    icon: AppAssets.changePasswordIcon,
     type: ProfileItemType.others,
     route: Routes.changePasswordScreen,
   ),
   ProfileItemModel(
-    title: 'Delete Account',
-    icon: AppStrings.deleteAccountIcon,
+    title: AppStrings.deleteAccount,
+    icon: AppAssets.deleteAccountIcon,
     type: ProfileItemType.others,
   ),
-  ProfileItemModel(title: 'Logout', icon: AppStrings.logout, type: ProfileItemType.others),
+  ProfileItemModel(
+    title: AppStrings.logout,
+    icon: AppAssets.logoutIcon,
+    type: ProfileItemType.others,
+  ),
 ];

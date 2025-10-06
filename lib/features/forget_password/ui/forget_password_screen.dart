@@ -20,7 +20,7 @@ class ForgetPasswordScreen extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppBar(title: AppStrings.forgotPassword),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsetsDirectional.all(16),
         child: Column(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -28,7 +28,7 @@ class ForgetPasswordScreen extends StatelessWidget {
             Text(AppStrings.mailAddressHere, style: TextStyles.font20SemiBold),
             6.margin,
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30),
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 30),
               child: Text(
                 textAlign: TextAlign.center,
                 AppStrings.enteryouremailaddressassociatedwithyouraccount,
@@ -42,10 +42,10 @@ class ForgetPasswordScreen extends StatelessWidget {
                 controller: context.read<ForgotPasswordCubit>().emailController,
                 keyboardType: TextInputType.emailAddress,
                 hintText: AppStrings.enterEmail,
-                icon: AppStrings.email,
+                icon: AppAssets.email,
                 validator: (text) {
                   if (text == null || text.isEmpty || !AppRegex.isEmailValid(text)) {
-                    return 'Please enter a valid email';
+                    return AppStrings.pleaseEnterAValidEmail;
                   }
                   return null;
                 },

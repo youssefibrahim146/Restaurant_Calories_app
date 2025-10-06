@@ -40,9 +40,12 @@ Map<String, dynamic> _$UserStoriesToJson(UserStories instance) =>
 Story _$StoryFromJson(Map<String, dynamic> json) => Story(
   id: json['id'] as String,
   content: json['content'] as String,
-  imageUrl: json['imageUrl'] as String,
+  imageUrl: json['imageUrl'] as String?,
   createdAt: json['createdAt'] as String,
   expiresAt: json['expiresAt'] as String?,
+  user: json['user'] == null
+      ? null
+      : User.fromJson(json['user'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$StoryToJson(Story instance) => <String, dynamic>{
@@ -51,4 +54,5 @@ Map<String, dynamic> _$StoryToJson(Story instance) => <String, dynamic>{
   'imageUrl': instance.imageUrl,
   'createdAt': instance.createdAt,
   'expiresAt': instance.expiresAt,
+  'user': instance.user,
 };

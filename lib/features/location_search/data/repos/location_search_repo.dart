@@ -10,7 +10,7 @@ class LocationSearchRepo {
 
   LocationSearchRepo(this._apiService);
 
-  Future<ApiResult<MapboxSearchResponse>> searchPlaces(String query) async {
+  Future<ApiResult<MapboxSearchResponse>> searchPlaces(String query, String? language) async {
     try {
       final response = await _apiService.searchPlaces(
         query,
@@ -18,7 +18,7 @@ class LocationSearchRepo {
         null,
         null,
         null,
-        null,
+        language,
       );
       return ApiResult.success(response.data);
     } catch (error) {

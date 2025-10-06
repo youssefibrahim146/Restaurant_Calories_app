@@ -7,6 +7,9 @@ part 'conversations_state.freezed.dart';
 class ConversationsState with _$ConversationsState {
   const factory ConversationsState.initial() = _Initial;
   const factory ConversationsState.loading() = _Loading;
-  const factory ConversationsState.loaded(List<Conversation> conversations) = _Loaded;
-  const factory ConversationsState.error(String message) = _Error;
+  const factory ConversationsState.loaded(List<Conversation> conversations) = Loaded;
+  const factory ConversationsState.error(String message) = Error;
+
+  const factory ConversationsState.conversationFoundOrCreated(Conversation conversation) = ConversationFoundOrCreated;
+  const factory ConversationsState.conversationLoading() = ConversationLoading;
 }

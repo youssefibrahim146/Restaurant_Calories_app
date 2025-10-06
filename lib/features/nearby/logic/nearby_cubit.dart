@@ -80,7 +80,7 @@ class NearbyCubit extends Cubit<NearbyState> {
     final position = await Geolocator.getCurrentPosition();
     _userCubit.updateLocation(position.latitude, position.longitude);
 
-    final bytes = await AppStrings.myLocation.loadAssetAsUint8List();
+    final bytes = await AppAssets.myLocation.loadAssetAsUint8List();
     final marker = await manager.create(
       PointAnnotationOptions(
         geometry: Point(coordinates: Position(position.longitude, position.latitude)),

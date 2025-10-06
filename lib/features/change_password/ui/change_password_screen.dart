@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
@@ -6,8 +7,10 @@ import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
+import 'package:restaurant_calorie/features/change_password/logic/change_password_cubit.dart';
 
 import '../../../core/widgets/app_text_form_field.dart';
+import 'widgets/change_password_bloc_listener.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
@@ -18,21 +21,27 @@ class ChangePasswordScreen extends StatelessWidget {
       appBar: CommonAppBar(
         title: AppStrings.changePassword,
         actionIcon: SvgPicture.asset(
-          AppStrings.changePasswordIcon,
+          AppAssets.changePasswordIcon,
           colorFilter: ColorFilter.mode(const Color(0xFF306C30), BlendMode.srcIn),
           width: 24,
           height: 24,
+          matchTextDirection: true,
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsetsDirectional.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             20.margin,
             Row(
               children: [
-                SvgPicture.asset(AppStrings.security, width: 24, height: 24),
+                SvgPicture.asset(
+                  AppAssets.security,
+                  width: 24,
+                  height: 24,
+                  matchTextDirection: true,
+                ),
                 4.margin,
                 Text(
                   AppStrings.forYourSecurity,
@@ -46,44 +55,49 @@ class ChangePasswordScreen extends StatelessWidget {
               style: TextStyles.font14.copyWith(color: ColorsManager.gray),
             ),
             62.margin,
-            _buildTextFormFieldWithLabel(AppStrings.oldPassword),
-            16.margin,
-            _buildTextFormFieldWithLabel(AppStrings.newPassword),
+            Form(
+              key: context.read<ChangePasswordCubit>().formKey,
+              child: Column(
+                children: [
+                  _buildTextFormFieldWithLabel(
+                    AppStrings.oldPassword,
+                    context.read<ChangePasswordCubit>().oldPasswordController,
+                  ),
+                  16.margin,
+                  _buildTextFormFieldWithLabel(
+                    AppStrings.newPassword,
+                    context.read<ChangePasswordCubit>().newPasswordController,
+                  ),
+                ],
+              ),
+            ),
             32.margin,
             AppButton(
               buttonText: AppStrings.change,
               buttonWidth: MediaQuery.of(context).size.width,
               onPressed: () {
-                context.showAppDialog(
-                  icon: AppStrings.done,
-                  title: AppStrings.passwordChangedSuccessfully,
-                  message: AppStrings.passwordChangedMessage,
-                  onConfirmTap: () {
-                    context.pop();
-                  },
-                );
+                context.read<ChangePasswordCubit>().validateThenChangePassword();
               },
             ),
+            ChangePasswordBlocListener(),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildTextFormFieldWithLabel(String label) {
+  Widget _buildTextFormFieldWithLabel(String label, TextEditingController controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: TextStyles.font16Medium.copyWith(color: Color(0xFF252725))),
         4.margin,
-        SizedBox(
-          height: 40,
-          child: AppTextFormField(
-            filled: false,
-            borderRadius: 4,
-            borderColor: const Color(0xFFE7E7E6),
-            isPasswordField: true,
-          ),
+        AppTextFormField(
+          controller: controller,
+          filled: false,
+          borderRadius: 4,
+          borderColor: const Color(0xFFE7E7E6),
+          isPasswordField: true,
         ),
       ],
     );

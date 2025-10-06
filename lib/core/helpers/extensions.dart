@@ -4,6 +4,7 @@ import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:geocoding/geocoding.dart';
 
@@ -104,7 +105,7 @@ extension DialogExtension on BuildContext {
         child: Container(
           width: 60,
           height: 60,
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsetsDirectional.all(12),
           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
           child: const CircularProgressIndicator(color: ColorsManager.primary, strokeWidth: 4),
         ),
@@ -152,7 +153,7 @@ extension DialogExtension on BuildContext {
               : null,
           cancelButton: showButtons
               ? AppButton(
-                  buttonText: 'Cancel',
+                  buttonText: AppStrings.cancel,
                   onPressed: () {
                     pop();
                   },
@@ -372,9 +373,9 @@ String? calculateTimeFormatted(
     int seconds = (((timeInHours - hours) * 60 - minutes) * 60).floor();
 
     String formattedTime =
-        '${hours.toString().padLeft(2, '0')}h:'
-        '${minutes.toString().padLeft(2, '0')}m:'
-        '${seconds.toString().padLeft(2, '0')}s';
+        '${hours.toString().padLeft(2, '0')}${AppStrings.h}:'
+        '${minutes.toString().padLeft(2, '0')}${AppStrings.m}:'
+        '${seconds.toString().padLeft(2, '0')}${AppStrings.s}';
 
     return formattedTime;
   } catch (e) {

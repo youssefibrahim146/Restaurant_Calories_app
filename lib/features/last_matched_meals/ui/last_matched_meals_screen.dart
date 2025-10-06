@@ -15,10 +15,10 @@ class LastMatchedMealScreen extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.lastMatchedMeal,
-        actionIcon: SvgPicture.asset(AppStrings.bowlSteamFilled, width: 24, height: 24),
+        actionIcon: SvgPicture.asset(AppAssets.bowlSteamFilled, width: 24, height: 24, matchTextDirection: true,),
       ),
       body: ListView.separated(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsetsDirectional.all(16),
         itemBuilder: (context, index) {
           return MealVerticalItem(meal: <Meal>[][index], restaurant: <Meal>[][index].restaurant!,);
         },

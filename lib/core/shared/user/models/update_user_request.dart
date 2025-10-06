@@ -4,9 +4,10 @@ part 'update_user_request.g.dart';
 
 @JsonSerializable()
 class UpdateUserRequest {
-  final String fullName;
+  final String? fullName;
+  final String? password;
 
-  UpdateUserRequest({required this.fullName});
+  UpdateUserRequest({this.fullName, this.password});
 
   Map<String, dynamic> toJson() => _$UpdateUserRequestToJson(this);
 }

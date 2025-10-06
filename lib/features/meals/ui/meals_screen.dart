@@ -22,13 +22,13 @@ class MealsScreen extends StatelessWidget {
             ? SvgPicture.asset(
                 mealsArguments.type == RestaurantType.luxury ||
                         mealsArguments.type == RestaurantType.fastFood
-                    ? AppStrings.hamburger
-                    : AppStrings.coffee,
+                    ? AppAssets.hamburger
+                    : AppAssets.coffee, matchTextDirection: true,
               )
             : null,
       ),
       body: ListView.separated(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsetsDirectional.all(16),
         itemBuilder: (context, index) => MealVerticalItem(
           meal: mealsArguments.meals[index],
           restaurant: mealsArguments.restaurant,

@@ -35,13 +35,13 @@ class EmailVerification extends StatelessWidget {
             Navigator.pop(context);
           },
           child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: SvgPicture.asset(AppStrings.arrowLeft),
+            padding: const EdgeInsetsDirectional.all(12),
+            child: SvgPicture.asset(AppAssets.arrowLeft, matchTextDirection: true,),
           ),
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsetsDirectional.all(16),
         child: Column(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -52,7 +52,7 @@ class EmailVerification extends StatelessWidget {
             ),
             6.margin,
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 50),
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 50),
               child: Text(
                 textAlign: TextAlign.center,
                 AppStrings.enterThe6digitcodethatsendtoyouremailaddress,
@@ -61,7 +61,7 @@ class EmailVerification extends StatelessWidget {
             ),
             24.margin,
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 8),
               child: Pinput(
                 controller: pinController,
                 length: 6,

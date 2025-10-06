@@ -16,4 +16,5 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'id': instance.id,
   'email': instance.email,
   'fullName': instance.fullName,
+  'requestId': instance.requestId,
 };

@@ -40,7 +40,7 @@ class ReviewsScreen extends StatelessWidget {
               ),
             );
           },
-          child: SvgPicture.asset(AppStrings.magicPen),
+          child: SvgPicture.asset(AppAssets.magicPen, matchTextDirection: true,),
         ),
       ),
       body: BlocBuilder<ReviewsCubit, List<Review>>(

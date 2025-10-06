@@ -43,10 +43,10 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
     return Scaffold(
       appBar: CommonAppBar(
         title: widget.restaurant.name,
-        actionIcon: SvgPicture.asset(AppStrings.favorite),
+        actionIcon: SvgPicture.asset(AppAssets.favorite, matchTextDirection: true,),
       ),
       body: ListView(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsetsDirectional.all(16),
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
@@ -78,8 +78,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
             children: [
               Text(
                 widget.restaurant.type == RestaurantType.coffeeShop
-                    ? '${widget.restaurant.name}’s Drinks'
-                    : '${widget.restaurant.name}’s Meals',
+                    ? '${widget.restaurant.name}${AppStrings.sDrinks}'
+                    : '${widget.restaurant.name}${AppStrings.sMeals}',
                 style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF252725)),
               ),
               TextButton(

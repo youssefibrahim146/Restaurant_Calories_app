@@ -16,18 +16,18 @@ class AuthHeader extends StatelessWidget {
         Positioned(
           left: -30,
           top: 30,
-          child: Image.asset(AppStrings.leaves, width: 130, height: 120),
+          child: Image.asset(AppAssets.leaves, width: 130, height: 120),
         ),
         Positioned(
           right: -50,
           bottom: -25,
           child: RotatedBox(
             quarterTurns: 2,
-            child: Image.asset(AppStrings.leaves, width: 200, height: 190),
+            child: Image.asset(AppAssets.leaves, width: 200, height: 190),
           ),
         ),
         Image.asset(
-          AppStrings.rcLogo,
+          AppAssets.rcLogo,
           width: MediaQuery.of(context).size.width * 0.6,
           height: 120,
         ),

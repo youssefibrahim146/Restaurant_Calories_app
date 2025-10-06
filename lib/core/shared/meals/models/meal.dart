@@ -42,4 +42,42 @@ class Meal {
   });
 
   factory Meal.fromJson(Map<String, dynamic> json) => _$MealFromJson(json);
+
+  Meal copyWith({
+    String? id,
+    String? name,
+    double? calories,
+    double? price,
+    String? ingredients,
+    double? fat,
+    double? protein,
+    double? carbs,
+    double? veggiesPct,
+    int? duration,
+    int? persons,
+    String? imageUrl,
+    String? restaurantId,
+    Restaurant? restaurant,
+    String? size,
+    String? option,
+  }) {
+    return Meal(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      calories: calories ?? this.calories,
+      price: price ?? this.price,
+      ingredients: ingredients ?? this.ingredients,
+      fat: fat ?? this.fat,
+      protein: protein ?? this.protein,
+      carbs: carbs ?? this.carbs,
+      veggiesPct: veggiesPct ?? this.veggiesPct,
+      duration: duration ?? this.duration,
+      persons: persons ?? this.persons,
+      imageUrl: imageUrl ?? this.imageUrl,
+      restaurantId: restaurantId ?? this.restaurantId,
+      restaurant: restaurant ?? this.restaurant,
+      size: size ?? this.size,
+      option: option ?? this.option,
+    );
+  }
 }

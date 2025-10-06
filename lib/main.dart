@@ -1,3 +1,6 @@
+import 'dart:ui';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
@@ -11,6 +14,7 @@ import 'core/routing/app_router.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
   await setupGetIt();
   await checkIsLaunchedBefore();
   await checkIsLoggedIn();
@@ -18,7 +22,15 @@ void main() async {
   String ACCESS_TOKEN =
       'pk.eyJ1Ijoia2hhbGVkMTEzIiwiYSI6ImNtZmVjZDBpNzA1bzYya3Nnemtta3UwYTEifQ.aleOff3dYFmmUxq8qZf2xA';
   MapboxOptions.setAccessToken(ACCESS_TOKEN);
-  runApp(RCApp(appRouter: AppRouter()));
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      // startLocale: PlatformDispatcher.instance.locale,
+      child: RCApp(appRouter: AppRouter()),
+    ),
+  );
 }
 
 Future<void> checkIsLaunchedBefore() async {

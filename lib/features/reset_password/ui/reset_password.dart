@@ -21,7 +21,7 @@ class ResetPassword extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppBar(title: AppStrings.resetPassword),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsetsDirectional.all(16),
         child: Column(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -32,7 +32,7 @@ class ResetPassword extends StatelessWidget {
             ),
             6.margin,
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30),
+              padding: const EdgeInsetsDirectional.symmetric(horizontal: 30),
               child: Text(
                 textAlign: TextAlign.center,
                 AppStrings
@@ -49,7 +49,7 @@ class ResetPassword extends StatelessWidget {
                     .passwordController,
                 keyboardType: TextInputType.visiblePassword,
                 hintText: AppStrings.enterPassword,
-                icon: AppStrings.lock,
+                icon: AppAssets.lock,
                 isPasswordField: true,
               ),
             ),

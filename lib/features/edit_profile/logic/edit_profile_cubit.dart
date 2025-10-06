@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/shared/profile/logic/profile_cubit.dart';
 import 'package:restaurant_calorie/features/edit_profile/data/models/update_profile_request.dart';
-import 'package:restaurant_calorie/features/edit_profile/data/models/update_user_request.dart';
-import 'package:restaurant_calorie/features/edit_profile/data/repo/edit_profile_repo.dart';
+import 'package:restaurant_calorie/core/shared/user/models/update_user_request.dart';
+import 'package:restaurant_calorie/core/shared/user/repo/edit_profile_repo.dart';
 
 import '../../../core/networking/api_result.dart';
 import '../../../core/shared/profile/models/profile_response.dart';

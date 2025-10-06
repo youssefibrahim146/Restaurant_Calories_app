@@ -8,7 +8,7 @@ class FriendItemSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsetsDirectional.symmetric(vertical: 4),
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: Color(0xFFF6F6F5))),
       ),

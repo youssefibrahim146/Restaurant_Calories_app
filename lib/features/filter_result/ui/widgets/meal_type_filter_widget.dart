@@ -21,7 +21,7 @@ class MealTypeFilterWidget extends StatelessWidget {
         return GestureDetector(
           onTap: () => context.read<FilterResultCubit>().toggleCategory(title),
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: EdgeInsetsDirectional.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
               color: isSelected ? const Color(0xFF306C30) : null,
               borderRadius: BorderRadius.circular(8),
@@ -31,16 +31,17 @@ class MealTypeFilterWidget extends StatelessWidget {
               children: [
                 SvgPicture.asset(
                   title == 'Luxury Restaurants'
-                      ? AppStrings.forkKnife
+                      ? AppAssets.forkKnife
                       : title == 'Fast Food'
-                      ? AppStrings.hamburger
-                      : AppStrings.coffee,
+                      ? AppAssets.hamburger
+                      : AppAssets.coffee,
                   colorFilter: ColorFilter.mode(
                     isSelected ? const Color(0xFFF4FAF3) : const Color(0xFFAFB2AE),
                     BlendMode.srcIn,
                   ),
                   width: 20,
                   height: 20,
+                  matchTextDirection: true,
                 ),
                 4.margin,
                 Text(

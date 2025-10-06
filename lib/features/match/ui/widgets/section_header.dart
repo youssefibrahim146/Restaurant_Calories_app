@@ -18,7 +18,7 @@ class SectionHeader extends StatelessWidget {
           icon,
           width: 16,
           height: 16,
-          colorFilter: ColorFilter.mode(ColorsManager.primary, BlendMode.srcIn),
+          colorFilter: ColorFilter.mode(ColorsManager.primary, BlendMode.srcIn), matchTextDirection: true,
         ),
         4.margin,
         Text(

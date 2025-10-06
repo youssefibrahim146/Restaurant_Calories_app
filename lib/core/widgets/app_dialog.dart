@@ -1,4 +1,5 @@
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 
 import '../theming/styles.dart';
@@ -35,12 +36,12 @@ class AppDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
+        margin: const EdgeInsetsDirectional.symmetric(horizontal: 20),
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
         child: Stack(
           children: [
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsetsDirectional.all(16),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -56,7 +57,7 @@ class AppDialog extends StatelessWidget {
                             text: titleSuffix,
                             style: TextStyles.font18SemiBold.copyWith(color: titleSuffixColor),
                           ),
-                        if (question) TextSpan(text: '?'),
+                        if (question) TextSpan(text: AppStrings.questionMark),
                       ],
                     ),
                   ),
@@ -85,9 +86,9 @@ class AppDialog extends StatelessWidget {
             ),
 
             if (cancelButton == null && confirmButton == null)
-              Positioned(
+              PositionedDirectional(
                 top: 4,
-                right: 4,
+                end: 4,
                 child: IconButton(
                   onPressed: onClose,
                   icon: const Icon(Icons.close, color: Color(0xFF888A86)),
@@ -100,6 +101,6 @@ class AppDialog extends StatelessWidget {
   }
 
   Widget dialogIcon({required String icon}) {
-    return SizedBox(width: 80, height: 80, child: SvgPicture.asset(icon));
+    return SizedBox(width: 80, height: 80, child: SvgPicture.asset(icon, matchTextDirection: true));
   }
 }

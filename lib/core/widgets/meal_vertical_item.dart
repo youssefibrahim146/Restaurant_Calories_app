@@ -5,6 +5,8 @@ import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/shared/meals/models/meal.dart';
 import 'package:restaurant_calorie/core/shared/restaurants/models/restaurant.dart';
 import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
+import 'package:restaurant_calorie/core/shared/wishlist/logic/wishlist_cubit.dart';
+import 'package:restaurant_calorie/core/shared/wishlist/logic/wishlist_state.dart';
 import 'package:restaurant_calorie/core/widgets/image_network.dart';
 import 'package:restaurant_calorie/features/meal_details/data/models/meal_details_arguments.dart';
 import '../helpers/constants.dart';
@@ -31,7 +33,7 @@ class MealVerticalItem extends StatelessWidget {
         builder: (context, constraints) {
           return Container(
             height: 90,
-            padding: EdgeInsets.all(4),
+            padding: EdgeInsetsDirectional.all(4),
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: Colors.white),
             child: Row(
               children: [
@@ -45,23 +47,51 @@ class MealVerticalItem extends StatelessWidget {
                         height: constraints.maxHeight,
                       ),
                     ),
-                    Positioned(
+                    PositionedDirectional(
                       top: 6,
-                      left: 6,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.8),
-                              blurRadius: 2,
-                              offset: Offset(0, 0),
+                      start: 6,
+                      child: BlocSelector<WishlistCubit, WishlistState, bool>(
+                        selector: (state) {
+                          return state.maybeWhen(
+                            success: (wishlist) => wishlist.any((item) => item.mealId == meal.id),
+                            orElse: () => false,
+                          );
+                        },
+                        builder: (context, isInWishlist) {
+                          return GestureDetector(
+                            onTap: () {
+                              final wishlistCubit = context.read<WishlistCubit>();
+
+                              if (isInWishlist) {
+                                final currentWishlist = wishlistCubit.wishlist;
+                                final itemId = currentWishlist!
+                                    .firstWhere((item) => item.mealId == meal.id)
+                                    .id;
+                                wishlistCubit.removeFromWishlist(itemId);
+                              } else {
+                                wishlistCubit.addMealToWishlist(meal);
+                              }
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.8),
+                                    blurRadius: 2,
+                                    offset: Offset(0, 0),
+                                  ),
+                                ],
+                              ),
+                              padding: const EdgeInsetsDirectional.all(4),
+                              child: SvgPicture.asset(
+                                isInWishlist ? AppAssets.favorite : AppAssets.heart,
+                                matchTextDirection: true,
+                              ),
                             ),
-                          ],
-                        ),
-                        padding: const EdgeInsets.all(4),
-                        child: SvgPicture.asset(AppStrings.favorite),
+                          );
+                        },
                       ),
                     ),
                   ],
@@ -82,10 +112,15 @@ class MealVerticalItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          SvgPicture.asset(AppStrings.calories, width: 16, height: 16),
+                          SvgPicture.asset(
+                            AppAssets.caloriesIcon,
+                            width: 16,
+                            height: 16,
+                            matchTextDirection: true,
+                          ),
                           2.margin,
                           Text(
-                            '${meal.calories} cal',
+                            '${meal.calories} ${AppStrings.kcal}',
                             style: TextStyles.font12Medium.copyWith(color: const Color(0xFF6D6F6B)),
                           ),
                         ],
@@ -132,7 +167,7 @@ class MealVerticalItem extends StatelessWidget {
                               ],
                             ),
                           ),
-                          SvgPicture.asset(AppStrings.send),
+                          SvgPicture.asset(AppAssets.send, matchTextDirection: true),
                         ],
                       ),
                     ],

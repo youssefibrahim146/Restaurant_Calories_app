@@ -21,16 +21,16 @@ class InformationWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _buildInformationItem(AppStrings.timer, 'During', duration.toString()),
+        _buildInformationItem(AppAssets.timer, AppStrings.during, duration.toString()),
         _buildInformationItem(
-          AppStrings.profileTick,
-          'For',
-          '$howMany Persons',
+          AppAssets.profileTick,
+          AppStrings.forString,
+          '$howMany ${AppStrings.persons}',
         ),
         _buildInformationItem(
-          AppStrings.caloriesBorder,
-          'From',
-          '$calories Kcl',
+          AppAssets.caloriesBorder,
+          AppStrings.from,
+          '$calories ${AppStrings.kcal}',
         ),
       ],
     );
@@ -41,20 +41,12 @@ class InformationWidget extends StatelessWidget {
       children: [
         SvgPicture.asset(
           icon,
-          colorFilter: const ColorFilter.mode(
-            Color(0xFF6D6F6B),
-            BlendMode.srcIn,
-          ),
+          colorFilter: const ColorFilter.mode(Color(0xFF6D6F6B), BlendMode.srcIn),
+          matchTextDirection: true,
         ),
         4.margin,
-        Text(
-          title,
-          style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
-        ),
-        Text(
-          text,
-          style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
-        ),
+        Text(title, style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE))),
+        Text(text, style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B))),
       ],
     );
   }

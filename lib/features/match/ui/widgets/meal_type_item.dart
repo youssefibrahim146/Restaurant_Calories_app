@@ -22,7 +22,7 @@ class MealTypeItem extends StatelessWidget {
         return GestureDetector(
           onTap: () => context.read<MatchCubit>().toggleMealType(mealType.title),
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+            padding: EdgeInsetsDirectional.symmetric(horizontal: 6, vertical: 3),
             decoration: BoxDecoration(
               border: Border.all(
                 color: isSelected ? ColorsManager.primary : const Color(0XFFE7E7E6),

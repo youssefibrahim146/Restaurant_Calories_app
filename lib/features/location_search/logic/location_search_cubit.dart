@@ -13,9 +13,11 @@ class LocationSearchCubit extends Cubit<LocationSearchState> {
   final formKey = GlobalKey<FormState>();
   TextEditingController queryController = TextEditingController();
 
-  void _searchPlaces() async {
+  void _searchPlaces(BuildContext context) async {
     emit(const LocationSearchState.loading());
-    final result = await _locationSearchRepo.searchPlaces(queryController.text);
+    final locale = Localizations.localeOf(context);
+    final langCode = locale.languageCode;
+    final result = await _locationSearchRepo.searchPlaces(queryController.text, langCode);
     result.when(
       success: (data) {
         emit(LocationSearchState.success(data.features));
@@ -24,9 +26,9 @@ class LocationSearchCubit extends Cubit<LocationSearchState> {
     );
   }
 
-  void validateThenSearch() {
+  void validateThenSearch(BuildContext context) {
     if (formKey.currentState!.validate()) {
-      _searchPlaces();
+      _searchPlaces(context);
     }
   }
 

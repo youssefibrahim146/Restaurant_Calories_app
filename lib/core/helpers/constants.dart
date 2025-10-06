@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+
 bool isLoggedInUser = false;
 bool hasLaunchedBefore = false;
 const String ipAddress = "192.168.1.110";
@@ -5,119 +7,9 @@ const String ipAddress = "192.168.1.110";
 class SharedPrefKeys {
   static const String token = 'token';
   static const String hasLaunchedBefore = 'hasLaunchedBefore';
-  static const String recentSearches = 'recentSearches';
 }
 
-class AppStrings {
-  static const String appName = "Restaurant Calories";
-  static const String community = "Community";
-  static const String sendAMessage = "send a message";
-  static const String currency = "EGP";
-  static const String developedBy = "Developed By";
-  static const String heda = " HEDA ";
-  static const String profile = " Profile ";
-  static const String team = "team";
-  static const String firstOnboardingTitle = "Meal Match";
-  static const String firstOnboardingSubTitle = "Find Your Perfect Bite";
-  static const String firstOnboardingBody =
-      "Get meal suggestions tailored to your diet and preferences — no more second-guessing what to eat!";
-  static const String secondOnboardingTitle = "Nearby Smart Meals";
-  static const String secondOnboardingSubTitle = "Smart Meals Around You";
-  static const String secondOnboardingBody =
-      "Discover nearby restaurants offering meals that match your calorie goals — sorted by distance, type, and availability.";
-  static const String thirdOnboardingTitle = "Community";
-  static const String thirdOnboardingSubTitle = "Eat, Share, Connect";
-  static const String thirdOnboardingBody =
-      "Join groups, share food stories, and get inspired by meals others are enjoying. It’s food with a social twist!";
-  static const String next = "Next";
-  static const String getStarted = "Get Started";
-  static const String signUp = "Sign Up";
-  static const String login = "Login";
-  static const String signUpMessage = "Sign up to explore, share, and match your food preferences";
-  static const String loginMessage = "Access your account and pick up right where you left off.";
-  static const String enterEmail = "Enter Your Email";
-  static const String enterPassword = "Enter Password";
-  static const String confirmPassword = "Confirm Password";
-  static const String youAgreeToOur = "you agree to our ";
-  static const String termsAndConditions = "Terms & Conditions and Privacy Policy.";
-  static const String rememberMe = "Remember me";
-  static const String forgotPasswordQuestion = "Forget Password?";
-  static const String forgotPassword = "Forget Password";
-  static const String dontHaveAccount = "Don’t have an account? ";
-  static const String alreadyHaveAccount = "Already have an account? ";
-  static const String locationDetails = "Location details";
-  static const String searchHere = "Search here...";
-  static const String orderNow = "Order now";
-  static const String saveChanges = "Save Changes";
-  static const String category = "Category";
-  static const String trendyMeals = "Trendy Meals";
-  static const String nearby = "Nearby";
-  static const String lastOrders = "Last orders";
-  static const String seeAll = "See all";
-  static const String search = "Search here...";
-  static const String verify = "Verify";
-  static const String forYourSecurity = "For your security";
-  static const String passwordRules = '''
-* Choose a strong and unique password that you haven't used before\n\n
-* Avoid using easily guessable information like your name or birthdate\n\n
-* Never share your password with anyone
-''';
-  static const String reset = "Reset";
-  static const String reviews = "Reviews";
-  static const String changePassword = "Change Password";
-  static const String oldPassword = "Old Password";
-  static const String newPassword = "New Password";
-  static const String change = "Change";
-  static const String deleteAccount = "Delete Account";
-  static const String logout1 = "Log out";
-  static const String editProfile = "Edit Profile";
-  static const String ordersDetails = "Orders details";
-  static const String setting = "Setting";
-  static const String lastMatchedMeal = "Last Matched Meal";
-  static const String likedMeals = "Liked meals";
-  static const String likedRestaurants = "Liked Restaurants";
-  static const String createGroup = "Create Group";
-  static const String resetPassword = "Reset Password";
-  static const String delete = "Delete";
-  static const String cancel = "Cancel";
-  static const String logoutButton = "Log out";
-  static const String all = "All";
-  static const String pizzaLover = "Pizza Lover";
-  static const String groups = "Groups";
-  static const String friends = "Friends";
-  static const String addNewFriend = "Add New Friend";
-  static const String createGroups = "Create Group";
-  static const String generateNewPassword = "Generate New Password";
-  static const String enterYourNewPasswordHere =
-      "Enter your new password here ,and make it different from previous.";
-  static const String passwordReset = "Password Reset!";
-  static const String passwordResetMessage =
-      "You’ve successfully set a new password. You can now log in securely and continue where you left off.";
-  static const String luxuryRestaurant = "Luxury Restaurant";
-  static const String fastFood = "Fast Food";
-  static const String fastFoodRestaurant = "Fast food Restaurant";
-  static const String coffeeShops = "Coffee Shops";
-  static const String likedRestaurants2 = "Liked Restaurants";
-  static const String mailAddressHere = "Mail Address Here";
-  static const String emailVerification = "Email Verification";
-  static const String enterYourCodeHere = "Enter Your Code Here";
-  static const String enterThe6digitcodethatsendtoyouremailaddress =
-      "Enter the 6 digit code that send to your email address.";
-  static const String enteryouremailaddressassociatedwithyouraccount =
-      "Enter your email address associated with your account.";
-  static const String mealDetails = "Meal details";
-  static const String ingredients = "Ingredients";
-  static const String passwordChangedSuccessfully = "Password Changed Successfully!";
-  static const String passwordChangedMessage =
-      "You can now log in securely using your new password. Stay safe!";
-  static const String notifications = "Notifications";
-  static const String questionDialogTitle = "Are you sure you want to ";
-  static const String logoutDialogMessage =
-      "You’ll need to log in again to access your account. Any unsaved changes may be lost.";
-  static const String deleteAccountDialogTitle =
-      "This action is permanent and will remove all your data, preferences, and activity history. You won’t be able to recover your account later.";
-  static const String calorieMatch = "Calorie Match";
-
+class AppAssets {
   /// Fonts:-
   static const String sfFont = "sf";
 
@@ -152,7 +44,7 @@ class AppStrings {
   static const String filter = "$baseIconsUrl/filter.svg";
   static const String mapPin = "$baseIconsUrl/map_pin.svg";
   static const String mapPinGray = "$baseIconsUrl/map_pin_gray.svg";
-  static const String calories = "$baseIconsUrl/cal.svg";
+  static const String caloriesIcon = "$baseIconsUrl/cal.svg";
   static const String fast = "$baseIconsUrl/action_fast.svg";
   static const String arrowLeft = "$baseIconsUrl/arrow_left.svg";
   static const String timer = "$baseIconsUrl/timer.svg";
@@ -190,7 +82,7 @@ class AppStrings {
   static const String deleteAccountIcon = "$baseIconsUrl/delete_account.svg";
   static const String profileAddIcon = "$baseIconsUrl/profile_add.svg";
   static const String notification = "$baseIconsUrl/notification.svg";
-  static const String logout = "$baseIconsUrl/logout.svg";
+  static const String logoutIcon = "$baseIconsUrl/logout.svg";
   static const String logoutDialogIcon = "$baseIconsUrl/logout_dialog_icon.svg";
   static const String deleteAccountDialogIcon = "$baseIconsUrl/delete_account_dialog_icon.svg";
   static const String security = "$baseIconsUrl/security.svg";
@@ -205,7 +97,382 @@ class AppStrings {
   static const String addSquareOutlineIcon = "$baseIconsUrl/add_square_outline.svg";
   static const String tickSquareIcon = "$baseIconsUrl/tick_square.svg";
   static const String profileAddFilledIcon = "$baseIconsUrl/profile_add_filled.svg";
+  static const String translateIcon = "$baseIconsUrl/translate.svg";
 
   /// Jsons:-
-  static const String noResults = "assets/jsons/no_result.json";
+  static const String noResultsAnimation = "assets/jsons/no_result.json";
 }
+
+class AppStrings {
+  static String appName = "Restaurant Calories";
+  static String community = "community".tr();
+  static String sendAMessage = "sendAMessage".tr();
+  static String currency = "currency".tr();
+  static String developedBy = "developedBy".tr();
+  static String heda = "heda".tr();
+  static String profile = "profile".tr();
+  static String profileNoSpace = "profileNoSpace".tr();
+  static String team = "team".tr();
+  static String firstOnboardingTitle = "firstOnboardingTitle".tr();
+  static String firstOnboardingSubTitle = "firstOnboardingSubTitle".tr();
+  static String firstOnboardingBody = "firstOnboardingBody".tr();
+  static String secondOnboardingTitle = "secondOnboardingTitle".tr();
+  static String secondOnboardingSubTitle = "secondOnboardingSubTitle".tr();
+  static String secondOnboardingBody = "secondOnboardingBody".tr();
+  static String thirdOnboardingTitle = "thirdOnboardingTitle".tr();
+  static String thirdOnboardingSubTitle = "thirdOnboardingSubTitle".tr();
+  static String thirdOnboardingBody = "thirdOnboardingBody".tr();
+  static String next = "next".tr();
+  static String getStarted = "getStarted".tr();
+  static String signUp = "signUp".tr();
+  static String login = "login".tr();
+  static String signUpMessage = "signUpMessage".tr();
+  static String loginMessage = "loginMessage".tr();
+  static String enterEmail = "enterEmail".tr();
+  static String enterPassword = "enterPassword".tr();
+  static String confirmPassword = "confirmPassword".tr();
+  static String youAgreeToOur = "youAgreeToOur".tr();
+  static String termsAndConditions = "termsAndConditions".tr();
+  static String rememberMe = "rememberMe".tr();
+  static String forgotPasswordQuestion = "forgotPasswordQuestion".tr();
+  static String forgotPassword = "forgotPassword".tr();
+  static String dontHaveAccount = "dontHaveAccount".tr();
+  static String alreadyHaveAccount = "alreadyHaveAccount".tr();
+  static String locationDetails = "locationDetails".tr();
+  static String searchHere = "searchHere".tr();
+  static String orderNow = "orderNow".tr();
+  static String saveChanges = "saveChanges".tr();
+  static String category = "category".tr();
+  static String trendyMeals = "trendyMeals".tr();
+  static String nearby = "nearby".tr();
+  static String lastOrders = "lastOrders".tr();
+  static String seeAll = "seeAll".tr();
+  static String search = "search".tr();
+  static String verify = "verify".tr();
+  static String forYourSecurity = "forYourSecurity".tr();
+  static String passwordRules = "passwordRules".tr();
+  static String reset = "reset".tr();
+  static String reviews = "reviews".tr();
+  static String review = "review".tr();
+  static String changePassword = "changePassword".tr();
+  static String oldPassword = "oldPassword".tr();
+  static String newPassword = "newPassword".tr();
+  static String change = "change".tr();
+  static String deleteAccount = "deleteAccount".tr();
+  static String logout = "logout".tr();
+  static String editProfile = "editProfile".tr();
+  static String ordersDetails = "ordersDetails".tr();
+  static String setting = "setting".tr();
+  static String lastMatchedMeal = "lastMatchedMeal".tr();
+  static String likedMeals = "likedMeals".tr();
+  static String likedRestaurants = "likedRestaurants".tr();
+  static String createGroup = "createGroup".tr();
+  static String resetPassword = "resetPassword".tr();
+  static String delete = "delete".tr();
+  static String cancel = "cancel".tr();
+  static String logoutButton = "logoutButton".tr();
+  static String all = "all".tr();
+  static String pizzaLover = "pizzaLover".tr();
+  static String groups = "groups".tr();
+  static String friends = "friends".tr();
+  static String addNewFriend = "addNewFriend".tr();
+  static String createGroups = "createGroups".tr();
+  static String generateNewPassword = "generateNewPassword".tr();
+  static String enterYourNewPasswordHere = "enterYourNewPasswordHere".tr();
+  static String passwordReset = "passwordReset".tr();
+  static String passwordResetMessage = "passwordResetMessage".tr();
+  static String luxuryRestaurant = "luxuryRestaurant".tr();
+  static String fastFood = "fastFood".tr();
+  static String luxury = "luxury".tr();
+  static String fastFoodRestaurant = "fastFoodRestaurant".tr();
+  static String coffeeShops = "coffeeShops".tr();
+  static String likedRestaurants2 = "likedRestaurants2".tr();
+  static String mailAddressHere = "mailAddressHere".tr();
+  static String emailVerification = "emailVerification".tr();
+  static String enterYourCodeHere = "enterYourCodeHere".tr();
+  static String enterThe6digitcodethatsendtoyouremailaddress = "enterThe6digitcodethatsendtoyouremailaddress".tr();
+  static String enteryouremailaddressassociatedwithyouraccount = "enteryouremailaddressassociatedwithyouraccount".tr();
+  static String mealDetails = "mealDetails".tr();
+  static String ingredients = "ingredients".tr();
+  static String passwordChangedSuccessfully = "passwordChangedSuccessfully".tr();
+  static String passwordChangedMessage = "passwordChangedMessage".tr();
+  static String notifications = "notifications".tr();
+  static String questionDialogTitle = "questionDialogTitle".tr();
+  static String logoutDialogMessage = "logoutDialogMessage".tr();
+  static String deleteAccountDialogTitle = "deleteAccountDialogTitle".tr();
+  static String calorieMatch = "calorieMatch".tr();
+  static String addADescription = "addADescription".tr();
+  static String typing = "typing".tr();
+  static String addStory = "addStory".tr();
+  static String name = "name".tr();
+  static String userName = "userName".tr();
+  static String profileUpdated = "profileUpdated".tr();
+  static String profileUpdatedMessage = "profileUpdatedMessage".tr();
+  static String error = "error".tr();
+  static String gotIt = "gotIt".tr();
+  static String meals = "meals".tr();
+  static String sorry = "sorry".tr();
+  static String noResults = "noResults".tr();
+  static String matchYourSearch = "matchYourSearch".tr();
+  static String pleaseEnterAValidEmail = "pleaseEnterAValidEmail".tr();
+  static String seeNow = "seeNow".tr();
+  static String searchLocation = "searchLocation".tr();
+  static String pleaseEnterALocation = "pleaseEnterALocation".tr();
+  static String km = "km".tr();
+  static String authenticationError = "authenticationError".tr();
+  static String orderLocation = "orderLocation".tr();
+  static String justFindWhatYouNeed = "justFindWhatYouNeed".tr();
+  static String mealType = "mealType".tr();
+  static String customizeYourMeal = "customizeYourMeal".tr();
+  static String calories = "calories".tr();
+  static String kcal = "kcal".tr();
+  static String restaurantName = "restaurantName".tr();
+  static String showResult = "showResult".tr();
+  static String chooseSize = "chooseSize".tr();
+  static String singleOrDouble = "singleOrDouble".tr();
+  static String totalCalories = "totalCalories".tr();
+  static String during = "during".tr();
+  static String forString = "forString".tr();
+  static String persons = "persons".tr();
+  static String from = "from".tr();
+  static String fat = "fat".tr();
+  static String protein = "protein".tr();
+  static String carbs = "carbs".tr();
+  static String veggies = "veggies".tr();
+  static String g = "g".tr();
+  static String locationPermissionIsRequiredToContinue = "locationPermissionIsRequiredToContinue".tr();
+  static String mealsResult = "mealsResult".tr();
+  static String noMealsFound = "noMealsFound".tr();
+  static String deleteYourAccount = "deleteYourAccount".tr();
+  static String sDrinks = "sDrinks".tr();
+  static String sMeals = "sMeals".tr();
+  static String noRestaurantsFound = "noRestaurantsFound".tr();
+  static String shareTheFlavor = "shareTheFlavor".tr();
+  static String letOthersKnowWhatYouThinkYourReviewMakesADifference = "letOthersKnowWhatYouThinkYourReviewMakesADifference".tr();
+  static String enjoyedYourMeal = "enjoyedYourMeal".tr();
+  static String writeYourReview = "writeYourReview".tr();
+  static String pleaseEnterAReview = "pleaseEnterAReview".tr();
+  static String submitReview = "submitReview".tr();
+  static String reviewSubmittedSuccessfully = "reviewSubmittedSuccessfully".tr();
+  static String thankYouForYourReview = "thankYouForYourReview".tr();
+  static String pleaseEnterAValidPassword = "pleaseEnterAValidPassword".tr();
+  static String passwordDoesNotMatch = "passwordDoesNotMatch".tr();
+  static String kmAway = "kmAway".tr();
+  static String pleaseEnterAValidValue = "pleaseEnterAValidValue".tr();
+  static String h = "h".tr();
+  static String m = "m".tr();
+  static String s = "s".tr();
+  static String locationNotFound = "locationNotFound".tr();
+  static String reviewDeletedSuccessfully = "reviewDeletedSuccessfully".tr();
+  static String home = "home".tr();
+  static String match = "match".tr();
+  static String breakfast = "breakfast".tr();
+  static String lunch = "lunch".tr();
+  static String dinner = "dinner".tr();
+  static String snacks = "snacks".tr();
+  static String noBread = "noBread".tr();
+  static String lowFat = "lowFat".tr();
+  static String highProtein = "highProtein".tr();
+  static String vegan = "vegan".tr();
+  static String noSugar = "noSugar".tr();
+  static String glutenFree = "glutenFree".tr();
+  static String dairyFree = "dairyFree".tr();
+  static String lowCarb = "lowCarb".tr();
+  static String ketoFriendly = "ketoFriendly".tr();
+  static String me = "me".tr();
+  static String questionMark = "questionMark".tr();
+}
+
+// class AppStrings {
+//   static const String appName = "Restaurant Calories";
+//   static const String community = "Community";
+//   static const String sendAMessage = "send a message";
+//   static const String currency = "KWD";
+//   static const String developedBy = "Developed By";
+//   static const String heda = " HEDA ";
+//   static const String profile = " Profile ";
+//   static const String profileNoSpace = "Profile";
+//   static const String team = "team";
+//   static const String firstOnboardingTitle = "Meal Match";
+//   static const String firstOnboardingSubTitle = "Find Your Perfect Bite";
+//   static const String firstOnboardingBody =
+//       "Get meal suggestions tailored to your diet and preferences — no more second-guessing what to eat!";
+//   static const String secondOnboardingTitle = "Nearby Smart Meals";
+//   static const String secondOnboardingSubTitle = "Smart Meals Around You";
+//   static const String secondOnboardingBody =
+//       "Discover nearby restaurants offering meals that match your calorie goals — sorted by distance, type, and availability.";
+//   static const String thirdOnboardingTitle = "Community";
+//   static const String thirdOnboardingSubTitle = "Eat, Share, Connect";
+//   static const String thirdOnboardingBody =
+//       "Join groups, share food stories, and get inspired by meals others are enjoying. It’s food with a social twist!";
+//   static const String next = "Next";
+//   static const String getStarted = "Get Started";
+//   static const String signUp = "Sign Up";
+//   static const String login = "Login";
+//   static const String signUpMessage = "Sign up to explore, share, and match your food preferences";
+//   static const String loginMessage = "Access your account and pick up right where you left off.";
+//   static const String enterEmail = "Enter Your Email";
+//   static const String enterPassword = "Enter Password";
+//   static const String confirmPassword = "Confirm Password";
+//   static const String youAgreeToOur = "you agree to our ";
+//   static const String termsAndConditions = "Terms & Conditions and Privacy Policy.";
+//   static const String rememberMe = "Remember me";
+//   static const String forgotPasswordQuestion = "Forget Password?";
+//   static const String forgotPassword = "Forget Password";
+//   static const String dontHaveAccount = "Don’t have an account? ";
+//   static const String alreadyHaveAccount = "Already have an account? ";
+//   static const String locationDetails = "Location details";
+//   static const String searchHere = "Search here...";
+//   static const String orderNow = "Order now";
+//   static const String saveChanges = "Save Changes";
+//   static const String category = "Category";
+//   static const String trendyMeals = "Trendy Meals";
+//   static const String nearby = "Nearby";
+//   static const String lastOrders = "Last orders";
+//   static const String seeAll = "See all";
+//   static const String search = "Search here...";
+//   static const String verify = "Verify";
+//   static const String forYourSecurity = "For your security";
+//   static const String passwordRules = '''
+// * Choose a strong and unique password that you haven't used before\n\n
+// * Avoid using easily guessable information like your name or birthdate\n\n
+// * Never share your password with anyone
+// ''';
+//   static const String reset = "Reset";
+//   static const String reviews = "Reviews";
+//   static const String review = "Review";
+//   static const String changePassword = "Change Password";
+//   static const String oldPassword = "Old Password";
+//   static const String newPassword = "New Password";
+//   static const String change = "Change";
+//   static const String deleteAccount = "Delete Account";
+//   static const String logout = "Logout";
+//   static const String editProfile = "Edit Profile";
+//   static const String ordersDetails = "Orders details";
+//   static const String setting = "Setting";
+//   static const String lastMatchedMeal = "Last Matched Meal";
+//   static const String likedMeals = "Liked meals";
+//   static const String likedRestaurants = "Liked Restaurants";
+//   static const String createGroup = "Create Group";
+//   static const String resetPassword = "Reset Password";
+//   static const String delete = "Delete";
+//   static const String cancel = "Cancel";
+//   static const String logoutButton = "Logout";
+//   static const String all = "All";
+//   static const String pizzaLover = "Pizza Lover";
+//   static const String groups = "Groups";
+//   static const String friends = "Friends";
+//   static const String addNewFriend = "Add New Friend";
+//   static const String createGroups = "Create Group";
+//   static const String generateNewPassword = "Generate New Password";
+//   static const String enterYourNewPasswordHere =
+//       "Enter your new password here ,and make it different from previous.";
+//   static const String passwordReset = "Password Reset!";
+//   static const String passwordResetMessage =
+//       "You’ve successfully set a new password. You can now log in securely and continue where you left off.";
+//   static const String luxuryRestaurant = "Luxury Restaurant";
+//   static const String fastFood = "Fast Food";
+//   static const String luxury = "Luxury";
+//   static const String fastFoodRestaurant = "Fast food Restaurant";
+//   static const String coffeeShops = "Coffee Shops";
+//   static const String likedRestaurants2 = "Liked Restaurants";
+//   static const String mailAddressHere = "Mail Address Here";
+//   static const String emailVerification = "Email Verification";
+//   static const String enterYourCodeHere = "Enter Your Code Here";
+//   static const String enterThe6digitcodethatsendtoyouremailaddress =
+//       "Enter the 6 digit code that send to your email address.";
+//   static const String enteryouremailaddressassociatedwithyouraccount =
+//       "Enter your email address associated with your account.";
+//   static const String mealDetails = "Meal details";
+//   static const String ingredients = "Ingredients";
+//   static const String passwordChangedSuccessfully = "Password Changed Successfully!";
+//   static const String passwordChangedMessage =
+//       "You can now log in securely using your new password. Stay safe!";
+//   static const String notifications = "Notifications";
+//   static const String questionDialogTitle = "Are you sure you want to ";
+//   static const String logoutDialogMessage =
+//       "You’ll need to log in again to access your account. Any unsaved changes may be lost.";
+//   static const String deleteAccountDialogTitle =
+//       "This action is permanent and will remove all your data, preferences, and activity history. You won’t be able to recover your account later.";
+//   static const String calorieMatch = "Calorie Match";
+//   static const String addADescription = "Add a description...";
+//   static const String typing = "Typing";
+//   static const String addStory = "Add story";
+//   static const String name = "Name";
+//   static const String userName = "User name";
+//   static const String profileUpdated = "Profile Updated";
+//   static const String profileUpdatedMessage = "Your profile has been updated successfully";
+//   static const String error = "Error";
+//   static const String gotIt = "Got it";
+//   static const String meals = "Meals";
+//   static const String sorry = "Sorry!";
+//   static const String noResults = "no results ";
+//   static const String matchYourSearch = "match your search.";
+//   static const String pleaseEnterAValidEmail = "Please enter a valid email";
+//   static const String seeNow = "See now";
+//   static const String searchLocation = "Search location...";
+//   static const String pleaseEnterALocation = "Please enter a location";
+//   static const String km = "km";
+//   static const String authenticationError = "Authentication Error";
+//   static const String orderLocation = "Order Location";
+//   static const String justFindWhatYouNeed = "Just find what you need";
+//   static const String mealType = "Meal type";
+//   static const String customizeYourMeal = "Customize Your Meal";
+//   static const String calories = "Calories";
+//   static const String kcal = "Kcal";
+//   static const String restaurantName = "Restaurant Name";
+//   static const String showResult = "Show Result";
+//   static const String chooseSize = "Choose Size";
+//   static const String singleOrDouble = "Single or Double?";
+//   static const String totalCalories = "Total Calories";
+//   static const String during = "During";
+//   static const String forString = "For";
+//   static const String persons = "Persons";
+//   static const String from = "From";
+//   static const String fat = "Fat";
+//   static const String protein = "Protein";
+//   static const String carbs = "Carbs";
+//   static const String veggies = "Veggies";
+//   static const String g = "g";
+//   static const String locationPermissionIsRequiredToContinue =
+//       "Location permission is required to continue";
+//   static const String mealsResult = "Meals Result";
+//   static const String noMealsFound = "No meals found";
+//   static const String deleteYourAccount = "delete your account";
+//   static const String sDrinks = "’s Drinks";
+//   static const String sMeals = "’s Meals";
+//   static const String noRestaurantsFound = "No restaurants found";
+//   static const String shareTheFlavor = "👀Share the flavor!";
+//   static const String letOthersKnowWhatYouThinkYourReviewMakesADifference =
+//       "Let others know what you think — your review makes a difference!";
+//   static const String enjoyedYourMeal = "Enjoyed your meal?";
+//   static const String writeYourReview = "Write your review";
+//   static const String pleaseEnterAReview = "Please enter a review";
+//   static const String submitReview = "Submit review";
+//   static const String reviewSubmittedSuccessfully = "Review submitted successfully";
+//   static const String thankYouForYourReview = "Thank you for your review";
+//   static const String pleaseEnterAValidPassword = "Please enter a valid password";
+//   static const String passwordDoesNotMatch = "Password does not match";
+//   static const String kmAway = "km away";
+//   static const String pleaseEnterAValidValue = "Please enter a valid value";
+//   static const String h = "h";
+//   static const String m = "m";
+//   static const String s = "s";
+//   static const String locationNotFound = "Location not found";
+//   static const String reviewDeletedSuccessfully = "Review deleted successfully";
+//   static const String home = "Home";
+//   static const String match = "Match";
+//   static const String breakfast = "Breakfast";
+//   static const String lunch = "Lunch";
+//   static const String dinner = "Dinner";
+//   static const String snacks = "Snacks";
+//   static const String noBread = "No Bread";
+//   static const String lowFat = "Low Fat";
+//   static const String highProtein = "High Protein";
+//   static const String vegan = "Vegan";
+//   static const String noSugar = "No Sugar";
+//   static const String glutenFree = "Gluten Free";
+//   static const String dairyFree = "Dairy Free";
+//   static const String lowCarb = "Low Carb";
+//   static const String ketoFriendly = "Keto Friendly";
+// }

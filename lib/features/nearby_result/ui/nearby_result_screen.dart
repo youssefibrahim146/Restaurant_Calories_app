@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
@@ -32,14 +33,14 @@ class _NearbyResultScreenState extends State<NearbyResultScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(title: 'Meals Result'),
+      appBar: CommonAppBar(title: AppStrings.mealsResult),
       body: BlocBuilder<SearchForNearbyMealsCubit, SearchForNearbyMealsState>(
         builder: (context, state) {
           return state.when(
             initial: () => SizedBox.shrink(),
             loading: () {
               return ListView.separated(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsetsDirectional.all(16),
                 itemCount: 10,
                 itemBuilder: (context, index) {
                   return MealVerticalItemSkeleton();
@@ -51,13 +52,13 @@ class _NearbyResultScreenState extends State<NearbyResultScreen> {
               if (meals.isEmpty) {
                 return Center(
                   child: Text(
-                    'No meals found',
+                    AppStrings.noMealsFound,
                     style: TextStyles.font16Medium.copyWith(color: ColorsManager.primary),
                   ),
                 );
               }
               return ListView.separated(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsetsDirectional.all(16),
                 itemCount: meals.length,
                 itemBuilder: (context, index) {
                   return MealVerticalItem(meal: meals[index], restaurant: meals[index].restaurant);

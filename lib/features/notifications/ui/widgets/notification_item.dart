@@ -26,7 +26,7 @@ class NotificationItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+      padding: EdgeInsetsDirectional.symmetric(vertical: 8, horizontal: 4),
       decoration: BoxDecoration(
         border: Border.all(color: const Color(0xFFF6F6F5)),
       ),

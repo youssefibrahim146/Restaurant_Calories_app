@@ -52,24 +52,24 @@ class _SplashScreenState extends State<SplashScreen> {
           Positioned(
             left: -30,
             top: 30,
-            child: Image.asset(AppStrings.leaves, width: 200, height: 200),
+            child: Image.asset(AppAssets.leaves, width: 200, height: 200),
           ),
           Positioned(
             right: -50,
             bottom: -25,
             child: RotatedBox(
               quarterTurns: 2,
-              child: Image.asset(AppStrings.leaves, width: 300, height: 300),
+              child: Image.asset(AppAssets.leaves, width: 300, height: 300),
             ),
           ),
           Center(
             child: Image.asset(
-              AppStrings.rcLogo,
+              AppAssets.rcLogo,
               width: MediaQuery.of(context).size.width * 0.7,
               height: 120,
             ),
           ),
-          Padding(padding: const EdgeInsets.only(bottom: 20), child: HedaWidget()),
+          Padding(padding: const EdgeInsetsDirectional.only(bottom: 20), child: HedaWidget()),
         ],
       ),
     );

@@ -15,7 +15,7 @@ class ChatInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsetsDirectional.all(16),
       child: Row(
         children: [
           Expanded(
@@ -36,7 +36,7 @@ class ChatInput extends StatelessWidget {
             onTap: () {
               context.read<ChatCubit>().sendMessage(conversation);
             },
-            child: SvgPicture.asset(AppStrings.sendButton, height: 40, width: 40),
+            child: SvgPicture.asset(AppAssets.sendButton, height: 40, width: 40, matchTextDirection: true,),
           ),
         ],
       ),

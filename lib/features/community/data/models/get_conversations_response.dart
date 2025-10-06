@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:restaurant_calorie/features/chat/data/models/get_conversation_messages_response.dart';
 
 import 'member.dart';
 
@@ -27,6 +28,7 @@ class Conversation {
   final String createdAt;
   final List<Member> members;
   final String? name;
+  final List<Message>? messages;
   @JsonKey(includeToJson: false, includeFromJson: false)
   final bool newMessages;
 
@@ -36,6 +38,7 @@ class Conversation {
     required this.members,
     this.name,
     this.newMessages = false,
+    this.messages,
   });
 
   factory Conversation.fromJson(Map<String, dynamic> json) => _$ConversationFromJson(json);
@@ -46,11 +49,13 @@ class Conversation {
     List<Member>? members,
     String? name,
     bool? newMessages,
+    List<Message>? messages,
   }) => Conversation(
     id: id ?? this.id,
     createdAt: createdAt ?? this.createdAt,
     members: members ?? this.members,
     name: name ?? this.name,
     newMessages: newMessages ?? this.newMessages,
+    messages: messages ?? this.messages,
   );
 }

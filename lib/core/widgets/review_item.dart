@@ -19,7 +19,7 @@ class ReviewItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsetsDirectional.all(8),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,7 +28,7 @@ class ReviewItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: EdgeInsets.all(2),
+                padding: EdgeInsetsDirectional.all(2),
                 decoration: BoxDecoration(color: const Color(0xFFCAE9C9), shape: BoxShape.circle),
                 child: Icon(Icons.person_outline, color: ColorsManager.primary),
               ),

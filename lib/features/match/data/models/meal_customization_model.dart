@@ -1,3 +1,5 @@
+import 'package:restaurant_calorie/core/helpers/constants.dart';
+
 class MealCustomizationModel {
   final String title;
 
@@ -5,13 +7,13 @@ class MealCustomizationModel {
 }
 
 List<MealCustomizationModel> mealCustomizations = [
-  MealCustomizationModel(title: "No Bread"),
-  MealCustomizationModel(title: "Low Fat"),
-  MealCustomizationModel(title: "High Protein"),
-  MealCustomizationModel(title: "Vegan"),
-  MealCustomizationModel(title: "No Sugar"),
-  MealCustomizationModel(title: "Gluten Free"),
-  MealCustomizationModel(title: "Dairy Free"),
-  MealCustomizationModel(title: "Low Carb"),
-  MealCustomizationModel(title: "Keto Friendly"),
+  MealCustomizationModel(title: AppStrings.noBread),
+  MealCustomizationModel(title: AppStrings.lowFat),
+  MealCustomizationModel(title: AppStrings.highProtein),
+  MealCustomizationModel(title: AppStrings.vegan),
+  MealCustomizationModel(title: AppStrings.noSugar),
+  MealCustomizationModel(title: AppStrings.glutenFree),
+  MealCustomizationModel(title: AppStrings.dairyFree),
+  MealCustomizationModel(title: AppStrings.lowCarb),
+  MealCustomizationModel(title: AppStrings.ketoFriendly),
 ];

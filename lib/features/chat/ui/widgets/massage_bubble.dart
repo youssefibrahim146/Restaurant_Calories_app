@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
@@ -24,10 +25,10 @@ class MessageBubble extends StatelessWidget {
       return Align(
         alignment: Alignment.centerLeft,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              Text("Typing", style: TextStyles.font12Medium.copyWith(color: ColorsManager.primary)),
+              Text(AppStrings.typing, style: TextStyles.font12Medium.copyWith(color: ColorsManager.primary)),
               SpinKitThreeInOut(color: ColorsManager.primary, size: 10),
             ],
           ),
@@ -38,7 +39,7 @@ class MessageBubble extends StatelessWidget {
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 8),
         child: Row(
           mainAxisAlignment: isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
           children: [
@@ -50,8 +51,8 @@ class MessageBubble extends StatelessWidget {
             // ],
             Flexible(
               child: Container(
-                // margin: const EdgeInsets.all(4),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+                // margin: const EdgeInsetsDirectional.all(4),
+                padding: const EdgeInsetsDirectional.symmetric(horizontal: 8, vertical: 16),
                 decoration: BoxDecoration(
                   color: isMe ? const Color(0xFFCAE9C9) : const Color(0xFFF4FAF3),
                   borderRadius: BorderRadius.circular(10),

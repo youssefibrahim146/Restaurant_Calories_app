@@ -1,10 +1,10 @@
 import 'package:restaurant_calorie/core/networking/api_result.dart';
 import 'package:restaurant_calorie/core/shared/profile/models/profile_response.dart';
-import 'package:restaurant_calorie/features/edit_profile/data/models/update_user_response.dart';
+import 'package:restaurant_calorie/core/shared/user/models/update_user_response.dart';
 
-import '../../../../core/networking/api_error_handler.dart';
-import '../../../../core/networking/api_service.dart';
-import '../models/update_profile_request.dart';
+import '../../../networking/api_error_handler.dart';
+import '../../../networking/api_service.dart';
+import '../../../../features/edit_profile/data/models/update_profile_request.dart';
 import '../models/update_user_request.dart';
 
 class EditProfileRepo {

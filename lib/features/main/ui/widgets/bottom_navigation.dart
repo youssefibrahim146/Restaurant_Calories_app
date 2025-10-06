@@ -14,7 +14,7 @@ class BottomNavigation extends StatelessWidget {
         final cubit = context.read<BottomNavigationCubit>();
         return Container(
           height: 60,
-          padding: EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 16),
           decoration: BoxDecoration(
             border: Border.all(color: const Color(0xFF9ED79E)),
             borderRadius: BorderRadius.circular(50),

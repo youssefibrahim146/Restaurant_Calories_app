@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/networking/api_constants.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/image_network.dart';
 import 'package:restaurant_calorie/features/community/data/models/stories_response.dart';
@@ -74,10 +75,20 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
         onLongPressUp: _resumeStory,
         onTapDown: (details) {
           final width = MediaQuery.of(context).size.width;
-          if (details.localPosition.dx < width / 2) {
-            _prevStory();
+          final isRTL = Directionality.of(context) == TextDirection.rtl;
+
+          if (isRTL) {
+            if (details.localPosition.dx < width / 2) {
+              _nextStory();
+            } else {
+              _prevStory();
+            }
           } else {
-            _nextStory();
+            if (details.localPosition.dx < width / 2) {
+              _prevStory();
+            } else {
+              _nextStory();
+            }
           }
         },
         onVerticalDragUpdate: (details) {
@@ -101,16 +112,17 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
               Center(
                 child: AbsorbPointer(
                   child: ImageNetwork(
-                    url: _currentStory.imageUrl,
+                    url: '${ApiConstants.socketUrl}${_currentStory.imageUrl}',
                     width: double.infinity,
                     height: double.infinity,
+                    fit: BoxFit.none,
                   ),
                 ),
               ),
-              Positioned(
+              PositionedDirectional(
                 top: 50,
-                left: 16,
-                right: 16,
+                start: 16,
+                end: 16,
                 child: Column(
                   children: [
                     Row(
@@ -121,14 +133,15 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                           child: Container(
                             width: 30,
                             height: 30,
-                            padding: EdgeInsets.all(2),
+                            padding: EdgeInsetsDirectional.all(2),
                             decoration: BoxDecoration(
                               color: const Color(0xFF252725),
                               shape: BoxShape.circle,
                             ),
                             child: SvgPicture.asset(
-                              AppStrings.arrowLeft,
+                              AppAssets.arrowLeft,
                               colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                              matchTextDirection: true,
                             ),
                           ),
                         ),
@@ -139,9 +152,9 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                         Container(
                           width: 30,
                           height: 30,
-                          padding: EdgeInsets.all(2),
-                          decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                          child: SvgPicture.asset(AppStrings.heart),
+                          padding: EdgeInsetsDirectional.all(2),
+                          // decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                          // child: SvgPicture.asset(AppStrings.heart),
                         ),
                       ],
                     ),
@@ -163,7 +176,7 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                         if (index == _currentIndex) {
                           return Expanded(
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 2),
+                              padding: const EdgeInsetsDirectional.symmetric(horizontal: 2),
                               child: AnimatedBuilder(
                                 animation: _controller,
                                 builder: (context, child) {
@@ -181,7 +194,7 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                         } else if (index < _currentIndex) {
                           return Expanded(
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 2),
+                              padding: const EdgeInsetsDirectional.symmetric(horizontal: 2),
                               child: LinearProgressIndicator(
                                 value: 1.0,
                                 backgroundColor: const Color(0xFFAFB2AE),
@@ -194,7 +207,7 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                         } else {
                           return Expanded(
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 2),
+                              padding: const EdgeInsetsDirectional.symmetric(horizontal: 2),
                               child: LinearProgressIndicator(
                                 value: 0.0,
                                 backgroundColor: const Color(0xFFAFB2AE),
@@ -210,12 +223,12 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                   ],
                 ),
               ),
-              Positioned(
+              PositionedDirectional(
                 bottom: 0,
-                left: 0,
-                right: 0,
+                start: 0,
+                end: 0,
                 child: Container(
-                  padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+                  padding: EdgeInsetsDirectional.symmetric(vertical: 10, horizontal: 16),
                   decoration: BoxDecoration(color: const Color(0xB26D6F6B)),
                   height: 60,
                   child: Text(

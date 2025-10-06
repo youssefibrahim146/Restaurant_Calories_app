@@ -24,8 +24,10 @@ class Routes {
   static const String filterResultScreen = '/filterResultScreen';
   static const String locationSearchScreen = '/locationSearchScreen';
   static const String storyScreen = '/storyScreen';
+  static const String addStoryScreen = '/addStoryScreen';
   static const String chatScreen = '/chatScreen';
   static const String createGroupScreen = '/createGroupScreen';
   static const String addNewFriendScreen = '/addNewFriendScreen';
   static const String nearbyResultScreen = '/nearbyResultScreen';
+  static const String acceptFriendRequestScreen = '/acceptFriendRequestScreen';
 }

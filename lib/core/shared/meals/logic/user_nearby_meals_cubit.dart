@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/networking/api_result.dart';
 import 'package:restaurant_calorie/core/shared/meals/models/meal.dart';
 import 'package:restaurant_calorie/core/shared/meals/repo/meals_repo.dart';
@@ -25,7 +26,7 @@ class UserNearbyMealsCubit extends Cubit<UserNearbyMealsState> {
     longitude ??= _userCubit.currentLng;
 
     if (latitude == null || longitude == null) {
-      emit(UserNearbyMealsState.error('Location not found'));
+      emit(UserNearbyMealsState.error(AppStrings.locationNotFound));
     }
 
     final response = await _repo.getNearbyMeals(latitude!, longitude!, maxDistance);

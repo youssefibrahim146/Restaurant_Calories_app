@@ -16,19 +16,19 @@ class PageModel {
 
 List<PageModel> pages = [
   PageModel(
-    image: AppStrings.firstOnboardingImage,
+    image: AppAssets.firstOnboardingImage,
     title: AppStrings.firstOnboardingTitle,
     subTitle: AppStrings.firstOnboardingSubTitle,
     body: AppStrings.firstOnboardingBody,
   ),
   PageModel(
-    image: AppStrings.secondOnboardingImage,
+    image: AppAssets.secondOnboardingImage,
     title: AppStrings.secondOnboardingTitle,
     subTitle: AppStrings.secondOnboardingSubTitle,
     body: AppStrings.secondOnboardingBody,
   ),
   PageModel(
-    image: AppStrings.thirdOnboardingImage,
+    image: AppAssets.thirdOnboardingImage,
     title: AppStrings.thirdOnboardingTitle,
     subTitle: AppStrings.thirdOnboardingSubTitle,
     body: AppStrings.thirdOnboardingBody,

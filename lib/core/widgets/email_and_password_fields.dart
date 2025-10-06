@@ -29,12 +29,12 @@ class EmailAndPasswordFields extends StatelessWidget {
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
             hintText: AppStrings.enterEmail,
-            icon: AppStrings.email,
+            icon: AppAssets.email,
             validator: (text) {
               if (text == null ||
                   text.isEmpty ||
                   !AppRegex.isEmailValid(text)) {
-                return 'Please enter a valid email';
+                return AppStrings.pleaseEnterAValidEmail;
               }
               return null;
             },
@@ -44,7 +44,7 @@ class EmailAndPasswordFields extends StatelessWidget {
             controller: passwordController,
             keyboardType: TextInputType.visiblePassword,
             hintText: AppStrings.enterPassword,
-            icon: AppStrings.lock,
+            icon: AppAssets.lock,
             isPasswordField: true,
           ),
           if (confirmPasswordController != null) 12.margin,
@@ -53,12 +53,13 @@ class EmailAndPasswordFields extends StatelessWidget {
               controller: confirmPasswordController,
               keyboardType: TextInputType.visiblePassword,
               hintText: AppStrings.confirmPassword,
-              icon: AppStrings.lock,
+              icon: AppAssets.lock,
               isPasswordField: true,
+              isConfirmPasswordField: true,
               validator: (value) {
                 if (confirmPasswordController != null &&
                     passwordController.text != value) {
-                  return 'Password does not match';
+                  return AppStrings.passwordDoesNotMatch;
                 }
                 return null;
               },

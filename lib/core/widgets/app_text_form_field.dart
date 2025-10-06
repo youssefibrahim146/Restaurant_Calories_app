@@ -12,6 +12,7 @@ class AppTextFormField extends StatefulWidget {
   final String? hintText;
   final String? initialValue;
   final bool isPasswordField;
+  final bool isConfirmPasswordField;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
@@ -32,6 +33,7 @@ class AppTextFormField extends StatefulWidget {
     this.hintText,
     this.initialValue,
     this.isPasswordField = false,
+    this.isConfirmPasswordField = false,
     this.controller,
     this.validator,
     this.keyboardType,
@@ -78,10 +80,10 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       keyboardType: widget.keyboardType,
       cursorColor: ColorsManager.primary,
       controller: widget.controller,
-      validator: widget.isPasswordField
+      validator: widget.isPasswordField && !widget.isConfirmPasswordField
           ? (text) {
               if (text == null || text.isEmpty || !AppRegex.isPasswordValid(text)) {
-                return 'Please enter a valid password';
+                return AppStrings.pleaseEnterAValidPassword;
               }
               return null;
             }
@@ -94,7 +96,10 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         fillColor: Colors.white,
         filled: widget.filled,
         prefixIcon: widget.icon != null
-            ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(widget.icon!))
+            ? Padding(
+                padding: const EdgeInsetsDirectional.all(8),
+                child: SvgPicture.asset(widget.icon!, matchTextDirection: true),
+              )
             : widget.iconWidget,
         border: border,
         enabledBorder: border,
@@ -116,8 +121,14 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         });
       },
       child: isVisible
-          ? Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(AppStrings.eye))
-          : Padding(padding: const EdgeInsets.all(8), child: SvgPicture.asset(AppStrings.eyeSlash)),
+          ? Padding(
+              padding: const EdgeInsetsDirectional.all(8),
+              child: SvgPicture.asset(AppAssets.eye, matchTextDirection: true),
+            )
+          : Padding(
+              padding: const EdgeInsetsDirectional.all(8),
+              child: SvgPicture.asset(AppAssets.eyeSlash, matchTextDirection: true),
+            ),
     );
   }
 }

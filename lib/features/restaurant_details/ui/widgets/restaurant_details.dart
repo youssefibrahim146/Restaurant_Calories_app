@@ -32,7 +32,7 @@ class RestaurantDetails extends StatelessWidget {
       children: [
         Row(
           children: [
-            SvgPicture.asset(AppStrings.location),
+            SvgPicture.asset(AppAssets.location, matchTextDirection: true,),
             4.margin,
             FutureBuilder<String?>(
               future: getAddressFromLatLng(latitude, longitude),
@@ -71,7 +71,7 @@ class RestaurantDetails extends StatelessWidget {
               restaurantName,
               style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF0F2410)),
             ),
-            SvgPicture.asset(AppStrings.send),
+            SvgPicture.asset(AppAssets.send, matchTextDirection: true,),
           ],
         ),
         6.margin,
@@ -88,7 +88,7 @@ class RestaurantDetails extends StatelessWidget {
             7.margin,
             if (reviewsCount > 0)
               Text(
-                "($reviewsCount Reviews)",
+                "($reviewsCount ${AppStrings.reviews})",
                 style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
               ),
           ],
@@ -96,12 +96,12 @@ class RestaurantDetails extends StatelessWidget {
         2.margin,
         Row(
           children: [
-            SvgPicture.asset(AppStrings.timer),
+            SvgPicture.asset(AppAssets.timer, matchTextDirection: true,),
             4.margin,
             if (time != null)
               Text(time!, style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE))),
             40.margin,
-            SvgPicture.asset(AppStrings.mapPinGray),
+            SvgPicture.asset(AppAssets.mapPinGray, matchTextDirection: true,),
             4.margin,
             if (distance != null)
               Text(distance!, style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE))),

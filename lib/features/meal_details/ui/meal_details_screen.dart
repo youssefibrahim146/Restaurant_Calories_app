@@ -26,10 +26,10 @@ class MealDetailsScreen extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.mealDetails,
-        actionIcon: SvgPicture.asset(AppStrings.favorite),
+        actionIcon: SvgPicture.asset(AppAssets.favorite, matchTextDirection: true,),
       ),
       body: ListView(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsetsDirectional.all(16),
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
@@ -58,7 +58,7 @@ class MealDetailsScreen extends StatelessWidget {
               ),
               if (userCubit.currentLat != null && userCubit.currentLng != null)
                 Text(
-                  '${calculateDistance(userCubit.currentLat, userCubit.currentLng, arguments.restaurant != null ? arguments.restaurant!.latitude : arguments.meal.restaurant!.latitude, arguments.restaurant != null ? arguments.restaurant!.longitude : arguments.meal.restaurant!.longitude)!.toStringAsFixed(1)}km away',
+                  '${calculateDistance(userCubit.currentLat, userCubit.currentLng, arguments.restaurant != null ? arguments.restaurant!.latitude : arguments.meal.restaurant!.latitude, arguments.restaurant != null ? arguments.restaurant!.longitude : arguments.meal.restaurant!.longitude)!.toStringAsFixed(1)}${AppStrings.kmAway}',
                   style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
                 ),
               const Spacer(),
@@ -84,7 +84,7 @@ class MealDetailsScreen extends StatelessWidget {
                 arguments.meal.name,
                 style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF252725)),
               ),
-              SvgPicture.asset(AppStrings.send, height: 30, width: 30),
+              SvgPicture.asset(AppAssets.send, height: 30, width: 30, matchTextDirection: true,),
             ],
           ),
           12.margin,
@@ -114,7 +114,7 @@ class MealDetailsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Choose Size',
+                    AppStrings.chooseSize,
                     style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
                   ),
                   8.margin,
@@ -125,7 +125,7 @@ class MealDetailsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Single or Double?',
+                    AppStrings.singleOrDouble,
                     style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
                   ),
                   8.margin,
@@ -136,7 +136,7 @@ class MealDetailsScreen extends StatelessWidget {
           ),
           24.margin,
           Container(
-            padding: EdgeInsets.all(4),
+            padding: EdgeInsetsDirectional.all(4),
             decoration: BoxDecoration(
               color: const Color(0xFFCAE9C9),
               borderRadius: BorderRadius.circular(8),
@@ -146,10 +146,10 @@ class MealDetailsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset(AppStrings.calories),
+                    SvgPicture.asset(AppAssets.caloriesIcon, matchTextDirection: true,),
                     4.margin,
                     Text(
-                      'Total Calories',
+                      AppStrings.totalCalories,
                       style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
                     ),
                   ],
@@ -157,11 +157,11 @@ class MealDetailsScreen extends StatelessWidget {
                 4.margin,
                 RichText(
                   text: TextSpan(
-                    text: '${1080} ',
+                    text: '${arguments.meal.calories} ',
                     style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
                     children: [
                       TextSpan(
-                        text: 'Kcal',
+                        text: AppStrings.kcal,
                         style: TextStyles.font14.copyWith(
                           color: const Color(0xFF6D6F6B),
                           fontWeight: FontWeightHelper.regular,

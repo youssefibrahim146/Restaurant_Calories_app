@@ -7,7 +7,7 @@ class GradientButton extends StatelessWidget {
   final double borderRadius;
   final double height;
   final double width;
-  final EdgeInsets padding;
+  final EdgeInsetsDirectional padding;
 
   const GradientButton({
     super.key,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
@@ -18,7 +19,7 @@ class LocationSearchScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 12),
           child: Column(
             children: [
               Form(
@@ -27,19 +28,19 @@ class LocationSearchScreen extends StatelessWidget {
                   autofocus: true,
                   controller: context.read<LocationSearchCubit>().queryController,
                   iconWidget: Icon(Icons.search, color: const Color(0xFFAFB2AE)),
-                  hintText: 'Search location...',
+                  hintText: AppStrings.searchLocation,
                   borderRadius: 8,
                   hintTextColor: const Color(0xFFAFB2AE),
                   borderColor: const Color(0xFFE7E7E6),
                   keyboardType: TextInputType.text,
                   validator: (text) {
                     if (text == null || text.isEmpty) {
-                      return 'Please enter a location';
+                      return AppStrings.pleaseEnterALocation;
                     }
                     return null;
                   },
                   onFieldSubmitted: (text) {
-                    context.read<LocationSearchCubit>().validateThenSearch();
+                    context.read<LocationSearchCubit>().validateThenSearch(context);
                   },
                 ),
               ),

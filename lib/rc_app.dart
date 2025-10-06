@@ -1,5 +1,9 @@
+import 'dart:ui';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 
 import 'core/routing/app_navigator.dart';
@@ -20,11 +24,22 @@ class RCApp extends StatelessWidget {
       ),
     );
 
+    final deviceLocale = PlatformDispatcher.instance.locale;
+
+    final mappedLocale = _getSupportedLocale(deviceLocale, context.supportedLocales);
+
+    if (context.locale != mappedLocale) {
+      context.setLocale(mappedLocale);
+    }
+    
     return MaterialApp(
       navigatorKey: AppNavigator.navigatorKey,
       debugShowCheckedModeBanner: false,
       initialRoute: Routes.splashScreen,
       onGenerateRoute: appRouter.generateRoute,
+      locale: context.locale,
+      supportedLocales: context.supportedLocales,
+      localizationsDelegates: context.localizationDelegates,
       theme: ThemeData(
         primaryColor: ColorsManager.primary,
         scaffoldBackgroundColor: const Color(0xFFFBFBFB),
@@ -37,5 +52,16 @@ class RCApp extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Locale _getSupportedLocale(Locale deviceLocale, List<Locale> supportedLocales) {
+    for (final locale in supportedLocales) {
+      if (locale == deviceLocale) return locale;
+    }
+    for (final locale in supportedLocales) {
+      if (locale.languageCode == deviceLocale.languageCode) return locale;
+    }
+
+    return supportedLocales.first;
   }
 }

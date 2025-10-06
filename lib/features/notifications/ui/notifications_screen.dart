@@ -17,10 +17,10 @@ class NotificationsScreen extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.notifications,
-        actionIcon: SvgPicture.asset(AppStrings.settingIcon),
+        actionIcon: SvgPicture.asset(AppAssets.settingIcon, matchTextDirection: true,),
       ),
       body: ListView(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsetsDirectional.all(16),
         children: [
           RichText(
             text: TextSpan(
@@ -75,7 +75,7 @@ class NotificationsScreen extends StatelessWidget {
 
   Widget _buildNoNotifications() {
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsetsDirectional.all(16),
       child: Column(
         children: [
           Expanded(
@@ -86,7 +86,7 @@ class NotificationsScreen extends StatelessWidget {
                   SizedBox(
                     width: 200,
                     height: 200,
-                    child: SvgPicture.asset(AppStrings.noNotifications),
+                    child: SvgPicture.asset(AppAssets.noNotifications, matchTextDirection: true,),
                   ),
                   16.margin,
                   RichText(

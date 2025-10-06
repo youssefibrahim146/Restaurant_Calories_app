@@ -40,7 +40,7 @@ class _SelectableCirclesState extends State<SelectableCircles> {
         }
       },
       child: Container(
-        margin: const EdgeInsets.only(right: 8),
+        margin: const EdgeInsetsDirectional.only(end: 8),
         width: 32,
         height: 32,
         decoration: BoxDecoration(

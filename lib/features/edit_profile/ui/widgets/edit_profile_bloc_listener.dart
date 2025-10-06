@@ -22,9 +22,9 @@ class EditProfileBlocListener extends StatelessWidget {
           success: () {
             context.pop();
             context.showAppDialog(
-              icon: AppStrings.done,
-              title: 'Profile Updated',
-              message: 'Your profile has been updated successfully',
+              icon: AppAssets.done,
+              title: AppStrings.profileUpdated,
+              message: AppStrings.profileUpdatedMessage,
               onConfirmTap: () {
                 context.pop();
               },
@@ -33,10 +33,10 @@ class EditProfileBlocListener extends StatelessWidget {
           error: (message) {
             context.pop();
             context.showCustomDialog(
-              title: 'Error',
+              title: AppStrings.error,
               message: message,
               dialogType: DialogType.error,
-              btnOkText: 'Got it',
+              btnOkText: AppStrings.gotIt,
             );
           },
         );

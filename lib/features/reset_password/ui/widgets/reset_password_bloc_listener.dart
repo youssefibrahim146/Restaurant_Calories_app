@@ -23,7 +23,7 @@ class ResetPasswordBlocListener extends StatelessWidget {
           success: () {
             context.pop();
             context.showAppDialog(
-              icon: AppStrings.done,
+              icon: AppAssets.done,
               title: AppStrings.passwordReset,
               message: AppStrings.passwordResetMessage,
               onConfirmTap: () {
@@ -38,10 +38,10 @@ class ResetPasswordBlocListener extends StatelessWidget {
           error: (message) {
             context.pop();
             context.showCustomDialog(
-              title: 'Error',
+              title: AppStrings.error,
               message: message,
               dialogType: DialogType.error,
-              btnOkText: 'Got it',
+              btnOkText: AppStrings.gotIt,
             );
           },
         );

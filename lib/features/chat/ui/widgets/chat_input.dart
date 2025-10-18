@@ -5,12 +5,14 @@ import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
 import 'package:restaurant_calorie/features/chat/logic/chat_cubit.dart';
+import 'package:restaurant_calorie/features/chat/ui/chat_screen.dart';
 import 'package:restaurant_calorie/features/community/data/models/get_conversations_response.dart';
 
 class ChatInput extends StatelessWidget {
   final Conversation conversation;
+  final ChatType type;
 
-  const ChatInput({super.key, required this.conversation});
+  const ChatInput({super.key, required this.conversation, required this.type});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,11 @@ class ChatInput extends StatelessWidget {
           4.margin,
           GestureDetector(
             onTap: () {
-              context.read<ChatCubit>().sendMessage(conversation);
+              if(type == ChatType.conversation) {
+                context.read<ChatCubit>().sendMessage(conversation);
+              }else {
+                context.read<ChatCubit>().sendGroupMessage(conversation);
+              }
             },
             child: SvgPicture.asset(AppAssets.sendButton, height: 40, width: 40, matchTextDirection: true,),
           ),

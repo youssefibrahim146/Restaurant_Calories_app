@@ -61,6 +61,7 @@
   "likedMeals": "الوجبات المفضلة",
   "likedRestaurants": "المطاعم المفضلة",
   "createGroup": "إنشاء مجموعة",
+  "groupName": "أسم المجموعة",
   "resetPassword": "إعادة تعيين كلمة المرور",
   "delete": "حذف",
   "cancel": "إلغاء",
@@ -174,5 +175,7 @@
   "lowCarb": "قليل الكربوهيدرات",
   "ketoFriendly": "صديق للكيتو",
   "me": "أنا",
-  "questionMark": "؟"
+  "questionMark": "؟",
+  "notInGroupMessage": "أنت لست في هذه المجموعة",
+  "joinGroupButton": "انضم إلى هذه المجموعة"
 }

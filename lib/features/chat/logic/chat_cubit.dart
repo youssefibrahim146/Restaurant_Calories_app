@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/networking/api_result.dart';
+import 'package:restaurant_calorie/core/shared/group/models/join_group_request.dart';
+import 'package:restaurant_calorie/core/shared/group/repo/groups_repo.dart';
 import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
 import 'package:restaurant_calorie/features/chat/data/models/send_message_request.dart';
 import 'package:restaurant_calorie/features/chat/data/repo/chat_repo.dart';
@@ -11,11 +14,13 @@ import 'chat_state.dart';
 import 'package:restaurant_calorie/core/networking/socket_service.dart';
 
 class ChatCubit extends Cubit<ChatState> {
-  final UserCubit _userCubit;
-  final ChatRepo _repo;
+  final ChatRepo _chatRepo;
+  final GroupsRepo _groupRepo;
   final SocketService _socketService;
+  final UserCubit _userCubit;
 
-  ChatCubit(this._repo, this._socketService, this._userCubit) : super(const ChatState.initial());
+  ChatCubit(this._chatRepo, this._groupRepo, this._socketService, this._userCubit)
+    : super(const ChatState.initial());
 
   TextEditingController contentController = TextEditingController();
   String? _currentConversationId;
@@ -36,9 +41,6 @@ class ChatCubit extends Cubit<ChatState> {
 
     await initUser();
 
-    // Join the socket room
-    // _socketService.joinConversation(conversation.id, _userId!);
-
     // Remove previous handlers (if any)
     if (_newMessageHandler != null) {
       _socketService.off("newMessage", _newMessageHandler);
@@ -47,89 +49,12 @@ class ChatCubit extends Cubit<ChatState> {
       _socketService.off("typing", _typingHandler);
     }
 
-    // Listen for new messages from socket
-    // _socketService.on("newMessage", (data) {
-    //   if (data['conversationId'] != conversation.id) return;
-    //
-    //   final newMessage = Message(
-    //     id: DateTime.now().millisecondsSinceEpoch.toString(),
-    //     content: data['content'],
-    //     createdAt: data['createdAt'],
-    //     conversationId: conversation.id,
-    //     senderId: data['senderId'],
-    //     sender: Sender(
-    //       id: data['senderId']!,
-    //       fullName: conversation.members
-    //           .firstWhere((member) => member.userId == data['senderId'])
-    //           .user!
-    //           .fullName,
-    //     ),
-    //     isMe: data['senderId'] == _userId,
-    //   );
-    //
-    //   List<Message> updatedMessages = [];
-    //   state.maybeMap(
-    //     loaded: (loadedState) {
-    //       updatedMessages = List<Message>.from(loadedState.messages);
-    //     },
-    //     orElse: () {},
-    //   );
-    //
-    //   updatedMessages.insert(0, newMessage);
-    //   emit(ChatState.loaded(List.from(updatedMessages)));
-    // });
-
-    // _socketService.on("typing", (data) {
-    //   if (data['conversationId'] != conversation.id || data['userId'] == _userId) return;
-    //
-    //   List<Message> updatedMessages = [];
-    //   state.maybeMap(
-    //     loaded: (loadedState) {
-    //       updatedMessages = List<Message>.from(loadedState.messages);
-    //
-    //       // Only add typing message if not already in the list
-    //       if (!updatedMessages.any((m) => m.id == 'typing_${data['userId']}')) {
-    //         final typingMessage = Message(
-    //           id: 'typing_${data['userId']}',
-    //           content: 'Typing...',
-    //           createdAt: DateTime.now().toIso8601String(),
-    //           conversationId: conversation.id,
-    //           senderId: data['userId'],
-    //           sender: Sender(
-    //             id: data['userId'],
-    //             fullName: conversation.members
-    //                 .firstWhere((member) => member.userId == data['userId'])
-    //                 .user!
-    //                 .fullName,
-    //           ),
-    //           isMe: false,
-    //           isTyping: true,
-    //         );
-    //         updatedMessages.insert(0, typingMessage);
-    //         emit(ChatState.loaded(List.from(updatedMessages)));
-    //       }
-    //     },
-    //     orElse: () {},
-    //   );
-    //
-    //   Future.delayed(const Duration(seconds: 3), () {
-    //     state.maybeMap(
-    //       loaded: (loadedState) {
-    //         final messagesWithoutTyping = loadedState.messages
-    //             .where((m) => m.id != 'typing_${data['userId']}')
-    //             .toList();
-    //         emit(ChatState.loaded(messagesWithoutTyping));
-    //       },
-    //       orElse: () {},
-    //     );
-    //   });
-    // });
-
+    // Handle ALL messages from socket (including your own)
     _newMessageHandler = (data) {
       if (data['conversationId'] != conversation.id) return;
 
       final newMessage = Message(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        id: data['id'] ?? DateTime.now().millisecondsSinceEpoch.toString(),
         content: data['content'],
         createdAt: data['createdAt'],
         conversationId: conversation.id,
@@ -150,8 +75,11 @@ class ChatCubit extends Cubit<ChatState> {
         orElse: () {},
       );
 
-      updatedMessages.insert(0, newMessage);
-      emit(ChatState.loaded(List.from(updatedMessages)));
+      // Prevent duplicates
+      if (!updatedMessages.any((m) => m.id == newMessage.id)) {
+        updatedMessages.insert(0, newMessage);
+        emit(ChatState.loaded(List.from(updatedMessages)));
+      }
     };
 
     _typingHandler = (data) {
@@ -203,7 +131,7 @@ class ChatCubit extends Cubit<ChatState> {
     _socketService.on("typing", _typingHandler!);
 
     // Load messages from REST API
-    final result = await _repo.getConversationMessages(conversation.id);
+    final result = await _chatRepo.getConversationMessages(conversation.id);
 
     result.when(
       success: (response) {
@@ -227,63 +155,20 @@ class ChatCubit extends Cubit<ChatState> {
 
     await initUser();
 
-    // Optimistic UI: add temp message
-    List<Message> updatedMessages = [];
-    state.maybeMap(
-      loaded: (loadedState) {
-        updatedMessages = List<Message>.from(loadedState.messages);
-      },
-      orElse: () {},
+    // Simply send to backend - let socket handle the UI update
+    final response = await _chatRepo.sendMessage(
+      SendMessageRequest(content: content),
+      conversation.id,
     );
-
-    final tempMessage = Message(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      content: content,
-      createdAt: DateTime.now().toIso8601String(),
-      conversationId: conversation.id,
-      senderId: _userId!,
-      sender: Sender(
-        id: _userId!,
-        fullName: conversation.members
-            .firstWhere((member) => member.userId == _userId)
-            .user!
-            .fullName,
-      ),
-    );
-
-    updatedMessages.insert(0, tempMessage.copyWith(isMe: true));
-    emit(ChatState.loaded(List.from(updatedMessages)));
-
-    // Call REST API
-    final response = await _repo.sendMessage(SendMessageRequest(content: content), conversation.id);
 
     response.when(
       success: (data) {
-        final serverMessage = Message(
-          id: data.data!.id,
-          content: content,
-          createdAt: data.data!.createdAt,
-          conversationId: data.data!.conversationId,
-          senderId: data.data!.senderId,
-          sender: Sender(
-            id: data.data!.senderId,
-            fullName: conversation.members
-                .firstWhere((member) => member.userId == data.data!.senderId)
-                .user!
-                .fullName,
-          ),
-        );
-
-        // Replace temp message with server message
-        final index = updatedMessages.indexWhere((m) => m.id == tempMessage.id);
-        if (index != -1) updatedMessages[index] = serverMessage.copyWith(isMe: true);
-        emit(ChatState.loaded(List.from(updatedMessages)));
+        // Do nothing - socket will handle it
       },
       failure: (error) {
-        // Remove temp message if REST fails
-        updatedMessages.removeWhere((m) => m.id == tempMessage.id);
-        emit(ChatState.loaded(List.from(updatedMessages)));
-        print(error.message);
+        // Show error notification/snackbar
+        print('Failed to send message: ${error.message}');
+        // Optionally emit an error state or show a snackbar
       },
     );
   }
@@ -309,6 +194,165 @@ class ChatCubit extends Cubit<ChatState> {
   void emitTyping() async {
     if (_currentConversationId == null || _userId == null) return;
     _socketService.typing(_currentConversationId!, _userId!);
+  }
+
+  void selectGroup(Conversation group) async {
+    emit(ChatState.loading());
+
+    await initUser();
+
+    _currentConversationId = group.id;
+
+    if (_newMessageHandler != null) {
+      _socketService.off("newGroupMessage", _newMessageHandler);
+    }
+
+    if (_typingHandler != null) {
+      _socketService.off("typing", _typingHandler);
+    }
+
+    // Handle ALL group messages from socket (including your own)
+    _newMessageHandler = (data) {
+      final messageData = data['message'];
+      if (messageData['groupId'] != group.id) return;
+
+      final newMessage = Message(
+        id: messageData['id'],
+        content: messageData['content'],
+        createdAt: messageData['createdAt'],
+        conversationId: group.id,
+        senderId: messageData['senderId'],
+        sender: Sender(
+          id: messageData['sender']['id'],
+          fullName: messageData['sender']['fullName'],
+        ),
+        isMe: messageData['senderId'] == _userId,
+      );
+
+      List<Message> updatedMessages = [];
+      state.maybeMap(
+        loaded: (loadedState) => updatedMessages = List.from(loadedState.messages),
+        orElse: () {},
+      );
+
+      // Prevent duplicates
+      if (!updatedMessages.any((m) => m.id == newMessage.id)) {
+        updatedMessages.insert(0, newMessage);
+        emit(ChatState.loaded(List.from(updatedMessages)));
+      }
+    };
+
+    _socketService.on("newGroupMessage", _newMessageHandler!);
+
+    _typingHandler = (data) {
+      if (data['groupId'] != group.id || data['userId'] == _userId) return;
+
+      List<Message> updatedMessages = [];
+      state.maybeMap(
+        loaded: (loadedState) => updatedMessages = List.from(loadedState.messages),
+        orElse: () {},
+      );
+
+      if (!updatedMessages.any((m) => m.id == 'typing_${data['userId']}')) {
+        final typingMessage = Message(
+          id: 'typing_${data['userId']}',
+          content: 'Typing...',
+          createdAt: DateTime.now().toIso8601String(),
+          conversationId: group.id,
+          senderId: data['userId'],
+          sender: Sender(
+            id: data['userId'],
+            fullName: group.members
+                .firstWhere((member) => member.userId == data['userId'])
+                .user!
+                .fullName,
+          ),
+          isMe: false,
+          isTyping: true,
+        );
+        updatedMessages.insert(0, typingMessage);
+        emit(ChatState.loaded(List.from(updatedMessages)));
+      }
+
+      Future.delayed(const Duration(seconds: 3), () {
+        state.maybeMap(
+          loaded: (loadedState) {
+            final messagesWithoutTyping = loadedState.messages
+                .where((m) => m.id != 'typing_${data['userId']}')
+                .toList();
+            emit(ChatState.loaded(messagesWithoutTyping));
+          },
+          orElse: () {},
+        );
+      });
+    };
+
+    _socketService.on("groupTyping", _typingHandler!);
+
+    final groupMessages = await _groupRepo.getGroupMessages(group.id);
+    groupMessages.when(
+      success: (response) {
+        final messages = response.messages!
+            .map((message) => message.copyWith(isMe: message.senderId == _userId))
+            .toList()
+            .reversed
+            .toList();
+        emit(ChatState.loaded(messages));
+      },
+      failure: (error) => emit(ChatState.error(error.message!)),
+    );
+  }
+
+  void sendGroupMessage(Conversation group) async {
+    final content = contentController.text.trim();
+    if (content.isEmpty) return;
+    contentController.clear();
+
+    final userId = await _userCubit.getUserId();
+    if (userId == null) return;
+
+    // Simply send to backend - let socket handle the UI update
+    final response = await _groupRepo.sendMessage(
+      SendMessageRequest(groupId: group.id, content: content),
+    );
+
+    response.when(
+      success: (data) {
+        // Do nothing - socket will handle it
+      },
+      failure: (error) {
+        print('Failed to send message: ${error.message}');
+        // Optionally show error to user
+      },
+    );
+  }
+
+  void checkIsMember(Conversation group) async {
+    emit(ChatState.membersLoading());
+    final result = await _groupRepo.getGroupMembers(group.id);
+    result.when(
+      success: (response) async {
+        final userId = await _userCubit.getUserId();
+        final bool isMember = response.members.any((member) => member.userId == userId);
+        if (isMember) {
+          selectGroup(group);
+        } else {
+          emit(ChatState.notAMember());
+        }
+      },
+      failure: (error) => emit(ChatState.error(error.message!)),
+    );
+  }
+
+  void joinGroup(Conversation group) async {
+    emit(ChatState.membersLoading());
+    final result = await _groupRepo.joinGroup(JoinGroupRequest(groupId: group.id));
+    result.when(
+      success: (response) {
+        selectGroup(group);
+      },
+      failure: (error) => emit(ChatState.error(error.message!)),
+    );
   }
 
   @override

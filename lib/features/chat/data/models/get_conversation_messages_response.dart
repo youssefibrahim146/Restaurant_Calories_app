@@ -24,7 +24,8 @@ class Message {
   final String id;
   final String content;
   final String createdAt;
-  final String conversationId;
+  final String? conversationId;
+  final String? groupId;
   final String senderId;
   final Sender sender;
   @JsonKey(includeToJson: false, includeFromJson: false)
@@ -36,7 +37,8 @@ class Message {
     required this.id,
     required this.content,
     required this.createdAt,
-    required this.conversationId,
+    this.conversationId,
+    this.groupId,
     required this.senderId,
     required this.sender,
     this.isMe,

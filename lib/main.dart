@@ -1,11 +1,11 @@
-import 'dart:ui';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
-import 'package:restaurant_calorie/rc_app.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:restaurant_calorie/features/location_search/data/networking/mapbox_api_constants.dart';
+import 'package:restaurant_calorie/rc_app.dart';
+
 import 'core/di/dependency_injection.dart';
 import 'core/helpers/app_bloc_observer.dart';
 import 'core/helpers/constants.dart';
@@ -19,15 +19,12 @@ void main() async {
   await checkIsLaunchedBefore();
   await checkIsLoggedIn();
   Bloc.observer = AppBlocObserver();
-  String ACCESS_TOKEN =
-      'pk.eyJ1Ijoia2hhbGVkMTEzIiwiYSI6ImNtZmVjZDBpNzA1bzYya3Nnemtta3UwYTEifQ.aleOff3dYFmmUxq8qZf2xA';
-  MapboxOptions.setAccessToken(ACCESS_TOKEN);
+  MapboxOptions.setAccessToken(MapboxApiConstants.apiKey);
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('ar')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      // startLocale: PlatformDispatcher.instance.locale,
       child: RCApp(appRouter: AppRouter()),
     ),
   );

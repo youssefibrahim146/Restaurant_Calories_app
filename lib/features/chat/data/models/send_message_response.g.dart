@@ -31,8 +31,12 @@ SendMessageResponseData _$SendMessageResponseDataFromJson(
   id: json['id'] as String,
   createdAt: json['createdAt'] as String,
   content: json['content'] as String,
-  conversationId: json['conversationId'] as String,
+  conversationId: json['conversationId'] as String?,
+  groupId: json['groupId'] as String?,
   senderId: json['senderId'] as String,
+  sender: json['sender'] == null
+      ? null
+      : User.fromJson(json['sender'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$SendMessageResponseDataToJson(
@@ -42,5 +46,7 @@ Map<String, dynamic> _$SendMessageResponseDataToJson(
   'createdAt': instance.createdAt,
   'content': instance.content,
   'conversationId': instance.conversationId,
+  'groupId': instance.groupId,
   'senderId': instance.senderId,
+  'sender': instance.sender,
 };

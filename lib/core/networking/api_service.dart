@@ -20,6 +20,7 @@ import 'package:restaurant_calorie/core/shared/group/models/get_groups_response.
 import 'package:restaurant_calorie/core/shared/group/models/join_group_request.dart';
 import 'package:restaurant_calorie/core/shared/group/models/join_group_response.dart';
 import 'package:restaurant_calorie/features/community/data/models/get_converstaion_by_users_response.dart';
+import 'package:restaurant_calorie/features/community/data/models/get_group_members_response.dart';
 import 'package:restaurant_calorie/features/community/data/models/get_stories_by_user_response.dart';
 import 'package:restaurant_calorie/features/community/data/models/start_conversation_request.dart';
 import 'package:restaurant_calorie/features/community/data/models/start_conversation_response.dart';
@@ -169,6 +170,18 @@ abstract class ApiService {
   @POST(ApiConstants.joinGroup)
   @Extra({"requiresAuth": true})
   Future<JoinGroupResponse> joinGroup(@Body() JoinGroupRequest body);
+
+  @POST(ApiConstants.sendGroupMessage)
+  @Extra({"requiresAuth": true})
+  Future<SendMessageResponse> sendGroupMessage(@Body() SendMessageRequest body);
+
+  @GET('${ApiConstants.group}/{id}/${ApiConstants.messages}')
+  @Extra({"requiresAuth": true})
+  Future<GetConversationMessagesResponse> getGroupMessages(@Path('id') String id);
+
+  @GET('${ApiConstants.groupMembersByGroup}/{id}')
+  @Extra({"requiresAuth": true})
+  Future<GetGroupMembersResponse> getGroupMembers(@Path('id') String id);
 
   @POST(ApiConstants.story)
   @MultiPart()

@@ -22,6 +22,7 @@ import 'package:restaurant_calorie/features/community/logic/conversations_cubit.
 import 'package:restaurant_calorie/features/community/logic/groups_cubit.dart';
 import 'package:restaurant_calorie/features/community/logic/my_stories_cubit.dart';
 import 'package:restaurant_calorie/features/community/logic/stories_cubit.dart';
+import 'package:restaurant_calorie/features/create_group/logic/create_group_cubit.dart';
 import 'package:restaurant_calorie/features/create_group/logic/my_friends_cubit.dart';
 import 'package:restaurant_calorie/features/create_group/logic/selected_friends_cubit.dart';
 import 'package:restaurant_calorie/features/home/data/repo/ads_repo.dart';
@@ -167,7 +168,7 @@ Future<void> setupGetIt() async {
   // chats
   getIt.registerLazySingleton<ChatRepo>(() => ChatRepo(getIt<ApiService>()));
   getIt.registerFactory<ChatCubit>(
-    () => ChatCubit(getIt<ChatRepo>(), getIt<SocketService>(), getIt<UserCubit>()),
+    () => ChatCubit(getIt<ChatRepo>(), getIt<GroupsRepo>(), getIt<SocketService>(), getIt<UserCubit>()),
   );
 
   // friends
@@ -184,10 +185,11 @@ Future<void> setupGetIt() async {
 
   // create group
   getIt.registerFactory<SelectedFriendsCubit>(() => SelectedFriendsCubit());
+  getIt.registerFactory<CreateGroupCubit>(() => CreateGroupCubit(getIt<GroupsRepo>()));
 
   // groups
   getIt.registerLazySingleton<GroupsRepo>(() => GroupsRepo(getIt<ApiService>()));
-  getIt.registerFactory<GroupsCubit>(() => GroupsCubit(getIt<GroupsRepo>()));
+  getIt.registerFactory<GroupsCubit>(() => GroupsCubit(getIt<GroupsRepo>(), getIt<SocketService>(), getIt<UserCubit>()));
 
   // stories
   getIt.registerLazySingleton<StoriesRepo>(() => StoriesRepo(getIt<ApiService>()));

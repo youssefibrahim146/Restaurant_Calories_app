@@ -19,6 +19,7 @@ import 'package:restaurant_calorie/features/community/logic/conversations_cubit.
 import 'package:restaurant_calorie/features/community/logic/groups_cubit.dart';
 import 'package:restaurant_calorie/features/community/logic/my_stories_cubit.dart';
 import 'package:restaurant_calorie/features/community/logic/stories_cubit.dart';
+import 'package:restaurant_calorie/features/create_group/logic/create_group_cubit.dart';
 import 'package:restaurant_calorie/features/create_group/logic/my_friends_cubit.dart';
 import 'package:restaurant_calorie/features/create_group/logic/selected_friends_cubit.dart';
 import 'package:restaurant_calorie/features/edit_profile/ui/edit_profile_screen.dart';
@@ -239,13 +240,13 @@ class AppRouter {
             child: ChangePasswordScreen(),
           ),
         );
-      case Routes.chatScreen:
-        return MaterialPageRoute(
-          builder: (context) => BlocProvider(
-            create: (context) => getIt<ChatCubit>(),
-            child: ChatScreen(conversation: arguments as Conversation),
-          ),
-        );
+      // case Routes.chatScreen:
+      //   return MaterialPageRoute(
+      //     builder: (context) => BlocProvider(
+      //       create: (context) => getIt<ChatCubit>(),
+      //       child: ChatScreen(conversation: arguments as Conversation),
+      //     ),
+      //   );
       case Routes.filterResultScreen:
         return MaterialPageRoute(
           builder: (context) => MultiBlocProvider(
@@ -285,6 +286,7 @@ class AppRouter {
           builder: (context) => MultiBlocProvider(
             providers: [
               BlocProvider(create: (context) => getIt<SelectedFriendsCubit>()),
+              BlocProvider(create: (context) => getIt<CreateGroupCubit>()),
               BlocProvider.value(value: getIt<MyFriendsCubit>()),
             ],
             child: CreateGroupScreen(),

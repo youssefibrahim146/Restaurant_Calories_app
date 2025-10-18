@@ -70,6 +70,15 @@ class SocketService {
     _socket.emit("typing", {"conversationId": conversationId, "userId": userId});
   }
 
+  // Inside SocketService
+  void joinGroup(String groupId, String userId) {
+    _socket.emit("joinGroup", {"groupId": groupId, "userId": userId});
+  }
+
+  void leaveGroup(String groupId, String userId) {
+    _socket.emit("leaveGroup", {"groupId": groupId, "userId": userId});
+  }
+
   // Disconnect socket
   void disconnect() {
     _socket.disconnect();

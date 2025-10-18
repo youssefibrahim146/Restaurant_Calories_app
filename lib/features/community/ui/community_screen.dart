@@ -6,8 +6,11 @@ import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/friend_item_skeleton.dart';
 import 'package:restaurant_calorie/features/add_new_friend/logic/all_users_cubit.dart';
 import 'package:restaurant_calorie/features/add_new_friend/logic/all_users_state.dart';
+import 'package:restaurant_calorie/features/chat/ui/chat_screen.dart';
 import 'package:restaurant_calorie/features/community/logic/conversations_cubit.dart';
 import 'package:restaurant_calorie/features/community/logic/conversations_state.dart';
+import 'package:restaurant_calorie/features/community/logic/groups_cubit.dart';
+import 'package:restaurant_calorie/features/community/logic/groups_state.dart';
 import 'package:restaurant_calorie/features/community/logic/stories_cubit.dart';
 import 'package:restaurant_calorie/features/community/logic/stories_state.dart';
 import 'package:restaurant_calorie/features/community/ui/widgets/chats_list_view.dart';
@@ -29,7 +32,11 @@ class CommunityScreen extends StatefulWidget {
 class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
-  final List<Tab> tabs = [Tab(text: AppStrings.all), Tab(text: AppStrings.friends)];
+  final List<Tab> tabs = [
+    Tab(text: AppStrings.all),
+    Tab(text: AppStrings.groups),
+    Tab(text: AppStrings.friends),
+  ];
 
   @override
   void initState() {
@@ -38,6 +45,7 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
     context.read<ConversationsCubit>().loadConversations();
     context.read<StoriesCubit>().loadStories();
     context.read<AllUsersCubit>().getAllUsers();
+    context.read<GroupsCubit>().loadGroups();
   }
 
   @override
@@ -140,29 +148,38 @@ class _CommunityScreenState extends State<CommunityScreen> with SingleTickerProv
                         itemCount: 5,
                       ),
                       loaded: (conversations) {
-                        return ChatsListView(tabType: TabType.all, conversations: conversations);
+                        return ChatsListView(
+                          tabType: TabType.all,
+                          conversations: conversations,
+                          type: ChatType.conversation,
+                        );
                       },
                       error: (message) => SizedBox.shrink(),
                       orElse: () => SizedBox.shrink(),
                     );
                   },
                 ),
-                // BlocBuilder<GroupsCubit, GroupsState>(
-                //   builder: (context, state) {
-                //     return state.when(
-                //       initial: () => SizedBox.shrink(),
-                //       loading: () => ListView.separated(
-                //         itemBuilder: (context, index) => ChatItemSkeleton(),
-                //         separatorBuilder: (context, index) => 4.margin,
-                //         itemCount: 5,
-                //       ),
-                //       success: (groups) {
-                //         return ChatsListView(tabType: TabType.groups, conversations: groups);
-                //       },
-                //       error: (message) => SizedBox.shrink(),
-                //     );
-                //   },
-                // ),
+                BlocBuilder<GroupsCubit, GroupsState>(
+                  builder: (context, state) {
+                    return state.when(
+                      initial: () => SizedBox.shrink(),
+                      loading: () => ListView.separated(
+                        itemBuilder: (context, index) => ChatItemSkeleton(),
+                        separatorBuilder: (context, index) => 4.margin,
+                        itemCount: 5,
+                      ),
+                      success: (groups) {
+                        return ChatsListView(
+                          type: ChatType.group,
+                          tabType: TabType.groups,
+                          conversations: groups,
+                          onAddPressed: () => context.pushNamed(Routes.createGroupScreen),
+                        );
+                      },
+                      error: (message) => SizedBox.shrink(),
+                    );
+                  },
+                ),
                 BlocBuilder<AllUsersCubit, AllUsersState>(
                   builder: (context, state) {
                     return state.when(

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
+import 'package:restaurant_calorie/features/chat/ui/chat_screen.dart';
 import 'package:restaurant_calorie/features/community/data/models/get_conversations_response.dart';
 import 'package:restaurant_calorie/features/community/logic/conversations_cubit.dart';
 import 'package:restaurant_calorie/features/community/logic/conversations_state.dart';
@@ -14,12 +15,14 @@ enum TabType { all, groups, friends }
 
 class ChatsListView extends StatelessWidget {
   final TabType tabType;
+  final ChatType type;
   final List<Conversation> conversations;
   final VoidCallback? onAddPressed;
 
   const ChatsListView({
     super.key,
     required this.tabType,
+    required this.type,
     this.onAddPressed,
     required this.conversations,
   });
@@ -31,7 +34,7 @@ class ChatsListView extends StatelessWidget {
         ListView.separated(
           itemCount: conversations.length,
           itemBuilder: (context, index) {
-            return ChatItem(conversation: conversations[index]);
+            return ChatItem(conversation: conversations[index], type: type);
           },
           separatorBuilder: (context, index) => 4.margin,
         ),

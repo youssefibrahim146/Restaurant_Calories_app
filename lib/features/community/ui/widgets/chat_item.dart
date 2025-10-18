@@ -8,13 +8,15 @@ import 'package:restaurant_calorie/features/chat/logic/chat_cubit.dart';
 import 'package:restaurant_calorie/features/chat/ui/chat_screen.dart';
 import 'package:restaurant_calorie/features/community/data/models/get_conversations_response.dart';
 import 'package:restaurant_calorie/features/community/logic/conversations_cubit.dart';
+import 'package:restaurant_calorie/features/community/logic/groups_cubit.dart';
 
 import '../../../../core/theming/colors.dart';
 
 class ChatItem extends StatelessWidget {
   final Conversation conversation;
+  final ChatType type;
 
-  const ChatItem({super.key, required this.conversation});
+  const ChatItem({super.key, required this.conversation, required this.type});
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +31,9 @@ class ChatItem extends StatelessWidget {
               providers: [
                 BlocProvider(create: (context) => getIt<ChatCubit>()),
                 BlocProvider.value(value: context.read<ConversationsCubit>()),
+                BlocProvider.value(value: context.read<GroupsCubit>()),
               ],
-              child: ChatScreen(conversation: conversation),
+              child: ChatScreen(conversation: conversation, type: type),
             ),
           ),
         );

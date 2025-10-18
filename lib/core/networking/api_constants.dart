@@ -1,8 +1,8 @@
 import '../helpers/constants.dart';
 
 class ApiConstants {
-  static const baseUrl = 'http://$ipAddress:3000/api/';
-  static const socketUrl = 'http://$ipAddress:3000';
+  static const baseUrl = 'https://restaurant-calories-9n5za.ondigitalocean.app/api/';
+  static const socketUrl = 'https://restaurant-calories-9n5za.ondigitalocean.app';
 
   /// Auth Endpoints:-
   static const auth = 'auth';
@@ -43,6 +43,11 @@ class ApiConstants {
   /// Group Endpoints:-
   static const group = 'group';
   static const joinGroup = '$group/join';
+  static const sendGroupMessage = '$group/message';
+
+  /// Group Members Endpoints:-
+  static const groupMembers = 'groupMem';
+  static const groupMembersByGroup = '$groupMembers/group';
 
   /// Stories Endpoints:-
   static const story = 'story';

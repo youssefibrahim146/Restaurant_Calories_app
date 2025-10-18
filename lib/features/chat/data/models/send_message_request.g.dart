@@ -7,7 +7,10 @@ part of 'send_message_request.dart';
 // **************************************************************************
 
 SendMessageRequest _$SendMessageRequestFromJson(Map<String, dynamic> json) =>
-    SendMessageRequest(content: json['content'] as String);
+    SendMessageRequest(
+      groupId: json['groupId'] as String?,
+      content: json['content'] as String,
+    );
 
 Map<String, dynamic> _$SendMessageRequestToJson(SendMessageRequest instance) =>
-    <String, dynamic>{'content': instance.content};
+    <String, dynamic>{'groupId': instance.groupId, 'content': instance.content};

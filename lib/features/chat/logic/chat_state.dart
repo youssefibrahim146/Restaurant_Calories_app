@@ -10,4 +10,6 @@ class ChatState with _$ChatState {
   const factory ChatState.loading() = _Loading;
   const factory ChatState.loaded(List<Message> messages) = _Loaded;
   const factory ChatState.error(String message) = _Error;
+  const factory ChatState.notAMember() = _NotAMember;
+  const factory ChatState.membersLoading() = _MembersLoading;
 }

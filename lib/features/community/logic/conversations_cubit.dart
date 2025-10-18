@@ -118,26 +118,6 @@ class ConversationsCubit extends Cubit<ConversationsState> {
       _socketService.joinConversation(convo.id, _userId!);
     }
 
-    // Listen for new messages
-    // _socketService.on("newMessage", (data) {
-    //   final conversationId = data['conversationId'];
-    //   final senderId = data['senderId'];
-    //   final content = data['content'];
-    //
-    //   if (conversations == null) return;
-    //
-    //   final index = conversations!.indexWhere((c) => c.id == conversationId);
-    //   if (index != -1) {
-    //     final convo = conversations![index];
-    //
-    //     // Move conversation to top
-    //     final updatedConvo = convo.copyWith(newMessages: true);
-    //     conversations!.removeAt(index);
-    //     conversations!.insert(0, updatedConvo);
-    //
-    //     emit(ConversationsState.loaded(List.from(conversations!)));
-    //   }
-    // });
     _newMessageHandler = (data) {
       final conversationId = data['conversationId'];
       final senderId = data['senderId'];

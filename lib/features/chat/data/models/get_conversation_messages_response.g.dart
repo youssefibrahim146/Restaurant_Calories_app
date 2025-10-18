@@ -28,7 +28,8 @@ Message _$MessageFromJson(Map<String, dynamic> json) => Message(
   id: json['id'] as String,
   content: json['content'] as String,
   createdAt: json['createdAt'] as String,
-  conversationId: json['conversationId'] as String,
+  conversationId: json['conversationId'] as String?,
+  groupId: json['groupId'] as String?,
   senderId: json['senderId'] as String,
   sender: Sender.fromJson(json['sender'] as Map<String, dynamic>),
 );
@@ -38,6 +39,7 @@ Map<String, dynamic> _$MessageToJson(Message instance) => <String, dynamic>{
   'content': instance.content,
   'createdAt': instance.createdAt,
   'conversationId': instance.conversationId,
+  'groupId': instance.groupId,
   'senderId': instance.senderId,
   'sender': instance.sender,
 };

@@ -61,6 +61,7 @@
   "likedMeals": "Liked meals",
   "likedRestaurants": "Liked Restaurants",
   "createGroup": "Create Group",
+  "groupName": "Group Name",
   "resetPassword": "Reset Password",
   "delete": "Delete",
   "cancel": "Cancel",
@@ -174,5 +175,7 @@
   "lowCarb": "Low Carb",
   "ketoFriendly": "Keto Friendly",
   "me": "Me",
-  "questionMark": "?"
+  "questionMark": "?",
+  "notInGroupMessage": "You are not in this group",
+  "joinGroupButton": "Join this group"
 }

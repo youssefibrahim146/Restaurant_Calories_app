@@ -1,4 +1,4 @@
-package com.example.restaurant_calorie
+package com.restaurantcalories
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -37,7 +37,7 @@ class AllUsersCubit extends Cubit<AllUsersState> {
     );
     response.when(
       success: (data) {
-        users!.removeWhere((element) => element.id == userId);
+        users = users!.map((user) => user.id == userId ? user.copyWith(sent: true) : user).toList();
         emit(AllUsersState.success(users!));
       },
       failure: (error) {},

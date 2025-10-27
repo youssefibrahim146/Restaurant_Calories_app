@@ -124,11 +124,11 @@ class AppRouter {
               BlocProvider(create: (context) => getIt<GroupsCubit>()),
               BlocProvider(create: (context) => getIt<StoriesCubit>()),
               BlocProvider(create: (context) => getIt<MyStoriesCubit>()),
-              BlocProvider(create: (context) => getIt<AllUsersCubit>()),
               BlocProvider(create: (context) => getIt<DeleteUserCubit>()),
+              BlocProvider.value(value: getIt<AllUsersCubit>()),
+              BlocProvider.value(value: getIt<MyFriendsCubit>()),
               BlocProvider.value(value: getIt<UserCubit>()),
               BlocProvider.value(value: getIt<ProfileCubit>()),
-              BlocProvider.value(value: getIt<MyFriendsCubit>()),
               BlocProvider.value(value: getIt<WishlistCubit>()),
             ],
             child: MainScreens(
@@ -287,7 +287,6 @@ class AppRouter {
             providers: [
               BlocProvider(create: (context) => getIt<SelectedFriendsCubit>()),
               BlocProvider(create: (context) => getIt<CreateGroupCubit>()),
-              BlocProvider.value(value: getIt<MyFriendsCubit>()),
             ],
             child: CreateGroupScreen(),
           ),

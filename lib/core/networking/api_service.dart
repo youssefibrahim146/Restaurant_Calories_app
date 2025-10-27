@@ -167,6 +167,10 @@ abstract class ApiService {
   @Extra({"requiresAuth": true})
   Future<GetGroupsResponse> getGroups();
 
+  @GET(ApiConstants.myGroups)
+  @Extra({"requiresAuth": true})
+  Future<GetGroupsResponse> getMyGroups();
+
   @POST(ApiConstants.joinGroup)
   @Extra({"requiresAuth": true})
   Future<JoinGroupResponse> joinGroup(@Body() JoinGroupRequest body);
@@ -196,6 +200,10 @@ abstract class ApiService {
   @GET(ApiConstants.story)
   @Extra({"requiresAuth": true})
   Future<StoriesResponse> getStories();
+
+  @GET(ApiConstants.friendsStories)
+  @Extra({"requiresAuth": true})
+  Future<StoriesResponse> getFriendsStories();
 
   @GET('${ApiConstants.story}/user/{id}')
   @Extra({"requiresAuth": true})

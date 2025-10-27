@@ -35,16 +35,17 @@ class BottomNavigationItem extends StatelessWidget {
               )
             : null,
         child: isSelected
-            ? SvgPicture.asset(item.$4, width: 22, height: 22, matchTextDirection: true,)
+            ? SvgPicture.asset(item.$4, width: 22, height: 22, matchTextDirection: true)
             : Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SvgPicture.asset(item.$3, width: 24, height: 24, matchTextDirection: true,),
+                  SvgPicture.asset(item.$3, width: 24, height: 24, matchTextDirection: true),
                   Text(
                     item.$2,
-                    style: TextStyles.font12.copyWith(
-                      color: const Color(0xFFAFB2AE),
-                    ),
+                    style: TextStyles.font10.copyWith(color: const Color(0xFFAFB2AE)),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),

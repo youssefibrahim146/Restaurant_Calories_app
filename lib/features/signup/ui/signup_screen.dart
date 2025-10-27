@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/widgets/email_and_password_fields.dart';
+import 'package:restaurant_calorie/features/signup/logic/signup_state.dart';
 import 'package:restaurant_calorie/features/signup/ui/widgets/signup_bloc_listener.dart';
 
 import '../../../core/helpers/constants.dart';
@@ -52,26 +53,18 @@ class SignupScreen extends StatelessWidget {
                               ),
                               6.margin,
                               Padding(
-                                padding: const EdgeInsetsDirectional.symmetric(
-                                  horizontal: 30,
-                                ),
+                                padding: const EdgeInsetsDirectional.symmetric(horizontal: 30),
                                 child: Text(
                                   AppStrings.signUpMessage,
                                   textAlign: TextAlign.center,
-                                  style: TextStyles.font14.copyWith(
-                                    color: const Color(0xFF6D6F6B),
-                                  ),
+                                  style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
                                 ),
                               ),
                               16.margin,
                               EmailAndPasswordFields(
                                 formKey: context.read<SignupCubit>().formKey,
-                                emailController: context
-                                    .read<SignupCubit>()
-                                    .emailController,
-                                passwordController: context
-                                    .read<SignupCubit>()
-                                    .passwordController,
+                                emailController: context.read<SignupCubit>().emailController,
+                                passwordController: context.read<SignupCubit>().passwordController,
                                 confirmPasswordController: context
                                     .read<SignupCubit>()
                                     .confirmPasswordController,
@@ -79,15 +72,17 @@ class SignupScreen extends StatelessWidget {
                               16.margin,
                               Row(
                                 children: [
-                                  Checkbox(
-                                    value: true,
-                                    onChanged: (value) {},
-                                    activeColor: ColorsManager.primary,
-                                    checkColor: Colors.white,
-                                    side: const BorderSide(
-                                      color: Color(0xFFE7E7E6),
-                                      width: 2,
-                                    ),
+                                  BlocBuilder<SignupCubit, SignupState>(
+                                    builder: (context, state) {
+                                      return Checkbox(
+                                        value: state.agree,
+                                        onChanged: (value) =>
+                                            context.read<SignupCubit>().toggleAgree(value),
+                                        activeColor: ColorsManager.primary,
+                                        checkColor: Colors.white,
+                                        side: const BorderSide(color: Color(0xFFE7E7E6), width: 2),
+                                      );
+                                    },
                                   ),
                                   Expanded(
                                     child: RichText(
@@ -102,11 +97,8 @@ class SignupScreen extends StatelessWidget {
                                             style: TextStyles.font12.copyWith(
                                               color: const Color(0xFF306C30),
                                               decorationThickness: 2,
-                                              decorationColor: const Color(
-                                                0xFF306C30,
-                                              ),
-                                              decoration:
-                                                  TextDecoration.underline,
+                                              decorationColor: const Color(0xFF306C30),
+                                              decoration: TextDecoration.underline,
                                             ),
                                           ),
                                         ],
@@ -119,7 +111,9 @@ class SignupScreen extends StatelessWidget {
                               AppButton(
                                 buttonText: AppStrings.signUp,
                                 onPressed: () {
-                                  context.read<SignupCubit>().validateThenSignup();
+                                  context.read<SignupCubit>().validateThenSignup(() {
+                                    AppStrings.agreeToOurTermsAndConditions.showToast;
+                                  });
                                 },
                                 buttonWidth: MediaQuery.of(context).size.width,
                               ),
@@ -127,9 +121,7 @@ class SignupScreen extends StatelessWidget {
                               RichText(
                                 text: TextSpan(
                                   text: AppStrings.alreadyHaveAccount,
-                                  style: TextStyles.font14.copyWith(
-                                    color: const Color(0xFF6D6F6B),
-                                  ),
+                                  style: TextStyles.font14.copyWith(color: const Color(0xFF6D6F6B)),
                                   children: [
                                     TextSpan(
                                       text: AppStrings.login,
@@ -141,9 +133,7 @@ class SignupScreen extends StatelessWidget {
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () =>
-                                            context.pushReplacementNamed(
-                                              Routes.loginScreen,
-                                            ),
+                                            context.pushReplacementNamed(Routes.loginScreen),
                                     ),
                                   ],
                                 ),

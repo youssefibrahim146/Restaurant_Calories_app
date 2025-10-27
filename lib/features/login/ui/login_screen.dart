@@ -6,6 +6,7 @@ import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/heda_widget.dart';
+import 'package:restaurant_calorie/features/login/logic/login_state.dart';
 import 'package:restaurant_calorie/features/login/ui/widgets/login_bloc_listener.dart';
 
 import '../../../core/theming/colors.dart';
@@ -66,12 +67,17 @@ class LoginScreen extends StatelessWidget {
                               4.margin,
                               Row(
                                 children: [
-                                  Checkbox(
-                                    value: true,
-                                    onChanged: (value) {},
-                                    activeColor: ColorsManager.primary,
-                                    checkColor: Colors.white,
-                                    side: const BorderSide(color: Color(0xFFE7E7E6), width: 2),
+                                  BlocBuilder<LoginCubit, LoginState>(
+                                    builder: (context, state) {
+                                      return Checkbox(
+                                        value: state.rememberMe,
+                                        onChanged: (value) =>
+                                            context.read<LoginCubit>().toggleRememberMe(value),
+                                        activeColor: ColorsManager.primary,
+                                        checkColor: Colors.white,
+                                        side: const BorderSide(color: Color(0xFFE7E7E6), width: 2),
+                                      );
+                                    },
                                   ),
                                   Text(
                                     AppStrings.rememberMe,

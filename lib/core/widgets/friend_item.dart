@@ -13,6 +13,7 @@ class FriendItem extends StatelessWidget {
   final bool isSelected;
   final VoidCallback? onSelected;
   final bool isFriend;
+  final bool conversation;
 
   const FriendItem({
     super.key,
@@ -20,14 +21,20 @@ class FriendItem extends StatelessWidget {
     this.isSelected = false,
     this.onSelected,
     this.isFriend = false,
+    this.conversation = true,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        context.read<ConversationsCubit>().getConversationOrCreateIt(friend.id, friend.fullName);
-      },
+      onTap: conversation
+          ? () {
+              context.read<ConversationsCubit>().getConversationOrCreateIt(
+                friend.id,
+                friend.fullName,
+              );
+            }
+          : null,
       child: Container(
         padding: EdgeInsetsDirectional.symmetric(vertical: 4),
         decoration: BoxDecoration(

@@ -2,11 +2,13 @@ import 'package:easy_localization/easy_localization.dart';
 
 bool isLoggedInUser = false;
 bool hasLaunchedBefore = false;
+bool rememberMe = false;
 const String ipAddress = "192.168.1.110";
 
 class SharedPrefKeys {
   static const String token = 'token';
   static const String hasLaunchedBefore = 'hasLaunchedBefore';
+  static const String rememberMe = 'rememberMe';
 }
 
 class AppAssets {
@@ -284,4 +286,6 @@ class AppStrings {
   static String groupName = "groupName".tr();
   static String notInGroupMessage = "notInGroupMessage".tr();
   static String joinGroupButton = "joinGroupButton".tr();
+  static String friendRequests = "friendRequests".tr();
+  static String agreeToOurTermsAndConditions = "agreeToOurTermsAndConditions".tr();
 }

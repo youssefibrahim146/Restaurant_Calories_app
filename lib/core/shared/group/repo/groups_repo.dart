@@ -35,6 +35,15 @@ class GroupsRepo {
     }
   }
 
+  Future<ApiResult<GetGroupsResponse>> getMyGroups() async {
+    try {
+      final response = await _apiService.getMyGroups();
+      return ApiResult.success(response);
+    } catch (error) {
+      return ApiResult.failure(ApiErrorHandler.handle(error));
+    }
+  }
+
   Future<ApiResult<JoinGroupResponse>> joinGroup(JoinGroupRequest body) async {
     try {
       final response = await _apiService.joinGroup(body);

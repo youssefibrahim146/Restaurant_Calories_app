@@ -34,7 +34,7 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
   Future<void> _initCamera() async {
     cameras = await availableCameras();
     if (cameras!.isNotEmpty) {
-      _cameraController = CameraController(cameras![0], ResolutionPreset.medium);
+      _cameraController = CameraController(cameras![0], ResolutionPreset.high);
       await _cameraController!.initialize();
       if (mounted) setState(() {});
     }
@@ -79,9 +79,12 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
             );
             context.read<StoriesCubit>().addMyStory(story);
             context.pop();
+            context.pop();
           },
-          failure: (msg) =>
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg))),
+          failure: (msg) {
+            context.pop();
+            return ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+          },
         );
       },
       builder: (context, state) {
@@ -104,12 +107,13 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
           backgroundColor: Colors.black,
           body: Stack(
             children: [
-              // Camera preview or selected image
               Positioned.fill(
                 child: selectedImage != null
                     ? Image.file(selectedImage!, fit: BoxFit.cover)
                     : (_cameraController != null && _cameraController!.value.isInitialized)
-                    ? CameraPreview(_cameraController!)
+                    ? Center(
+                      child: CameraPreview(_cameraController!),
+                    )
                     : const Center(child: CircularProgressIndicator(color: ColorsManager.primary)),
               ),
 
@@ -139,7 +143,10 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
                     // Content input
                     if (selectedImage != null)
                       Padding(
-                        padding: const EdgeInsetsDirectional.symmetric(horizontal: 20, vertical: 10),
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
                         child: TextField(
                           controller: _contentController,
                           style: const TextStyle(color: Colors.white),

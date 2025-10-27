@@ -19,15 +19,15 @@ class LoginBlocListener extends StatelessWidget {
         if (state is Error) debugPrint(state.message);
 
         state.whenOrNull(
-          loading: () {
+          loading: (_) {
             context.showLoadingDialog();
           },
-          success: () {
+          success: (_) {
             context.pop();
             isLoggedInUser = true;
             context.pushNamedAndRemoveUntil(Routes.splashScreen, predicate: (_) => false);
           },
-          error: (message) {
+          error: (message, _) {
             context.pop();
             context.showCustomDialog(
               title: AppStrings.authenticationError,

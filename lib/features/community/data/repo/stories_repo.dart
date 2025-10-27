@@ -27,7 +27,7 @@ class StoriesRepo {
 
   Future<ApiResult<StoriesResponse>> getStories() async {
     try {
-      final response = await _apiService.getStories();
+      final response = await _apiService.getFriendsStories();
       return ApiResult.success(response);
     } catch (error) {
       return ApiResult.failure(ApiErrorHandler.handle(error));

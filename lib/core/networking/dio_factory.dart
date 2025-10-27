@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
 
 import 'auth_interceptor.dart';
 
@@ -9,7 +10,7 @@ class DioFactory {
 
   static Dio? dio;
 
-  static Future<Dio> getDio() async {
+  static Future<Dio> getDio(UserCubit userCubit) async {
     Duration timeOut = const Duration(seconds: 30);
 
     if (dio == null) {
@@ -17,15 +18,15 @@ class DioFactory {
       dio!
         ..options.connectTimeout = timeOut
         ..options.receiveTimeout = timeOut;
-      addDioInterceptor();
+      addDioInterceptor(userCubit);
       return dio!;
     } else {
       return dio!;
     }
   }
 
-  static void addDioInterceptor() {
-    dio?.interceptors.add(AuthInterceptor());
+  static void addDioInterceptor(UserCubit userCubit) {
+    dio?.interceptors.add(AuthInterceptor(userCubit));
     dio?.interceptors.add(
       PrettyDioLogger(
         error: true,

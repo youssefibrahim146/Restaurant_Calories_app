@@ -65,15 +65,15 @@ import '../shared/profile/repo/profile_repo.dart';
 final getIt = GetIt.instance;
 
 Future<void> setupGetIt() async {
+  getIt.registerLazySingleton<UserCubit>(() => UserCubit());
   // dio & ApiService
-  Dio dio = await DioFactory.getDio();
+  Dio dio = await DioFactory.getDio(getIt<UserCubit>());
   getIt.registerLazySingleton<ApiService>(() => ApiService(dio));
   getIt.registerLazySingleton<MapboxApiService>(() => MapboxApiService(dio));
   getIt.registerLazySingleton<SocketService>(() => SocketService());
 
   // user
   getIt.registerLazySingleton<GetAllUsersRepo>(() => GetAllUsersRepo(getIt<ApiService>()));
-  getIt.registerLazySingleton<UserCubit>(() => UserCubit());
 
   // signup
   getIt.registerLazySingleton<SignupRepo>(() => SignupRepo(getIt<ApiService>()));
@@ -168,7 +168,12 @@ Future<void> setupGetIt() async {
   // chats
   getIt.registerLazySingleton<ChatRepo>(() => ChatRepo(getIt<ApiService>()));
   getIt.registerFactory<ChatCubit>(
-    () => ChatCubit(getIt<ChatRepo>(), getIt<GroupsRepo>(), getIt<SocketService>(), getIt<UserCubit>()),
+    () => ChatCubit(
+      getIt<ChatRepo>(),
+      getIt<GroupsRepo>(),
+      getIt<SocketService>(),
+      getIt<UserCubit>(),
+    ),
   );
 
   // friends
@@ -189,7 +194,9 @@ Future<void> setupGetIt() async {
 
   // groups
   getIt.registerLazySingleton<GroupsRepo>(() => GroupsRepo(getIt<ApiService>()));
-  getIt.registerFactory<GroupsCubit>(() => GroupsCubit(getIt<GroupsRepo>(), getIt<SocketService>(), getIt<UserCubit>()));
+  getIt.registerFactory<GroupsCubit>(
+    () => GroupsCubit(getIt<GroupsRepo>(), getIt<SocketService>(), getIt<UserCubit>()),
+  );
 
   // stories
   getIt.registerLazySingleton<StoriesRepo>(() => StoriesRepo(getIt<ApiService>()));

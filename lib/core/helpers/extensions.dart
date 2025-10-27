@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
@@ -36,17 +37,9 @@ extension Navigation on BuildContext {
   }
 }
 
-// extension ToastMessage on String {
-//   void get showToast =>
-//       Fluttertoast.showToast(msg: this, toastLength: Toast.LENGTH_SHORT);
-//
-//   bool get isUrl {
-//     if (isEmpty) {
-//       return false;
-//     }
-//     return startsWith('http://') || startsWith('https://');
-//   }
-// }
+extension ToastMessage on String {
+  void get showToast => Fluttertoast.showToast(msg: this, toastLength: Toast.LENGTH_SHORT);
+}
 
 extension Space on num {
   SizedBox get margin => SizedBox(height: toDouble(), width: toDouble());

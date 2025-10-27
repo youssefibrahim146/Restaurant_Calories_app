@@ -6,7 +6,7 @@
   "heda": " HEDA ",
   "profile": " Profile ",
   "profileNoSpace": "Profile",
-  "team": "team",
+  "team": "firm",
   "firstOnboardingTitle": "Meal Match",
   "firstOnboardingSubTitle": "Find Your Perfect Bite",
   "firstOnboardingBody": "Get meal suggestions tailored to your diet and preferences — no more second-guessing what to eat!",
@@ -177,5 +177,7 @@
   "me": "Me",
   "questionMark": "?",
   "notInGroupMessage": "You are not in this group",
-  "joinGroupButton": "Join this group"
+  "joinGroupButton": "Join this group",
+  "friendRequests": "Friend Requests",
+  "agreeToOurTermsAndConditions": "Please agree to our Terms and Conditions to continue."
 }

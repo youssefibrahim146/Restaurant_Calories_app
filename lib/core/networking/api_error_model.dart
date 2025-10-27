@@ -15,32 +15,28 @@ class ApiErrorModel {
   factory ApiErrorModel.fromJson(Map<String, dynamic> json, {int? statusCode}) {
     dynamic errorsMsg;
 
-    switch (json['data']) {
-      case Map _:
-        errorsMsg = Error.fromJson(json['data']);
-        break;
-      case List _:
-        final errors = json['data'] as List;
-        final List<Error> errorMessages = [];
-        for (var error in errors) {
-          errorMessages.add(Error.fromJson(error));
-        }
-        errorsMsg = errorMessages.isEmpty ? null : errorMessages.join(', ');
-        break;
-      case String _:
-        final errors = json['data'] as String;
-        errorsMsg = errors.isEmpty ? null : errors;
-        break;
-      default:
-        errorsMsg = null;
-        break;
+    if (json['data'] is Map<String, dynamic>) {
+      final error = Error.fromJson(json['data']);
+      errorsMsg = error.msg;
+    } else if (json['data'] is List) {
+      final errors = (json['data'] as List)
+          .map((e) => Error.fromJson(e as Map<String, dynamic>))
+          .toList();
+
+      errorsMsg = errors.map((e) => e.msg).whereType<String>().join(', ');
+    } else if (json['data'] is String) {
+      errorsMsg = json['data'];
+    } else {
+      errorsMsg = null;
     }
 
     return ApiErrorModel(
       statusCode: statusCode,
       status: json['status'] ?? 'Unknown Code',
-      message: json['message'] ?? 'Something went wrong..! Please try again.',
-      errors: errorsMsg,
+      message: errorsMsg?.isNotEmpty == true
+          ? errorsMsg
+          : json['message'] ?? 'Something went wrong..! Please try again.',
+      errors: json['data'],
     );
   }
 }

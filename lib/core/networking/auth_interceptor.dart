@@ -1,18 +1,23 @@
 import 'package:dio/dio.dart';
 import 'package:restaurant_calorie/core/helpers/shared_pref_helper.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
+import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
 
 import '../helpers/constants.dart';
 import '../routing/app_navigator.dart';
 
 class AuthInterceptor extends Interceptor {
+  final UserCubit _userCubit;
+
+  AuthInterceptor(this._userCubit);
+
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     final requiresAuth = options.extra["requiresAuth"] ?? false;
 
     if (requiresAuth) {
-      final token = await SharedPrefHelper.getString(SharedPrefKeys.token);
-      if (token != null && token.isNotEmpty) {
+      final token = await _userCubit.getUserToken();
+      if (token.isNotEmpty) {
         options.headers['Authorization'] = 'Bearer $token';
       }
     }
@@ -22,7 +27,7 @@ class AuthInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
     if (err.response?.statusCode == 401) {
-      await SharedPrefHelper.removeData(SharedPrefKeys.token);
+      await _userCubit.deleteUserToken();
 
       AppNavigator.navigatorKey.currentState?.pushNamedAndRemoveUntil(
         Routes.loginScreen,

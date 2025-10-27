@@ -21,6 +21,30 @@ class GroupsCubit extends Cubit<GroupsState> {
   void Function(dynamic)? _newGroupMessageHandler;
 
   void loadGroups() async {
+    // if (groups != null) {
+    //   emit(GroupsState.success(groups!));
+    //   _listenToGroupMessages();
+    //   return;
+    // }
+
+    emit(const GroupsState.loading());
+
+    final result = await _repo.getGroups();
+
+    result.when(
+      success: (response) async {
+        _userId ??= await _userCubit.getUserId();
+        // groups = response.groups;
+        emit(GroupsState.success(response.groups!));
+        // _listenToGroupMessages();
+      },
+      failure: (error) {
+        emit(GroupsState.error(error.message!));
+      },
+    );
+  }
+
+  void loadMyGroups() async {
     if (groups != null) {
       emit(GroupsState.success(groups!));
       _listenToGroupMessages();
@@ -29,7 +53,7 @@ class GroupsCubit extends Cubit<GroupsState> {
 
     emit(const GroupsState.loading());
 
-    final result = await _repo.getGroups();
+    final result = await _repo.getMyGroups();
 
     result.when(
       success: (response) async {

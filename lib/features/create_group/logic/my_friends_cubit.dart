@@ -33,4 +33,10 @@ class MyFriendsCubit extends Cubit<MyFriendsState> {
       failure: (error) => emit(MyFriendsState.error(error.message!)),
     );
   }
+
+  void addFriend(User user) async {
+    friends ?? [];
+    friends!.add(user);
+    emit(MyFriendsState.success(List.from(friends!)));
+  }
 }

@@ -18,14 +18,14 @@ class SignupBlocListener extends StatelessWidget {
           current is Loading || current is Loaded || current is Error,
       listener: (context, state) {
         state.whenOrNull(
-          loading: () {
+          loading: (_) {
             context.showLoadingDialog();
           },
-          loaded: () {
+          loaded: (_) {
             context.pop();
             context.pushNamed(Routes.loginScreen);
           },
-          error: (message) {
+          error: (message, _) {
             context.pop();
             context.showCustomDialog(
               title: AppStrings.authenticationError,

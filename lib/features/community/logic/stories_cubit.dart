@@ -27,7 +27,8 @@ class StoriesCubit extends Cubit<StoriesState> {
     result.when(
       success: (data) {
         if (data.userStories != null) {
-          combinedStories = List.from(data.userStories!);
+          final stories = data.userStories!.map((e) => e.stories.reversed);
+          combinedStories = List.from(stories);
         }
       },
       failure: (error) {
@@ -42,7 +43,11 @@ class StoriesCubit extends Cubit<StoriesState> {
       myStoriesResult.when(
         success: (data) {
           if (data.stories.isNotEmpty) {
-            final myUserStories = UserStories(id: 'me', fullName: AppStrings.me, stories: data.stories);
+            final myUserStories = UserStories(
+              id: 'me',
+              fullName: AppStrings.me,
+              stories: data.stories.reversed.toList(),
+            );
 
             combinedStories.insert(0, myUserStories);
           }

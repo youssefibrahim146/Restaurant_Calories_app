@@ -177,5 +177,7 @@
   "me": "أنا",
   "questionMark": "؟",
   "notInGroupMessage": "أنت لست في هذه المجموعة",
-  "joinGroupButton": "انضم إلى هذه المجموعة"
+  "joinGroupButton": "انضم إلى هذه المجموعة",
+  "friendRequests": "طلبات الصداقة",
+  "agreeToOurTermsAndConditions": "يرجى الموافقة على الشروط والأحكام الخاصة بنا للمتابعة."
 }

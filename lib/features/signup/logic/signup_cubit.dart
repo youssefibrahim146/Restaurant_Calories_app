@@ -16,8 +16,12 @@ class SignupCubit extends Cubit<SignupState> {
   TextEditingController passwordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
 
+  void toggleAgree(bool? value) {
+    emit(state.copyWith(agree: value ?? false));
+  }
+
   void _signup() async {
-    emit(const SignupState.loading());
+    emit(SignupState.loading(agree: state.agree));
     final response = await _signupRepo.signup(
       SignupRequestBody(
         fullName: _extractUsernameFromEmail(emailController.text),
@@ -28,9 +32,9 @@ class SignupCubit extends Cubit<SignupState> {
 
     response.when(
       success: (_) {
-        emit(SignupState.loaded());
+        emit(SignupState.loaded(agree: state.agree));
       },
-      failure: (error) => emit(SignupState.error(error.message!)),
+      failure: (error) => emit(SignupState.error(error.message!, agree: state.agree)),
     );
   }
 
@@ -38,8 +42,12 @@ class SignupCubit extends Cubit<SignupState> {
     return email.split('@')[0];
   }
 
-  void validateThenSignup() {
-    if (formKey.currentState!.validate()) {
+  void validateThenSignup(VoidCallback onAgreeNotSelected) {
+    if (!state.agree) {
+      onAgreeNotSelected();
+      return;
+    }
+    if (formKey.currentState!.validate() && state.agree) {
       _signup();
     }
   }

@@ -10,6 +10,8 @@ import 'core/routing/app_navigator.dart';
 import 'core/routing/app_router.dart';
 import 'core/routing/routes.dart';
 
+final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
+
 class RCApp extends StatelessWidget {
   final AppRouter appRouter;
 
@@ -31,8 +33,9 @@ class RCApp extends StatelessWidget {
     if (context.locale != mappedLocale) {
       context.setLocale(mappedLocale);
     }
-    
+
     return MaterialApp(
+      navigatorObservers: [routeObserver],
       navigatorKey: AppNavigator.navigatorKey,
       debugShowCheckedModeBanner: false,
       initialRoute: Routes.splashScreen,

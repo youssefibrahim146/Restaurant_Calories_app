@@ -20,8 +20,12 @@ class LoginCubit extends Cubit<LoginState> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
+  void toggleRememberMe(bool? value) {
+    emit(state.copyWith(rememberMe: value ?? false));
+  }
+
   void _login() async {
-    emit(const LoginState.loading());
+    emit(LoginState.loading(rememberMe: state.rememberMe));
     final response = await _loginRepo.login(
       LoginRequestBody(
         email: emailController.text.trim(),
@@ -32,13 +36,13 @@ class LoginCubit extends Cubit<LoginState> {
     response.when(
       success: (data) async {
         final token = data.data!.token;
-        _userCubit.saveUserToken(token);
+        _userCubit.saveUserToken(token, rememberMe: state.rememberMe);
 
         await _profileCubit.loadOrCreateProfile(emailController.text.trim());
 
-        emit(const LoginState.success());
+        emit(LoginState.success(rememberMe: state.rememberMe));
       },
-      failure: (error) => emit(LoginState.error(error.message!)),
+      failure: (error) => emit(LoginState.error(error.message!, rememberMe: state.rememberMe)),
     );
   }
 

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart' show CommonAppBar;
 import 'package:restaurant_calorie/core/widgets/friend_item.dart';
 import 'package:restaurant_calorie/core/widgets/friend_item_skeleton.dart';
 import 'package:restaurant_calorie/features/accept_friend_request/logic/accept_friend_cubit.dart';
 import 'package:restaurant_calorie/features/accept_friend_request/logic/accept_friend_state.dart';
+import 'package:restaurant_calorie/features/create_group/logic/my_friends_cubit.dart';
 
 class AcceptFriendRequestScreen extends StatefulWidget {
   const AcceptFriendRequestScreen({super.key});
@@ -15,7 +17,6 @@ class AcceptFriendRequestScreen extends StatefulWidget {
 }
 
 class _AcceptFriendRequestScreenState extends State<AcceptFriendRequestScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -25,9 +26,7 @@ class _AcceptFriendRequestScreenState extends State<AcceptFriendRequestScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(
-        title: 'Friend Request',
-      ),
+      appBar: CommonAppBar(title: AppStrings.friendRequests),
       body: BlocBuilder<AcceptFriendCubit, AcceptFriendState>(
         builder: (context, state) {
           return state.when(
@@ -46,8 +45,14 @@ class _AcceptFriendRequestScreenState extends State<AcceptFriendRequestScreen> {
                 itemBuilder: (context, index) => FriendItem(
                   friend: users[index],
                   onSelected: () {
-                    context.read<AcceptFriendCubit>().acceptFriendRequest(users[index].requestId!);
+                    context.read<AcceptFriendCubit>().acceptFriendRequest(
+                      users[index].requestId!,
+                      users[index].id,
+                    );
+                    context.read<MyFriendsCubit>().addFriend(users[index]);
                   },
+                  isSelected: users[index].sent,
+                  conversation: false,
                 ),
                 separatorBuilder: (context, index) => 2.margin,
               );

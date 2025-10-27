@@ -41,13 +41,15 @@ class AcceptFriendCubit extends Cubit<AcceptFriendState> {
     );
   }
 
-  void acceptFriendRequest(String requestId) async {
+  void acceptFriendRequest(String requestId, String userId) async {
     final result = await _repo.acceptFriendRequest(
       RespondToFriendRequestBody(requestId: requestId, status: 'ACCEPTED'),
     );
     result.when(
       success: (data) {
-        requests!.removeWhere((request) => request.id == requestId);
+        requests = requests!
+            .map((user) => user.id == userId ? user.copyWith(sent: true) : user)
+            .toList();
         emit(AcceptFriendState.success(requests!));
       },
       failure: (error) {},

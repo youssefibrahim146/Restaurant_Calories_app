@@ -9,6 +9,7 @@ import '../models/user.dart';
 class UserCubit extends Cubit<User?> {
   UserCubit() : super(null);
 
+  String? _sessionToken;
   double? currentLat;
   double? currentLng;
 
@@ -23,16 +24,21 @@ class UserCubit extends Cubit<User?> {
     currentLng = null;
   }
 
-  Future<void> saveUserToken(String token) async {
-    await SharedPrefHelper.setData(SharedPrefKeys.token, token);
+  Future<void> saveUserToken(String token, {bool rememberMe = false}) async {
+    _sessionToken = token;
+
+    if (rememberMe) {
+      await SharedPrefHelper.setData(SharedPrefKeys.token, token);
+    }
   }
 
   Future<String> getUserToken() async {
-    return await SharedPrefHelper.getString(SharedPrefKeys.token);
+    return _sessionToken ?? await SharedPrefHelper.getString(SharedPrefKeys.token);
   }
 
   Future<void> deleteUserToken() async {
     await SharedPrefHelper.removeData(SharedPrefKeys.token);
+    _sessionToken = null;
   }
 
   Future<void> initUserLocation() async {

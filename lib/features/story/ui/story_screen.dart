@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
-import 'package:restaurant_calorie/core/networking/api_constants.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/image_network.dart';
 import 'package:restaurant_calorie/features/community/data/models/stories_response.dart';
@@ -55,9 +54,13 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
     }
   }
 
-  void _pauseStory() => _controller.stop();
+  void _pauseStory() {
+    _controller.stop();
+  }
 
-  void _resumeStory() => _controller.forward();
+  void _resumeStory() {
+    _controller.forward(from: _controller.value);
+  }
 
   @override
   void dispose() {
@@ -71,9 +74,9 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
     return Scaffold(
       backgroundColor: Colors.black,
       body: GestureDetector(
-        onLongPress: _pauseStory,
-        onLongPressUp: _resumeStory,
-        onTapDown: (details) {
+        onLongPressStart: (_) => _pauseStory(),
+        onLongPressEnd: (_) => _resumeStory(),
+        onTapUp: (details) {
           final width = MediaQuery.of(context).size.width;
           final isRTL = Directionality.of(context) == TextDirection.rtl;
 
@@ -112,10 +115,10 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
               Center(
                 child: AbsorbPointer(
                   child: ImageNetwork(
-                    url: '${ApiConstants.socketUrl}${_currentStory.imageUrl}',
+                    url: _currentStory.imageUrl ?? '',
                     width: double.infinity,
                     height: double.infinity,
-                    fit: BoxFit.none,
+                    fit: BoxFit.fill,
                   ),
                 ),
               ),
@@ -149,27 +152,9 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                           widget.user.fullName,
                           style: TextStyles.font20SemiBold.copyWith(color: Colors.white),
                         ),
-                        Container(
-                          width: 30,
-                          height: 30,
-                          padding: EdgeInsetsDirectional.all(2),
-                          // decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                          // child: SvgPicture.asset(AppStrings.heart),
-                        ),
+                        Container(width: 30, height: 30, padding: EdgeInsetsDirectional.all(2)),
                       ],
                     ),
-                    // AnimatedBuilder(
-                    //   animation: _controller,
-                    //   builder: (context, child) {
-                    //     return LinearProgressIndicator(
-                    //       value: _controller.value,
-                    //       backgroundColor: const Color(0xFFAFB2AE),
-                    //       color: const Color(0xFFF6F6F5),
-                    //       minHeight: 8,
-                    //       borderRadius: BorderRadius.circular(10),
-                    //     );
-                    //   },
-                    // ),
                     16.margin,
                     Row(
                       children: List.generate(widget.user.stories.length, (index) {
@@ -184,7 +169,7 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                                     value: _controller.value,
                                     backgroundColor: const Color(0xFFAFB2AE),
                                     color: const Color(0xFFF6F6F5),
-                                    minHeight: 8,
+                                    minHeight: 4,
                                     borderRadius: BorderRadius.circular(4),
                                   );
                                 },
@@ -199,7 +184,7 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                                 value: 1.0,
                                 backgroundColor: const Color(0xFFAFB2AE),
                                 color: const Color(0xFFF6F6F5),
-                                minHeight: 8,
+                                minHeight: 4,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                             ),
@@ -212,7 +197,7 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                                 value: 0.0,
                                 backgroundColor: const Color(0xFFAFB2AE),
                                 color: const Color(0xFFF6F6F5),
-                                minHeight: 8,
+                                minHeight: 4,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                             ),

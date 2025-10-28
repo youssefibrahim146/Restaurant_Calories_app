@@ -288,4 +288,10 @@ class AppStrings {
   static String joinGroupButton = "joinGroupButton".tr();
   static String friendRequests = "friendRequests".tr();
   static String agreeToOurTermsAndConditions = "agreeToOurTermsAndConditions".tr();
+  static String noConversations = "noConversations".tr();
+  static String noFriends = "noFriends".tr();
+  static String cameraPermissionRequired = "cameraPermissionRequired".tr();
+  static String failedToTakePhoto = "failedToTakePhoto".tr();
+  static String noUsersFound = "noUsersFound".tr();
+  static String noFriendRequests = "noFriendRequests".tr();
 }

@@ -179,5 +179,12 @@
   "notInGroupMessage": "أنت لست في هذه المجموعة",
   "joinGroupButton": "انضم إلى هذه المجموعة",
   "friendRequests": "طلبات الصداقة",
-  "agreeToOurTermsAndConditions": "يرجى الموافقة على الشروط والأحكام الخاصة بنا للمتابعة."
+  "agreeToOurTermsAndConditions": "يرجى الموافقة على الشروط والأحكام الخاصة بنا للمتابعة.",
+  "noConversations": "ما عندك أي محادثات حالياً، ابدأ الدردشة مع أصدقائك!",
+  "noFriends": "ما أضفت أي أصدقاء بعد، ابحث عن أشخاص للتواصل معهم!",
+  "cameraPermissionRequired": "مطلوب إذن الكاميرا لإضافة قصة",
+  "failedToTakePhoto": "فشل في التقاط الصورة",
+  "noUsersFound": "لم يتم العثور على مستخدمين",
+  "noFriendRequests": "لا توجد طلبات صداقة"
+
 }

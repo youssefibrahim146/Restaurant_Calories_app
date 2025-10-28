@@ -179,5 +179,11 @@
   "notInGroupMessage": "You are not in this group",
   "joinGroupButton": "Join this group",
   "friendRequests": "Friend Requests",
-  "agreeToOurTermsAndConditions": "Please agree to our Terms and Conditions to continue."
+  "agreeToOurTermsAndConditions": "Please agree to our Terms and Conditions to continue.",
+  "noConversations": "You don’t have any conversations yet. Start chatting with a friend!",
+  "noFriends": "You haven’t added any friends yet. Find people to connect with!",
+  "cameraPermissionRequired": "Camera permission is required to add a story",
+  "failedToTakePhoto": "Failed to take photo",
+  "noUsersFound": "No users found",
+  "noFriendRequests": "No friend requests"
 }

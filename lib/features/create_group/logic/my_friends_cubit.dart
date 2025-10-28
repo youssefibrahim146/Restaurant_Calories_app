@@ -34,6 +34,21 @@ class MyFriendsCubit extends Cubit<MyFriendsState> {
     );
   }
 
+  Future<void> refreshMyFriends() async {
+    emit(const MyFriendsState.loading());
+    final response = await _repo.getFriends();
+    response.when(
+      success: (data) async {
+        final userId = await _userCubit.getUserId();
+        friends = data.friendRequests!
+            .map((friendRequest) => friendRequest.getOtherUser(userId!))
+            .toList();
+        emit(MyFriendsState.success(friends!));
+      },
+      failure: (error) => emit(MyFriendsState.error(error.message!)),
+    );
+  }
+
   void addFriend(User user) async {
     friends ?? [];
     friends!.add(user);

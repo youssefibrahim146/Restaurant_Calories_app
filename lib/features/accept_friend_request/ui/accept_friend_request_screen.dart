@@ -39,6 +39,9 @@ class _AcceptFriendRequestScreenState extends State<AcceptFriendRequestScreen> {
               separatorBuilder: (context, index) => 2.margin,
             ),
             success: (users) {
+              if (users.isEmpty) {
+                return Center(child: Text(AppStrings.noFriendRequests));
+              }
               return ListView.separated(
                 padding: const EdgeInsetsDirectional.all(16),
                 itemCount: users.length,

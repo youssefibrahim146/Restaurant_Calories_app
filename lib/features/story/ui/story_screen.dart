@@ -118,7 +118,7 @@ class _StoryScreenState extends State<StoryScreen> with SingleTickerProviderStat
                     url: _currentStory.imageUrl ?? '',
                     width: double.infinity,
                     height: double.infinity,
-                    fit: BoxFit.fill,
+                    fit: BoxFit.cover,
                   ),
                 ),
               ),

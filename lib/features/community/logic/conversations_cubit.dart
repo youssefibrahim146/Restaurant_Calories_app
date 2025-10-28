@@ -58,6 +58,31 @@ class ConversationsCubit extends Cubit<ConversationsState> {
     );
   }
 
+  Future<void> refreshConversations() async {
+    emit(const ConversationsState.loading());
+
+    final result = await _repo.getConversations();
+
+    result.when(
+      success: (response) async {
+        _userId ??= await _userCubit.getUserId();
+
+        final loadedConversations = response.conversations!.map((conversation) {
+          final otherMember = conversation.members.firstWhere((member) => member.userId != _userId);
+          return conversation.copyWith(name: otherMember.user!.fullName);
+        }).toList();
+
+        conversations = loadedConversations;
+        emit(ConversationsState.loaded(List.from(conversations!)));
+
+        _listenToMessages();
+      },
+      failure: (error) {
+        emit(ConversationsState.error(error.message!));
+      },
+    );
+  }
+
   void getConversationOrCreateIt(String userId, String name) async {
     emit(const ConversationsState.conversationLoading());
     final result = await _repo.getConversationByUsers(userId);

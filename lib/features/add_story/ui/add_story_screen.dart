@@ -4,6 +4,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
@@ -24,6 +25,8 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
   CameraController? _cameraController;
   List<CameraDescription>? cameras;
   final TextEditingController _contentController = TextEditingController();
+  bool _isPermissionDenied = false;
+  bool _isInitializing = true;
 
   @override
   void initState() {
@@ -32,11 +35,54 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
   }
 
   Future<void> _initCamera() async {
-    cameras = await availableCameras();
-    if (cameras!.isNotEmpty) {
-      _cameraController = CameraController(cameras![0], ResolutionPreset.high);
-      await _cameraController!.initialize();
-      if (mounted) setState(() {});
+    setState(() {
+      _isInitializing = true;
+      _isPermissionDenied = false;
+    });
+
+    // Request camera permission
+    final status = await Permission.camera.request();
+
+    if (status.isGranted) {
+      try {
+        cameras = await availableCameras();
+        if (cameras != null && cameras!.isNotEmpty) {
+          _cameraController = CameraController(cameras![0], ResolutionPreset.high);
+          await _cameraController!.initialize();
+          if (mounted) {
+            setState(() {
+              _isInitializing = false;
+            });
+          }
+        } else {
+          if (mounted) {
+            setState(() {
+              _isInitializing = false;
+              _isPermissionDenied = true;
+            });
+            context.pop();
+          }
+        }
+      } catch (e) {
+        if (mounted) {
+          setState(() {
+            _isInitializing = false;
+            _isPermissionDenied = true;
+          });
+          context.pop();
+        }
+      }
+    } else if (status.isDenied || status.isPermanentlyDenied) {
+      // Permission denied - pop the screen immediately
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppStrings.cameraPermissionRequired),
+            duration: Duration(seconds: 2),
+          ),
+        );
+        context.pop();
+      }
     }
   }
 
@@ -50,8 +96,14 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
 
   Future<void> _takePhoto(BuildContext context) async {
     if (_cameraController != null && _cameraController!.value.isInitialized) {
-      final picture = await _cameraController!.takePicture();
-      context.read<AddStoryCubit>().setImage(File(picture.path));
+      try {
+        final picture = await _cameraController!.takePicture();
+        context.read<AddStoryCubit>().setImage(File(picture.path));
+      } catch (e) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(AppStrings.failedToTakePhoto)));
+      }
     }
   }
 
@@ -110,10 +162,10 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
               Positioned.fill(
                 child: selectedImage != null
                     ? Image.file(selectedImage!, fit: BoxFit.cover)
+                    : _isInitializing
+                    ? const Center(child: CircularProgressIndicator(color: ColorsManager.primary))
                     : (_cameraController != null && _cameraController!.value.isInitialized)
-                    ? Center(
-                      child: CameraPreview(_cameraController!),
-                    )
+                    ? Center(child: CameraPreview(_cameraController!))
                     : const Center(child: CircularProgressIndicator(color: ColorsManager.primary)),
               ),
 
@@ -152,7 +204,7 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
                           style: const TextStyle(color: Colors.white),
                           decoration: InputDecoration(
                             hintText: AppStrings.addADescription,
-                            hintStyle: TextStyle(color: Colors.white70),
+                            hintStyle: const TextStyle(color: Colors.white70),
                             filled: true,
                             fillColor: Colors.black45,
                             border: OutlineInputBorder(

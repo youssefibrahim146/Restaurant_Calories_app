@@ -50,24 +50,24 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListView(
       padding: EdgeInsetsDirectional.fromSTEB(16, 16, 16, 90),
       children: [
-        Row(
-          children: [
-            SvgPicture.asset(AppAssets.mapPin, width: 18, height: 18, matchTextDirection: true,),
-            6.margin,
-            Text(
-              AppStrings.locationDetails,
-              style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
-            ),
-            2.margin,
-            Icon(Icons.keyboard_arrow_down_sharp, color: const Color(0xFF6D6F6B)),
-            // const Spacer(),
-            // IconButton(
-            //   onPressed: () => context.pushNamed(Routes.notificationsScreen),
-            //   icon: Icon(Icons.notifications_none, size: 24, color: const Color(0xFF6D6F6B)),
-            // ),
-          ],
-        ),
-        4.margin,
+        // Row(
+        //   children: [
+        //     SvgPicture.asset(AppAssets.mapPin, width: 18, height: 18, matchTextDirection: true,),
+        //     6.margin,
+        //     Text(
+        //       AppStrings.locationDetails,
+        //       style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
+        //     ),
+        //     2.margin,
+        //     Icon(Icons.keyboard_arrow_down_sharp, color: const Color(0xFF6D6F6B)),
+        //     // const Spacer(),
+        //     // IconButton(
+        //     //   onPressed: () => context.pushNamed(Routes.notificationsScreen),
+        //     //   icon: Icon(Icons.notifications_none, size: 24, color: const Color(0xFF6D6F6B)),
+        //     // ),
+        //   ],
+        // ),
+        // 4.margin,
         Row(
           children: [
             Container(

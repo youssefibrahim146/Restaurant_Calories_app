@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
 
@@ -69,9 +70,9 @@ class OfferCard extends StatelessWidget {
               8.margin,
               AppButton(
                 buttonText: AppStrings.seeNow,
-                onPressed: () {},
+                onPressed: () => context.pushNamed(Routes.restaurantDetailsScreen, arguments: ad.restaurant),
                 textStyle: TextStyles.font14Medium.copyWith(color: Colors.white),
-                icon: SvgPicture.asset(AppAssets.arrowRight, matchTextDirection: true,),
+                icon: SvgPicture.asset(AppAssets.arrowRight, matchTextDirection: true),
               ),
             ],
           ),

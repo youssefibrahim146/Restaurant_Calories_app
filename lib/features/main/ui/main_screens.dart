@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:restaurant_calorie/core/di/dependency_injection.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/features/accept_friend_request/logic/accept_friend_cubit.dart';
+import 'package:restaurant_calorie/features/accept_friend_request/ui/accept_friend_request_screen.dart';
+import 'package:restaurant_calorie/features/create_group/logic/my_friends_cubit.dart';
 import 'package:restaurant_calorie/features/main/ui/widgets/bottom_navigation.dart';
 
 import '../../../core/routing/routes.dart';
@@ -31,17 +35,30 @@ class MainScreens extends StatelessWidget {
                       ? AppStrings.community
                       : AppStrings.profileNoSpace,
                   actionIcon: currentIndex == 1 || currentIndex == 2
-                      ? SvgPicture.asset(AppAssets.repeatCircle, matchTextDirection: true,)
+                      ? SvgPicture.asset(AppAssets.repeatCircle, matchTextDirection: true)
                       : currentIndex == 3
-                      ? SvgPicture.asset(
-                          AppAssets.communitySelectedIcon,
-                          colorFilter: ColorFilter.mode(const Color(0xFF285328), BlendMode.srcIn),
-                     matchTextDirection: true,
+                      ? GestureDetector(
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => MultiBlocProvider(
+                                providers: [
+                                  BlocProvider(create: (context) => getIt<AcceptFriendCubit>()),
+                                  BlocProvider.value(value: context.read<MyFriendsCubit>()),
+                                ],
+                                child: AcceptFriendRequestScreen(),
+                              ),
+                            ),
+                          ),
+                          child: SvgPicture.asset(
+                            AppAssets.communitySelectedIcon,
+                            colorFilter: ColorFilter.mode(const Color(0xFF285328), BlendMode.srcIn),
+                            matchTextDirection: true,
+                          ),
                         )
                       : currentIndex == 4
                       ? GestureDetector(
                           onTap: () => context.pushNamed(Routes.editProfileScreen),
-                          child: SvgPicture.asset(AppAssets.edit, matchTextDirection: true,),
+                          child: SvgPicture.asset(AppAssets.edit, matchTextDirection: true),
                         )
                       : null,
                 )
@@ -52,7 +69,10 @@ class MainScreens extends StatelessWidget {
                 Positioned.fill(child: screens[currentIndex]),
                 Align(
                   alignment: AlignmentGeometry.bottomCenter,
-                  child: Padding(padding: EdgeInsetsDirectional.all(16), child: const BottomNavigation()),
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.all(16),
+                    child: const BottomNavigation(),
+                  ),
                 ),
               ],
             ),

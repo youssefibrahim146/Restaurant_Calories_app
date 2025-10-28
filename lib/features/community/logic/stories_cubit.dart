@@ -60,6 +60,47 @@ class StoriesCubit extends Cubit<StoriesState> {
     emit(StoriesState.success(stories!));
   }
 
+  Future<void> refreshStories() async {
+    emit(StoriesState.loading());
+
+    final result = await _repo.getStories();
+    List<UserStories> combinedStories = [];
+    result.when(
+      success: (data) {
+        if (data.userStories != null) {
+          final stories = data.userStories!.map((e) => e.stories.reversed);
+          combinedStories = List.from(stories);
+        }
+      },
+      failure: (error) {
+        emit(StoriesState.error(error.message!));
+        return;
+      },
+    );
+
+    final userId = await _userCubit.getUserId();
+    if (userId != null) {
+      final myStoriesResult = await _repo.getStoriesByUser(userId);
+      myStoriesResult.when(
+        success: (data) {
+          if (data.stories.isNotEmpty) {
+            final myUserStories = UserStories(
+              id: 'me',
+              fullName: AppStrings.me,
+              stories: data.stories.reversed.toList(),
+            );
+
+            combinedStories.insert(0, myUserStories);
+          }
+        },
+        failure: (_) {},
+      );
+    }
+
+    stories = combinedStories;
+    emit(StoriesState.success(stories!));
+  }
+
   void addMyStory(Story newStory) {
     if (stories == null) {
       stories = [

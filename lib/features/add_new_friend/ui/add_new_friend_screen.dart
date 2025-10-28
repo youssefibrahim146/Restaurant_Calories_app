@@ -93,9 +93,9 @@ class _AddNewFriendScreenState extends State<AddNewFriendScreen> {
                     return name.contains(searchQuery);
                   }).toList();
 
-                  // if (filteredUsers.isEmpty) {
-                  //   return const Center(child: Text('No users found'));
-                  // }
+                  if (filteredUsers.isEmpty) {
+                    return Center(child: Text(AppStrings.noUsersFound));
+                  }
 
                   return ListView.separated(
                     itemCount: filteredUsers.length,

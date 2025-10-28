@@ -64,6 +64,7 @@ class MainScreens extends StatelessWidget {
                 )
               : null,
           body: SafeArea(
+            bottom: false,
             child: Stack(
               children: [
                 Positioned.fill(child: screens[currentIndex]),

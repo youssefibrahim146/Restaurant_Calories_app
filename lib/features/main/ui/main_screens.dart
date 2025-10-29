@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:restaurant_calorie/core/di/dependency_injection.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/features/accept_friend_request/logic/accept_friend_cubit.dart';
 import 'package:restaurant_calorie/features/accept_friend_request/ui/accept_friend_request_screen.dart';
 import 'package:restaurant_calorie/features/create_group/logic/my_friends_cubit.dart';
@@ -35,7 +36,11 @@ class MainScreens extends StatelessWidget {
                       ? AppStrings.community
                       : AppStrings.profileNoSpace,
                   actionIcon: currentIndex == 1 || currentIndex == 2
-                      ? SvgPicture.asset(AppAssets.repeatCircle, matchTextDirection: true)
+                      ? SvgPicture.asset(
+                          AppAssets.repeatCircle,
+                          colorFilter: ColorFilter.mode(ColorsManager.primary, BlendMode.srcIn),
+                          matchTextDirection: true,
+                        )
                       : currentIndex == 3
                       ? GestureDetector(
                           onTap: () => Navigator.of(context).push(

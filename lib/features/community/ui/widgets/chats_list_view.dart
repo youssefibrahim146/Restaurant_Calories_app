@@ -18,6 +18,7 @@ class ChatsListView extends StatelessWidget {
   final ChatType type;
   final List<Conversation> conversations;
   final VoidCallback? onAddPressed;
+  final String emptyText;
 
   const ChatsListView({
     super.key,
@@ -25,19 +26,23 @@ class ChatsListView extends StatelessWidget {
     required this.type,
     this.onAddPressed,
     required this.conversations,
+    required this.emptyText,
   });
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        ListView.separated(
-          itemCount: conversations.length,
-          itemBuilder: (context, index) {
-            return ChatItem(conversation: conversations[index], type: type);
-          },
-          separatorBuilder: (context, index) => 4.margin,
-        ),
+        conversations.isEmpty
+            ? _buildEmptyScrollable(
+                child: Center(child: Text(emptyText, textAlign: TextAlign.center)),
+              )
+            : ListView.separated(
+                itemCount: conversations.length,
+                itemBuilder: (context, index) =>
+                    ChatItem(conversation: conversations[index], type: type),
+                separatorBuilder: (context, index) => 4.margin,
+              ),
         if (tabType != TabType.all)
           PositionedDirectional(
             bottom: 40,
@@ -52,6 +57,20 @@ class ChatsListView extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+
+  Widget _buildEmptyScrollable({Widget? child}) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: child ?? SizedBox.shrink(),
+          ),
+        );
+      },
     );
   }
 }

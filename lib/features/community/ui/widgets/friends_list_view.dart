@@ -10,25 +10,31 @@ class FriendsListView extends StatelessWidget {
   final TabType tabType;
   final List<User> friends;
   final VoidCallback? onAddPressed;
+  final String emptyText;
 
   const FriendsListView({
     super.key,
     required this.tabType,
     required this.friends,
     this.onAddPressed,
+    required this.emptyText,
   });
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        ListView.separated(
-          itemCount: friends.length,
-          itemBuilder: (context, index) {
-            return FriendItem(friend: friends[index], isFriend: true);
-          },
-          separatorBuilder: (context, index) => 4.margin,
-        ),
+        friends.isEmpty
+            ? _buildEmptyScrollable(
+                child: Center(child: Text(emptyText, textAlign: TextAlign.center)),
+              )
+            : ListView.separated(
+                itemCount: friends.length,
+                itemBuilder: (context, index) {
+                  return FriendItem(friend: friends[index], isFriend: true);
+                },
+                separatorBuilder: (context, index) => 4.margin,
+              ),
         if (tabType != TabType.all)
           Positioned(
             bottom: 40,
@@ -43,6 +49,20 @@ class FriendsListView extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+
+  Widget _buildEmptyScrollable({Widget? child}) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: child ?? SizedBox.shrink(),
+          ),
+        );
+      },
     );
   }
 }

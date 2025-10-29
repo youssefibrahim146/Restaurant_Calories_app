@@ -304,10 +304,7 @@ class _CommunityScreenState extends State<CommunityScreen>
     with SingleTickerProviderStateMixin, RouteAware {
   late TabController _tabController;
 
-  final List<Tab> tabs = [
-    Tab(text: AppStrings.all),
-    Tab(text: AppStrings.friends),
-  ];
+  final List<Tab> tabs = [Tab(text: AppStrings.all), Tab(text: AppStrings.friends)];
 
   @override
   void initState() {
@@ -437,7 +434,6 @@ class _CommunityScreenState extends State<CommunityScreen>
                 controller: _tabController,
                 physics: AlwaysScrollableScrollPhysics(),
                 children: [
-                  // All Conversations Tab
                   RefreshIndicator(
                     color: ColorsManager.primary,
                     onRefresh: _refreshConversations,
@@ -452,15 +448,11 @@ class _CommunityScreenState extends State<CommunityScreen>
                             itemCount: 5,
                           ),
                           loaded: (conversations) {
-                            if (conversations.isEmpty) {
-                              return _buildEmptyScrollable(
-                                child: Center(child: Text(AppStrings.noConversations)),
-                              );
-                            }
                             return ChatsListView(
                               tabType: TabType.friends,
                               conversations: conversations,
                               type: ChatType.conversation,
+                              emptyText: AppStrings.noConversations,
                               onAddPressed: () {
                                 Navigator.of(context).push(
                                   MaterialPageRoute(
@@ -476,9 +468,8 @@ class _CommunityScreenState extends State<CommunityScreen>
                               },
                             );
                           },
-                          error: (message) => _buildEmptyScrollable(
-                            child: Center(child: Text('Error: $message')),
-                          ),
+                          error: (message) =>
+                              _buildEmptyScrollable(child: Center(child: Text('Error: $message'))),
                           orElse: () => _buildEmptyScrollable(),
                         );
                       },
@@ -499,12 +490,8 @@ class _CommunityScreenState extends State<CommunityScreen>
                             itemCount: 5,
                           ),
                           success: (friends) {
-                            if (friends.isEmpty) {
-                              return _buildEmptyScrollable(
-                                child: Center(child: Text(AppStrings.noFriends)),
-                              );
-                            }
                             return FriendsListView(
+                              emptyText: AppStrings.noFriends,
                               tabType: TabType.friends,
                               friends: friends,
                               onAddPressed: () {
@@ -522,9 +509,8 @@ class _CommunityScreenState extends State<CommunityScreen>
                               },
                             );
                           },
-                          error: (message) => _buildEmptyScrollable(
-                            child: Center(child: Text('Error: $message')),
-                          ),
+                          error: (message) =>
+                              _buildEmptyScrollable(child: Center(child: Text('Error: $message'))),
                         );
                       },
                     ),

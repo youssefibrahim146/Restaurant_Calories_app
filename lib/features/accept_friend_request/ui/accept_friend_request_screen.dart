@@ -40,7 +40,9 @@ class _AcceptFriendRequestScreenState extends State<AcceptFriendRequestScreen> {
             ),
             success: (users) {
               if (users.isEmpty) {
-                return Center(child: Text(AppStrings.noFriendRequests));
+                return Center(
+                  child: Text(AppStrings.noFriendRequests, textAlign: TextAlign.center),
+                );
               }
               return ListView.separated(
                 padding: const EdgeInsetsDirectional.all(16),

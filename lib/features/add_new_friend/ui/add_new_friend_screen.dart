@@ -94,7 +94,7 @@ class _AddNewFriendScreenState extends State<AddNewFriendScreen> {
                   }).toList();
 
                   if (filteredUsers.isEmpty) {
-                    return Center(child: Text(AppStrings.noUsersFound));
+                    return Center(child: Text(AppStrings.noUsersFound, textAlign: TextAlign.center,));
                   }
 
                   return ListView.separated(

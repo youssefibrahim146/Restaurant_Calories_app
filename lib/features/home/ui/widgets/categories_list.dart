@@ -11,16 +11,14 @@ class CategoriesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 110,
+      height: 100,
       child: ListView.separated(
         itemCount: categories.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
           return GestureDetector(
-            onTap: () => context.pushNamed(
-              Routes.restaurantsScreen,
-              arguments: categories[index].type,
-            ),
+            onTap: () =>
+                context.pushNamed(Routes.restaurantsScreen, arguments: categories[index].type),
             child: Container(
               padding: EdgeInsetsDirectional.symmetric(vertical: 4, horizontal: 8),
               width: 80,
@@ -45,9 +43,9 @@ class CategoriesList extends StatelessWidget {
                   Text(
                     categories[index].name,
                     textAlign: TextAlign.center,
-                    style: TextStyles.font12Medium.copyWith(
-                      color: const Color(0xFF4E504D),
-                    ),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                    style: TextStyles.font12Medium.copyWith(color: const Color(0xFF4E504D)),
                   ),
                 ],
               ),

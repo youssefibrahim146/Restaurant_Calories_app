@@ -22,10 +22,11 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsetsDirectional.fromSTEB(16, 16, 16, 90),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 90),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          /// --- Header (Profile Info) ---
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -33,9 +34,9 @@ class ProfileScreen extends StatelessWidget {
                 child: Container(
                   width: 60,
                   height: 60,
-                  padding: EdgeInsetsDirectional.all(2),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFCAE9C9),
+                  padding: const EdgeInsets.all(2),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFCAE9C9),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -70,10 +71,7 @@ class ProfileScreen extends StatelessWidget {
                           if (profile.data!.address != null)
                             Row(
                               children: [
-                                SvgPicture.asset(
-                                  AppAssets.location,
-                                  matchTextDirection: true,
-                                ),
+                                SvgPicture.asset(AppAssets.location),
                                 4.margin,
                                 Expanded(
                                   child: Text(
@@ -95,75 +93,28 @@ class ProfileScreen extends StatelessWidget {
               ),
             ],
           ),
-          4.margin,
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 30),
+
+          16.margin,
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 30),
             child: Divider(
-              color: const Color(0xFF2E7D32),
+              color: Color(0xFF2E7D32),
               thickness: 0.6,
               height: 16,
             ),
           ),
+
+          /// --- Orders Section ---
           24.margin,
           Text(
             AppStrings.ordersDetails,
-            style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF2E7D32)),
+            style: TextStyles.font18SemiBold.copyWith(
+              color: const Color(0xFF2E7D32),
+            ),
           ),
           8.margin,
           Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: 8,
-                vertical: 12,
-              ),
-              child: Column(
-                children: ordersDetails
-                    .map(
-                      (item) => ProfileItemWidget(
-                        icon: item.icon,
-                        title: item.title,
-                        type: item.type,
-                        onTap: item.route != null
-                            ? () => context.pushNamed(item.route!)
-                            : null,
-                      ),
-                    )
-                    .toList(),
-              ),
-            ),
-          ),
-          // 16.margin,
-          // Text(
-          //   AppStrings.setting,
-          //   style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF252725)),
-          // ),
-          // 8.margin,
-          // Container(
-          //   padding: EdgeInsetsDirectional.symmetric(vertical: 12, horizontal: 8),
-          //   width: double.infinity,
-          //   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
-          //   child: Column(
-          //     children: settings
-          //         .map(
-          //           (item) =>
-          //               ProfileItemWidget(icon: item.icon, title: item.title, type: item.type),
-          //         )
-          //         .toList(),
-          //   ),
-          // ),
-          16.margin,
-          Text(
-            AppStrings.setting,
-            style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF2E7D32)),
-          ),
-          8.margin,
-          Container(
-            padding: EdgeInsetsDirectional.symmetric(
+            padding: const EdgeInsetsDirectional.symmetric(
               vertical: 12,
               horizontal: 8,
             ),
@@ -172,7 +123,50 @@ class ProfileScreen extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
             ),
+            child: Column(
+              children: [
+                for (int i = 0; i < ordersDetails.length; i++) ...[
+                  ProfileItemWidget(
+                    icon: ordersDetails[i].icon,
+                    title: ordersDetails[i].title,
+                    type: ordersDetails[i].type,
+                    onTap: ordersDetails[i].route != null
+                        ? () => context.pushNamed(ordersDetails[i].route!)
+                        : null,
+                  ),
+                  4.margin,
+                  if (i != ordersDetails.length - 1)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20),
 
+                      child: Divider(
+                        color: Color(0xFF2E7D32),
+                        thickness: 0.6,
+                        height: 16,
+                      ),
+                    ),
+                ],
+              ],
+            ),
+          ),
+
+          /// --- Settings Section ---
+          16.margin,
+          Text(
+            AppStrings.setting,
+            style: TextStyles.font18SemiBold.copyWith(color: Color(0xFF2E7D32)),
+          ),
+          8.margin,
+          Container(
+            padding: const EdgeInsetsDirectional.symmetric(
+              vertical: 12,
+              horizontal: 8,
+            ),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: Column(
               children: [
                 for (int i = 0; i < userActions.length; i++) ...[
@@ -222,12 +216,11 @@ class ProfileScreen extends StatelessWidget {
                           }
                         : null,
                   ),
-
                   if (i != userActions.length - 1)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20),
                       child: Divider(
-                        color: const Color(0xFF2E7D32),
+                        color: Color(0xFF2E7D32),
                         thickness: 0.6,
                         height: 16,
                       ),
@@ -238,13 +231,13 @@ class ProfileScreen extends StatelessWidget {
           ),
 
           const LogoutBlocListener(),
-
           const DeleteUserBlocListener(),
         ],
       ),
     );
   }
 
+  /// --- Profile shimmer while loading ---
   Widget _buildProfileShimmer() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -275,7 +268,6 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-
         Row(
           children: [
             Container(width: 16, height: 16, color: Colors.grey.shade300),

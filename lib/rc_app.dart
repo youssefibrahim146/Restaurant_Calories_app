@@ -28,7 +28,10 @@ class RCApp extends StatelessWidget {
 
     final deviceLocale = PlatformDispatcher.instance.locale;
 
-    final mappedLocale = _getSupportedLocale(deviceLocale, context.supportedLocales);
+    final mappedLocale = _getSupportedLocale(
+      deviceLocale,
+      context.supportedLocales,
+    );
 
     if (context.locale != mappedLocale) {
       context.setLocale(mappedLocale);
@@ -38,7 +41,7 @@ class RCApp extends StatelessWidget {
       navigatorObservers: [routeObserver],
       navigatorKey: AppNavigator.navigatorKey,
       debugShowCheckedModeBanner: false,
-      initialRoute: Routes.splashScreen,
+      initialRoute: Routes.profileScreen,
       onGenerateRoute: appRouter.generateRoute,
       locale: context.locale,
       supportedLocales: context.supportedLocales,
@@ -57,7 +60,10 @@ class RCApp extends StatelessWidget {
     );
   }
 
-  Locale _getSupportedLocale(Locale deviceLocale, List<Locale> supportedLocales) {
+  Locale _getSupportedLocale(
+    Locale deviceLocale,
+    List<Locale> supportedLocales,
+  ) {
     for (final locale in supportedLocales) {
       if (locale == deviceLocale) return locale;
     }

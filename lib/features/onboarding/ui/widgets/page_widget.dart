@@ -65,7 +65,12 @@ class PageWidget extends StatelessWidget {
                     if (isFirst) {
                       return Center(
                         child: ElevatedButton(
-                          onPressed: onForwardPressed,
+                          onPressed: () {
+                            context
+                                .read<OnboardingCubit>()
+                                .navigateToNextPage();
+                            onForwardPressed();
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.white,
                             foregroundColor: const Color(0xFF2E7D32),
@@ -77,19 +82,11 @@ class PageWidget extends StatelessWidget {
                               borderRadius: BorderRadius.circular(30),
                             ),
                           ),
-                          child: InkWell(
-                            onTap: () {
-                              context
-                                  .read<OnboardingCubit>()
-                                  .navigateToNextPage();
-                              onForwardPressed();
-                            },
-                            child: Text(
-                              "Next",
-                              style: TextStyles.font16Medium.copyWith(
-                                color: const Color(0xFF2E7D32),
-                                fontWeight: FontWeight.w600,
-                              ),
+                          child: Text(
+                            "Next",
+                            style: TextStyles.font16Medium.copyWith(
+                              color: const Color(0xFF2E7D32),
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
@@ -106,7 +103,12 @@ class PageWidget extends StatelessWidget {
                               opacity: showBack ? 1 : 0,
                               duration: const Duration(milliseconds: 300),
                               child: OutlinedButton(
-                                onPressed: showBack ? onPreviousPressed : null,
+                                onPressed: () {
+                                  context
+                                      .read<OnboardingCubit>()
+                                      .navigateToPreviousPage();
+                                  onForwardPressed();
+                                },
                                 style: OutlinedButton.styleFrom(
                                   side: const BorderSide(color: Colors.white),
                                   foregroundColor: const Color(0xFF2E7D32),
@@ -118,19 +120,11 @@ class PageWidget extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(30),
                                   ),
                                 ),
-                                child: InkWell(
-                                  onTap: () {
-                                    context
-                                        .read<OnboardingCubit>()
-                                        .navigateToPreviousPage();
-                                    onForwardPressed();
-                                  },
-                                  child: Text(
-                                    "Back",
-                                    style: TextStyles.font16Medium.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                child: Text(
+                                  "Back",
+                                  style: TextStyles.font16Medium.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
                               ),

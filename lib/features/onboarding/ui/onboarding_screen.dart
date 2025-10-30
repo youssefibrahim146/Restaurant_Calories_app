@@ -62,7 +62,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _onboardingComplete() {
     hasLaunchedBefore = true;
     SharedPrefHelper.setData(SharedPrefKeys.hasLaunchedBefore, true);
-    context.pushReplacementNamed(Routes.loginScreen);
+    context.pushNamed(Routes.loginScreen);
   }
 
   @override

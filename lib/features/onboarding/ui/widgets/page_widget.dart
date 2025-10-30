@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
-
 import '../../data/models/page_model.dart';
 import '../../logic/onboarding_cubit.dart';
 
@@ -22,116 +19,167 @@ class PageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsetsDirectional.all(16),
-      width: double.infinity,
-      height: double.infinity,
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(page.image),
+    return Stack(
+      children: [
+        Image.asset(
+          page.image,
+          width: double.infinity,
+          height: double.infinity,
           fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.black.withValues(alpha: 0.5),
-            BlendMode.darken,
-          ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Container(
-            width: MediaQuery.of(context).size.width * 0.65,
-            padding: EdgeInsetsDirectional.symmetric(vertical: 5, horizontal: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: const Color(0xCC4E504D),
+
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            decoration: const BoxDecoration(
+              color: Color(0xFF2E7D32),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(35)),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  page.subTitle,
-                  style: TextStyles.font20Medium.copyWith(color: Colors.white),
-                ),
-                8.margin,
-                Text(
                   page.title,
-                  style: TextStyles.font32Bold.copyWith(color: Colors.white),
+                  textAlign: TextAlign.center,
+                  style: TextStyles.font20SemiBold.copyWith(
+                    color: Colors.white,
+                    fontSize: 22,
+                  ),
                 ),
-                8.margin,
+                10.margin,
                 Text(
                   page.body,
-                  style: TextStyles.font14Medium.copyWith(color: Colors.white),
+                  textAlign: TextAlign.center,
+                  style: TextStyles.font14Medium.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                30.margin,
+
+                BlocBuilder<OnboardingCubit, int>(
+                  builder: (context, state) {
+                    final isFirst = state == 0;
+                    if (isFirst) {
+                      return Center(
+                        child: ElevatedButton(
+                          onPressed: onForwardPressed,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            foregroundColor: const Color(0xFF2E7D32),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 80,
+                              vertical: 16,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                          ),
+                          child: InkWell(
+                            onTap: () {
+                              context
+                                  .read<OnboardingCubit>()
+                                  .navigateToNextPage();
+                              onForwardPressed();
+                            },
+                            child: Text(
+                              "Next",
+                              style: TextStyles.font16Medium.copyWith(
+                                color: const Color(0xFF2E7D32),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        BlocBuilder<OnboardingCubit, int>(
+                          builder: (context, state) {
+                            final showBack = state != 0;
+                            return AnimatedOpacity(
+                              opacity: showBack ? 1 : 0,
+                              duration: const Duration(milliseconds: 300),
+                              child: OutlinedButton(
+                                onPressed: showBack ? onPreviousPressed : null,
+                                style: OutlinedButton.styleFrom(
+                                  side: const BorderSide(color: Colors.white),
+                                  foregroundColor: const Color(0xFF2E7D32),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 28,
+                                    vertical: 14,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(30),
+                                  ),
+                                ),
+                                child: InkWell(
+                                  onTap: () {
+                                    context
+                                        .read<OnboardingCubit>()
+                                        .navigateToPreviousPage();
+                                    onForwardPressed();
+                                  },
+                                  child: Text(
+                                    "Back",
+                                    style: TextStyles.font16Medium.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        BlocBuilder<OnboardingCubit, int>(
+                          builder: (context, state) {
+                            final isLast = state == 2;
+                            return ElevatedButton(
+                              onPressed: onForwardPressed,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.white,
+                                foregroundColor: const Color(0xFF2E7D32),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 28,
+                                  vertical: 14,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
+                              ),
+                              child: InkWell(
+                                onTap: () {
+                                  context
+                                      .read<OnboardingCubit>()
+                                      .navigateToNextPage();
+                                  onForwardPressed();
+                                },
+                                child: Text(
+                                  isLast ? "Get Started" : "Next",
+                                  style: TextStyles.font16Medium.copyWith(
+                                    color: const Color(0xFF2E7D32),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),
           ),
-          100.margin,
-          Row(
-            children: [
-              BlocBuilder<OnboardingCubit, int>(
-                builder: (context, state) {
-                  return AnimatedOpacity(
-                    opacity: state != 0 ? 1 : 0,
-                    duration: const Duration(milliseconds: 100),
-                    child: _buildIcon(AppAssets.backward, () {
-                      context.read<OnboardingCubit>().navigateToPreviousPage();
-                      onPreviousPressed();
-                    }),
-                  );
-                },
-              ),
-              Spacer(),
-              Container(
-                padding: EdgeInsetsDirectional.all(12),
-                width: MediaQuery.of(context).size.width * 0.65,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30),
-                  color: const Color(0xE54E504D),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Spacer(),
-                    BlocBuilder<OnboardingCubit, int>(
-                      builder: (context, state) {
-                        return Text(
-                          state == pages.length - 1
-                              ? AppStrings.getStarted
-                              : AppStrings.next,
-                          style: TextStyles.font20Medium.copyWith(
-                            color: Colors.white,
-                          ),
-                        );
-                      },
-                    ),
-                    Spacer(),
-                    _buildIcon(AppAssets.forward, () {
-                      context.read<OnboardingCubit>().navigateToNextPage();
-                      onForwardPressed();
-                    }),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildIcon(String icon, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsetsDirectional.all(8),
-        decoration: BoxDecoration(
-          color: Color(0xFFD0D2CF),
-          shape: BoxShape.circle,
         ),
-        child: SvgPicture.asset(icon, width: 20, height: 20, matchTextDirection: true,),
-      ),
+      ],
     );
   }
 }

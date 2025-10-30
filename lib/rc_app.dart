@@ -41,7 +41,7 @@ class RCApp extends StatelessWidget {
       navigatorObservers: [routeObserver],
       navigatorKey: AppNavigator.navigatorKey,
       debugShowCheckedModeBanner: false,
-      initialRoute: Routes.profileScreen,
+      initialRoute: Routes.editProfileScreen,
       onGenerateRoute: appRouter.generateRoute,
       locale: context.locale,
       supportedLocales: context.supportedLocales,

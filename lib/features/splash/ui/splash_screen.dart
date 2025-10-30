@@ -33,12 +33,22 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (hasLaunchedBefore) {
       if (isLoggedInUser) {
-        context.pushNamedAndRemoveUntil(Routes.mainScreens, predicate: (_) => false);
+        context.pushNamedAndRemoveUntil(
+          Routes.mainScreens,
+          predicate: (_) => false,
+        );
       } else {
-        context.pushNamedAndRemoveUntil(Routes.loginScreen, predicate: (_) => false);
+        //     context.pushNamedAndRemoveUntil(Routes.loginScreen, predicate: (_) => false);
+        context.pushNamedAndRemoveUntil(
+          Routes.onboardingScreen,
+          predicate: (_) => false,
+        );
       }
     } else {
-      context.pushNamedAndRemoveUntil(Routes.onboardingScreen, predicate: (_) => false);
+      context.pushNamedAndRemoveUntil(
+        Routes.onboardingScreen,
+        predicate: (_) => false,
+      );
     }
   }
 
@@ -69,7 +79,10 @@ class _SplashScreenState extends State<SplashScreen> {
               height: 120,
             ),
           ),
-          Padding(padding: const EdgeInsetsDirectional.only(bottom: 20), child: HedaWidget()),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(bottom: 20),
+            child: HedaWidget(),
+          ),
         ],
       ),
     );

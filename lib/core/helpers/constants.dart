@@ -313,6 +313,7 @@ class AppStrings {
   static String failedToTakePhoto = "failedToTakePhoto".tr();
   static String noUsersFound = "noUsersFound".tr();
   static String noFriendRequests = "noFriendRequests".tr();
+  static String back = "back".tr();
   static String lastMatchedMeal2 = "Last Matched Meal".tr();
   static String likedRestaurants3 = "Liked Restaurants".tr();
   static String accountOwnership = "Account Ownership".tr();

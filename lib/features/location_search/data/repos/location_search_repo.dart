@@ -14,7 +14,7 @@ class LocationSearchRepo {
     try {
       final response = await _apiService.searchPlaces(
         query,
-        MapboxApiConstants.apiKey,
+        MapboxApiConstants.kMapboxApiKey,
         null,
         null,
         null,

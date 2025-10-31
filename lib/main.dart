@@ -21,7 +21,7 @@ void main() async {
   await checkIsLaunchedBefore();
   await checkIsLoggedIn();
   Bloc.observer = AppBlocObserver();
-  MapboxOptions.setAccessToken(MapboxApiConstants.apiKey);
+  MapboxOptions.setAccessToken(MapboxApiConstants.kMapboxApiKey);
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('ar')],

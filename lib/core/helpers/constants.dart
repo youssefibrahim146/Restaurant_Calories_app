@@ -294,4 +294,5 @@ class AppStrings {
   static String failedToTakePhoto = "failedToTakePhoto".tr();
   static String noUsersFound = "noUsersFound".tr();
   static String noFriendRequests = "noFriendRequests".tr();
+  static String back = "back".tr();
 }

@@ -185,6 +185,7 @@
   "cameraPermissionRequired": "مطلوب إذن الكاميرا لإضافة قصة",
   "failedToTakePhoto": "فشل في التقاط الصورة",
   "noUsersFound": "لم يتم العثور على مستخدمين",
-  "noFriendRequests": "لا توجد طلبات صداقة"
+  "noFriendRequests": "لا توجد طلبات صداقة",
+  "back": "إلى الوراء"
 
 }

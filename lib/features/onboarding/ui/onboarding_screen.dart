@@ -29,9 +29,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: PageView.builder(
-        onPageChanged: (index) =>
-            context.read<OnboardingCubit>().navigateToPage(index),
+        onPageChanged: (index) => context.read<OnboardingCubit>().navigateToPage(index),
         controller: _pageController,
+        physics: const NeverScrollableScrollPhysics(),
         itemCount: pages.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) => PageWidget(
@@ -42,7 +42,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             } else {
               _pageController.animateToPage(
                 context.read<OnboardingCubit>().state,
-                duration: Duration(milliseconds: 500),
+                duration: Duration(milliseconds: 300),
                 curve: Curves.linear,
               );
             }
@@ -50,7 +50,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           onPreviousPressed: () {
             _pageController.animateToPage(
               context.read<OnboardingCubit>().state,
-              duration: Duration(milliseconds: 500),
+              duration: Duration(milliseconds: 300),
               curve: Curves.linear,
             );
           },

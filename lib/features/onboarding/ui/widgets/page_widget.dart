@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import '../../data/models/page_model.dart';
@@ -26,6 +27,8 @@ class PageWidget extends StatelessWidget {
           width: double.infinity,
           height: double.infinity,
           fit: BoxFit.cover,
+          color: Colors.black.withValues(alpha: 0.5),
+          colorBlendMode: BlendMode.darken,
         ),
 
         Align(
@@ -43,10 +46,7 @@ class PageWidget extends StatelessWidget {
                 Text(
                   page.title,
                   textAlign: TextAlign.center,
-                  style: TextStyles.font20SemiBold.copyWith(
-                    color: Colors.white,
-                    fontSize: 22,
-                  ),
+                  style: TextStyles.font20SemiBold.copyWith(color: Colors.white, fontSize: 22),
                 ),
                 10.margin,
                 Text(
@@ -65,31 +65,21 @@ class PageWidget extends StatelessWidget {
                     if (isFirst) {
                       return Center(
                         child: ElevatedButton(
-                          onPressed: onForwardPressed,
+                          onPressed: () {
+                            context.read<OnboardingCubit>().navigateToNextPage();
+                            onForwardPressed();
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.white,
                             foregroundColor: const Color(0xFF2E7D32),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 80,
-                              vertical: 16,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 80, vertical: 16),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                           ),
-                          child: InkWell(
-                            onTap: () {
-                              context
-                                  .read<OnboardingCubit>()
-                                  .navigateToNextPage();
-                              onForwardPressed();
-                            },
-                            child: Text(
-                              "Next",
-                              style: TextStyles.font16Medium.copyWith(
-                                color: const Color(0xFF2E7D32),
-                                fontWeight: FontWeight.w600,
-                              ),
+                          child: Text(
+                            AppStrings.next,
+                            style: TextStyles.font16Medium.copyWith(
+                              color: const Color(0xFF2E7D32),
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
@@ -104,33 +94,27 @@ class PageWidget extends StatelessWidget {
                             final showBack = state != 0;
                             return AnimatedOpacity(
                               opacity: showBack ? 1 : 0,
-                              duration: const Duration(milliseconds: 300),
+                              duration: const Duration(milliseconds: 500),
                               child: OutlinedButton(
-                                onPressed: showBack ? onPreviousPressed : null,
+                                onPressed: showBack
+                                    ? () {
+                                        context.read<OnboardingCubit>().navigateToPreviousPage();
+                                        onPreviousPressed();
+                                      }
+                                    : null,
                                 style: OutlinedButton.styleFrom(
                                   side: const BorderSide(color: Colors.white),
                                   foregroundColor: const Color(0xFF2E7D32),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 28,
-                                    vertical: 14,
-                                  ),
+                                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(30),
                                   ),
                                 ),
-                                child: InkWell(
-                                  onTap: () {
-                                    context
-                                        .read<OnboardingCubit>()
-                                        .navigateToPreviousPage();
-                                    onForwardPressed();
-                                  },
-                                  child: Text(
-                                    "Back",
-                                    style: TextStyles.font16Medium.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                child: Text(
+                                  AppStrings.back,
+                                  style: TextStyles.font16Medium.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
                               ),
@@ -141,31 +125,23 @@ class PageWidget extends StatelessWidget {
                           builder: (context, state) {
                             final isLast = state == 2;
                             return ElevatedButton(
-                              onPressed: onForwardPressed,
+                              onPressed: () {
+                                context.read<OnboardingCubit>().navigateToNextPage();
+                                onForwardPressed();
+                              },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.white,
                                 foregroundColor: const Color(0xFF2E7D32),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 28,
-                                  vertical: 14,
-                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(30),
                                 ),
                               ),
-                              child: InkWell(
-                                onTap: () {
-                                  context
-                                      .read<OnboardingCubit>()
-                                      .navigateToNextPage();
-                                  onForwardPressed();
-                                },
-                                child: Text(
-                                  isLast ? "Get Started" : "Next",
-                                  style: TextStyles.font16Medium.copyWith(
-                                    color: const Color(0xFF2E7D32),
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                              child: Text(
+                                isLast ? AppStrings.getStarted : AppStrings.next,
+                                style: TextStyles.font16Medium.copyWith(
+                                  color: const Color(0xFF2E7D32),
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             );

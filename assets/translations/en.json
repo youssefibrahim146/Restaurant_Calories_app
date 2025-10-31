@@ -185,5 +185,10 @@
   "cameraPermissionRequired": "Camera permission is required to add a story",
   "failedToTakePhoto": "Failed to take photo",
   "noUsersFound": "No users found",
-  "noFriendRequests": "No friend requests"
+  "noFriendRequests": "No friend requests",
+  "likedRestaurants3": "Liked Restaurants",
+  "lastMatchedMeal2": "Last Matched Meal",
+  "accountOwnership": "Account Ownership",
+  "aboutRc": "About RC ",
+  "getHelp": "Get Help"
 }

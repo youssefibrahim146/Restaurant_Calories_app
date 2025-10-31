@@ -31,21 +31,32 @@ class ProfileItemWidget extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 icon,
-                colorFilter: ColorFilter.mode(ColorsManager.gray, BlendMode.srcIn), matchTextDirection: true,
+                colorFilter: ColorFilter.mode(
+                  ColorsManager.gray,
+                  BlendMode.srcIn,
+                ),
+                matchTextDirection: true,
               ),
               4.margin,
               Expanded(
                 child: Text(
                   title,
-                  style: TextStyles.font14Medium.copyWith(
-                    color: title == AppStrings.logout ? const Color(0xFFFF4141) : const Color(0xFF234424),
+                  style: TextStyles.font14SemiBold.copyWith(
+                    color: title == AppStrings.logout
+                        ? const Color(0xFFFF4141)
+                        : const Color(0xFF234424),
                   ),
                 ),
               ),
               if (type == ProfileItemType.others)
                 RotatedBox(
                   quarterTurns: 2,
-                  child: SvgPicture.asset(AppAssets.arrowLeft, width: 20, height: 20, matchTextDirection: true,),
+                  child: SvgPicture.asset(
+                    AppAssets.arrowLeft,
+                    width: 20,
+                    height: 20,
+                    matchTextDirection: true,
+                  ),
                 ),
               if (type == ProfileItemType.settings)
                 Transform.scale(

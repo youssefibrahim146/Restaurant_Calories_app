@@ -9,28 +9,34 @@ class ProfileItemModel {
   final String? route;
   final ProfileItemType type;
 
-  ProfileItemModel({required this.title, required this.icon, this.route, required this.type});
+  ProfileItemModel({
+    required this.title,
+    required this.icon,
+    this.route,
+    required this.type,
+  });
 }
 
 List<ProfileItemModel> ordersDetails = [
-  // ProfileItemModel(
-  //   title: 'Last Matched Meal',
-  //   icon: AppAssets.bowlSteam,
-  //   route: Routes.lastMatchedMealsScreen,
-  //   type: ProfileItemType.others,
-  // ),
+  ProfileItemModel(
+    title: 'Last Matched Meal',
+    icon: AppAssets.bowlSteam,
+    route: Routes.lastMatchedMealsScreen,
+    type: ProfileItemType.others,
+  ),
+
   ProfileItemModel(
     title: AppStrings.likedMeals,
     icon: AppAssets.heart,
     route: Routes.likedMealsScreen,
     type: ProfileItemType.others,
   ),
-  // ProfileItemModel(
-  //   title: 'Liked Restaurants',
-  //   icon: AppAssets.forkKnife,
-  //   route: Routes.likedRestaurantsScreen,
-  //   type: ProfileItemType.others,
-  // ),
+  ProfileItemModel(
+    title: 'Liked Restaurants',
+    icon: AppAssets.forkKnife,
+    route: Routes.likedRestaurantsScreen,
+    type: ProfileItemType.others,
+  ),
   // ProfileItemModel(
   //   title: 'Cart',
   //   icon: AppAssets.cartIcon,
@@ -56,6 +62,24 @@ List<ProfileItemModel> userActions = [
   ProfileItemModel(
     title: AppStrings.changePassword,
     icon: AppAssets.changePasswordIcon,
+    type: ProfileItemType.others,
+    route: Routes.changePasswordScreen,
+  ),
+  ProfileItemModel(
+    title: 'Account Ownership',
+    icon: AppAssets.settingIcon,
+    type: ProfileItemType.others,
+    route: Routes.changePasswordScreen,
+  ),
+  ProfileItemModel(
+    title: 'About RC ',
+    icon: AppAssets.aboutRc,
+    type: ProfileItemType.others,
+    route: Routes.changePasswordScreen,
+  ),
+  ProfileItemModel(
+    title: 'Get Help',
+    icon: AppAssets.helpIcon,
     type: ProfileItemType.others,
     route: Routes.changePasswordScreen,
   ),

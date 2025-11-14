@@ -32,11 +32,12 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(seconds: 1));
 
     if (hasLaunchedBefore) {
-      if (isLoggedInUser) {
-        context.pushNamedAndRemoveUntil(Routes.mainScreens, predicate: (_) => false);
-      } else {
-        context.pushNamedAndRemoveUntil(Routes.loginScreen, predicate: (_) => false);
-      }
+      // if (isLoggedInUser) {
+      //   context.pushNamedAndRemoveUntil(Routes.mainScreens, predicate: (_) => false);
+      // } else {
+      //   context.pushNamedAndRemoveUntil(Routes.loginScreen, predicate: (_) => false);
+      // }
+      context.pushNamedAndRemoveUntil(Routes.mainScreens, predicate: (_) => false);
     } else {
       context.pushNamedAndRemoveUntil(Routes.onboardingScreen, predicate: (_) => false);
     }

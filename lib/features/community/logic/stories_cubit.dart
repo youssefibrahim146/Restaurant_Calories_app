@@ -117,4 +117,9 @@ class StoriesCubit extends Cubit<StoriesState> {
 
     emit(StoriesState.success(stories!));
   }
+
+  void clearStories() async {
+    stories = null;
+    emit(StoriesState.initial());
+  }
 }

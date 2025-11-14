@@ -26,6 +26,7 @@ import 'package:restaurant_calorie/features/create_group/logic/create_group_cubi
 import 'package:restaurant_calorie/features/create_group/logic/my_friends_cubit.dart';
 import 'package:restaurant_calorie/features/create_group/logic/selected_friends_cubit.dart';
 import 'package:restaurant_calorie/features/home/data/repo/ads_repo.dart';
+import 'package:restaurant_calorie/features/home/logic/address_cubit.dart';
 import 'package:restaurant_calorie/features/home/logic/ads_cubit.dart';
 import 'package:restaurant_calorie/features/login/data/repo/login_repo.dart';
 import 'package:restaurant_calorie/features/match/data/repo/match_repo.dart';
@@ -99,7 +100,7 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<OnboardingCubit>(() => OnboardingCubit());
 
   // bottom navigation bar
-  getIt.registerFactory<BottomNavigationCubit>(() => BottomNavigationCubit());
+  getIt.registerLazySingleton<BottomNavigationCubit>(() => BottomNavigationCubit());
 
   // match
   getIt.registerLazySingleton<MatchRepo>(() => MatchRepo(getIt<ApiService>()));
@@ -129,7 +130,13 @@ Future<void> setupGetIt() async {
     () => ProfileCubit(getIt<ProfileRepo>(), getIt<UserCubit>()),
   );
   getIt.registerFactory<LogoutCubit>(
-    () => LogoutCubit(getIt<UserCubit>(), getIt<ProfileCubit>(), getIt<WishlistCubit>()),
+    () => LogoutCubit(
+      getIt<UserCubit>(),
+      getIt<ProfileCubit>(),
+      getIt<WishlistCubit>(),
+      getIt<StoriesCubit>(),
+      getIt<ConversationsCubit>(),
+    ),
   );
 
   // edit profile
@@ -228,4 +235,7 @@ Future<void> setupGetIt() async {
       getIt<WishlistCubit>(),
     ),
   );
+
+  // address
+  getIt.registerFactory<AddressCubit>(() => AddressCubit(getIt<UserCubit>()));
 }

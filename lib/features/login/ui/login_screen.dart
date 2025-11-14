@@ -16,7 +16,9 @@ import '../../../core/widgets/email_and_password_fields.dart';
 import '../logic/login_cubit.dart';
 
 class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
+  final int? desiredIndex;
+
+  const LoginScreen({super.key, this.desiredIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -126,14 +128,14 @@ class LoginScreen extends StatelessWidget {
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () =>
-                                            context.pushReplacementNamed(Routes.signupScreen),
+                                            context.pushReplacementNamed(Routes.signupScreen, arguments: desiredIndex),
                                     ),
                                   ],
                                 ),
                               ),
                               16.margin,
                               const HedaWidget(),
-                              LoginBlocListener(),
+                              LoginBlocListener(desiredIndex: desiredIndex),
                             ],
                           ),
                         ),

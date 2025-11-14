@@ -13,7 +13,7 @@ class ConversationsCubit extends Cubit<ConversationsState> {
   final SocketService _socketService;
 
   ConversationsCubit(this._repo, this._socketService, this._userCubit)
-    : super(const ConversationsState.initial()) {
+      : super(const ConversationsState.initial()) {
     connect();
   }
 
@@ -85,17 +85,24 @@ class ConversationsCubit extends Cubit<ConversationsState> {
 
   void getConversationOrCreateIt(String userId, String name) async {
     emit(const ConversationsState.conversationLoading());
+
+    // Ensure _userId is loaded before proceeding
+    _userId ??= await _userCubit.getUserId();
+
     final result = await _repo.getConversationByUsers(userId);
     result.when(
       success: (response) async {
         final convo = response.conversation!.copyWith(name: name);
 
-        _joinConversationIfNeeded(convo);
+        await _joinConversationIfNeeded(convo);
 
         conversations ??= [];
         if (!conversations!.any((c) => c.id == convo.id)) {
           conversations!.insert(0, convo);
         }
+
+        // Setup listener if not already setup
+        _ensureListenerIsActive();
 
         emit(ConversationsState.conversationFoundOrCreated(convo));
         emit(ConversationsState.loaded(List.from(conversations!)));
@@ -107,13 +114,16 @@ class ConversationsCubit extends Cubit<ConversationsState> {
           );
 
           startConversation.when(
-            success: (data) {
+            success: (data) async {
               final convo = data.data!.copyWith(name: name);
 
-              _joinConversationIfNeeded(convo);
+              await _joinConversationIfNeeded(convo);
 
               conversations ??= [];
               conversations!.insert(0, convo);
+
+              // Setup listener if not already setup
+              _ensureListenerIsActive();
 
               emit(ConversationsState.conversationFoundOrCreated(convo));
               emit(ConversationsState.loaded(List.from(conversations!)));
@@ -129,21 +139,41 @@ class ConversationsCubit extends Cubit<ConversationsState> {
     );
   }
 
-  void _joinConversationIfNeeded(Conversation convo) {
-    if (_userId != null) {
-      _socketService.joinConversation(convo.id, _userId!);
+  Future<void> _joinConversationIfNeeded(Conversation convo) async {
+    // Ensure _userId is available before joining
+    _userId ??= await _userCubit.getUserId();
+
+    if (_userId == null) {
+      print("⚠️ Cannot join conversation: userId is null");
+      return;
     }
+
+    print("🟢 ConversationsCubit: Joining conversation ${convo.id}");
+    _socketService.joinConversation(convo.id, _userId!);
+
+    // Wait for socket to process the join
+    await Future.delayed(const Duration(milliseconds: 500));
   }
 
-  void _listenToMessages() async {
-    if (_userId == null || conversations == null) return;
+  void _ensureListenerIsActive() async {
+    // Ensure _userId is available
+    _userId ??= await _userCubit.getUserId();
 
-    // Join all conversation rooms
-    for (var convo in conversations!) {
-      _socketService.joinConversation(convo.id, _userId!);
+    if (_userId == null) {
+      print("⚠️ Cannot setup listener: userId is null");
+      return;
     }
 
+    // If listener already exists, don't create a new one
+    if (_newMessageHandler != null) {
+      print("✅ Listener already active");
+      return;
+    }
+
+    print("🎧 Setting up newMessage listener");
+
     _newMessageHandler = (data) {
+      print("📨 ConversationsCubit received newMessage: $data");
       final conversationId = data['conversationId'];
       final senderId = data['senderId'];
       final content = data['content'];
@@ -160,11 +190,35 @@ class ConversationsCubit extends Cubit<ConversationsState> {
         conversations!.insert(0, updatedConvo);
 
         emit(ConversationsState.loaded(List.from(conversations!)));
+      } else {
+        // NEW: Handle messages for conversations not yet in the list
+        print("⚠️ Received message for conversation not in list: $conversationId");
+        // This can happen if a message arrives before the conversation is added to the list
+        // We'll just ignore it as the conversation will be loaded/created soon
       }
     };
 
     // Add the listener
     _socketService.on("newMessage", _newMessageHandler!);
+  }
+
+  void _listenToMessages() async {
+    // Ensure _userId is available
+    _userId ??= await _userCubit.getUserId();
+
+    if (_userId == null || conversations == null) {
+      print("⚠️ Cannot listen to messages: userId=${_userId}, conversations=${conversations}");
+      return;
+    }
+
+    // Join all conversation rooms
+    for (var convo in conversations!) {
+      print("🟢 ConversationsCubit: Joining conversation ${convo.id} in _listenToMessages");
+      _socketService.joinConversation(convo.id, _userId!);
+    }
+
+    // Setup the listener if not already active
+    _ensureListenerIsActive();
   }
 
   void markConversationAsRead(String conversationId) {
@@ -199,5 +253,10 @@ class ConversationsCubit extends Cubit<ConversationsState> {
       _newMessageHandler = null;
     }
     return super.close();
+  }
+
+  void clearConversations() {
+    conversations = null;
+    emit(ConversationsState.initial());
   }
 }

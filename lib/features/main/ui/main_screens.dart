@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -69,7 +71,7 @@ class MainScreens extends StatelessWidget {
                 )
               : null,
           body: SafeArea(
-            bottom: false,
+            bottom: !Platform.isIOS,
             child: Stack(
               children: [
                 Positioned.fill(child: screens[currentIndex]),

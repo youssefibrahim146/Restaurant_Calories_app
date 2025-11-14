@@ -186,11 +186,15 @@
   "failedToTakePhoto": "فشل في التقاط الصورة",
   "noUsersFound": "لم يتم العثور على مستخدمين",
   "noFriendRequests": "لا توجد طلبات صداقة",
-  "back": "إلى الوراء"
-  "Last Matched Meal": "آخر وجبة مطابقة",
-  "Liked Restaurants": "المطاعم المفضلة",
+  "back": "إلى الوراء",
   "Account Ownership": "ملكية الحساب",
-  "About RC ": "عن RC ",
-  "Get Help": "احصل على المساعدة"
-
+  "About RC ": "عن RC",
+  "Get Help": "احصل على المساعدة",
+  "yourAccount": "حسابك",
+  "confirmation": "تأكيد",
+  "confirmDeleteAccount": "يرجى “تأكيد” حذف حسابك",
+  "confirm": "تأكيد",
+  "removeAccount": "إزالة الحساب",
+  "unExpectedError": "حدث خطأ غير متوقع. يُرجى المحاولة لاحقًا.",
+  "guest": "زائر"
 }

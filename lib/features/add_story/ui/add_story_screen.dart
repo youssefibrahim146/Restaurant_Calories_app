@@ -135,7 +135,9 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
           },
           failure: (msg) {
             context.pop();
-            return ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+            return ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(AppStrings.unExpectedError)));
           },
         );
       },

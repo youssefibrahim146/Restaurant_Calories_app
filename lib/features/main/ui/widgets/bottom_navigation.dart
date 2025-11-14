@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
+import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/routing/routes.dart';
 
 import '../../logic/bottom_navigation_cubit.dart';
 import 'bottom_navigation_item.dart';
@@ -28,7 +31,17 @@ class BottomNavigation extends StatelessWidget {
                 child: BottomNavigationItem(
                   currentIndex: currentIndex,
                   item: item,
-                  onTap: () => cubit.navigateToTab(item.$1),
+                  onTap: () {
+                    if (!item.$5) {
+                      cubit.navigateToTab(item.$1);
+                    } else {
+                      if (isLoggedInUser) {
+                        cubit.navigateToTab(item.$1);
+                      } else {
+                        context.pushNamed(Routes.loginScreen, arguments: item.$1);
+                      }
+                    }
+                  },
                 ),
               );
             }).toList(),

@@ -9,7 +9,9 @@ import '../../logic/signup_cubit.dart';
 import '../../logic/signup_state.dart';
 
 class SignupBlocListener extends StatelessWidget {
-  const SignupBlocListener({super.key});
+  final int? desiredIndex;
+
+  const SignupBlocListener({super.key, this.desiredIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,7 @@ class SignupBlocListener extends StatelessWidget {
           },
           loaded: (_) {
             context.pop();
-            context.pushNamed(Routes.loginScreen);
+            context.pushNamed(Routes.loginScreen, arguments: desiredIndex);
           },
           error: (message, _) {
             context.pop();

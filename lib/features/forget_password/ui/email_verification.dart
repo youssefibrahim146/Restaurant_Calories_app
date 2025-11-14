@@ -10,6 +10,7 @@ import 'package:restaurant_calorie/core/widgets/app_button.dart';
 
 class EmailVerification extends StatelessWidget {
   EmailVerification({super.key});
+
   final TextEditingController pinController = TextEditingController();
 
   @override
@@ -25,10 +26,7 @@ class EmailVerification extends StatelessWidget {
     );
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          AppStrings.emailVerification,
-          style: TextStyles.font20SemiBold,
-        ),
+        title: Text(AppStrings.emailVerification, style: TextStyles.font20SemiBold),
         centerTitle: true,
         leading: InkWell(
           onTap: () {
@@ -36,7 +34,7 @@ class EmailVerification extends StatelessWidget {
           },
           child: Padding(
             padding: const EdgeInsetsDirectional.all(12),
-            child: SvgPicture.asset(AppAssets.arrowLeft, matchTextDirection: true,),
+            child: SvgPicture.asset(AppAssets.arrowLeft, matchTextDirection: true),
           ),
         ),
       ),
@@ -46,10 +44,7 @@ class EmailVerification extends StatelessWidget {
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              AppStrings.enterYourCodeHere,
-              style: TextStyles.font20SemiBold,
-            ),
+            Text(AppStrings.enterYourCodeHere, style: TextStyles.font20SemiBold),
             6.margin,
             Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 50),

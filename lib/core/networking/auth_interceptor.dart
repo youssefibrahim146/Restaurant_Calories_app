@@ -29,10 +29,11 @@ class AuthInterceptor extends Interceptor {
     if (err.response?.statusCode == 401) {
       await _userCubit.deleteUserToken();
 
-      AppNavigator.navigatorKey.currentState?.pushNamedAndRemoveUntil(
-        Routes.loginScreen,
-        (route) => false,
-      );
+      // AppNavigator.navigatorKey.currentState?.pushNamedAndRemoveUntil(
+      //   Routes.loginScreen,
+      //   (route) => false,
+      // );
+      AppNavigator.navigatorKey.currentState?.pushNamed(Routes.loginScreen);
     }
     super.onError(err, handler);
   }

@@ -8,6 +8,7 @@ import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
 import 'package:restaurant_calorie/features/chat/data/models/send_message_request.dart';
 import 'package:restaurant_calorie/features/chat/data/repo/chat_repo.dart';
 import 'package:restaurant_calorie/features/community/data/models/get_conversations_response.dart';
+import 'package:restaurant_calorie/features/community/data/models/member.dart';
 import 'package:restaurant_calorie/features/community/logic/conversations_cubit.dart';
 import '../data/models/get_conversation_messages_response.dart';
 import 'chat_state.dart';
@@ -35,38 +36,90 @@ class ChatCubit extends Cubit<ChatState> {
 
   /// Select conversation and load messages
   void selectConversation(Conversation conversation) async {
+    print("🔵 ChatCubit: selectConversation called for ${conversation.id}");
+    print("📋 Conversation members: ${conversation.members.length}");
+    for (var member in conversation.members) {
+      print(
+        "  - Member: userId=${member.userId}, user=${member.user}, fullName=${member.user?.fullName}",
+      );
+    }
+
     emit(ChatState.loading());
+
+    // Leave previous conversation if any
+    if (_currentConversationId != null && _userId != null) {
+      print("🔴 Leaving previous conversation: $_currentConversationId");
+      _socketService.leaveConversation(_currentConversationId!, _userId!);
+    }
 
     _currentConversationId = conversation.id;
 
     await initUser();
 
+    print("👤 User ID: $_userId");
+
     // Remove previous handlers (if any)
     if (_newMessageHandler != null) {
       _socketService.off("newMessage", _newMessageHandler);
+      _newMessageHandler = null;
     }
     if (_typingHandler != null) {
       _socketService.off("typing", _typingHandler);
+      _typingHandler = null;
     }
+
+    // Join the conversation room via socket FIRST
+    print("🟢 Joining conversation room: ${conversation.id}");
+    _socketService.joinConversation(conversation.id, _userId!);
+
+    // Wait for the join to complete on the server
+    await Future.delayed(const Duration(milliseconds: 500));
 
     // Handle ALL messages from socket (including your own)
     _newMessageHandler = (data) {
-      if (data['conversationId'] != conversation.id) return;
+      print("📨 Socket received newMessage: $data");
+      print("🔍 Data keys: ${data.keys}");
+      print("🔍 senderId: ${data['senderId']}");
+      print("🔍 sender object: ${data['sender']}");
+
+      if (data['conversationId'] != conversation.id) {
+        print(
+          "❌ Message for different conversation. Expected: ${conversation.id}, Got: ${data['conversationId']}",
+        );
+        return;
+      }
+
+      // Find the sender in the conversation members
+      final senderId = data['senderId'];
+      print("🔍 Looking for senderId=$senderId in ${conversation.members.length} members");
+
+      Member? senderMember;
+      try {
+        senderMember = conversation.members.firstWhere((member) {
+          print("  - Checking member: userId=${member.userId}, user=${member.user}");
+          return member.userId == senderId;
+        });
+        print("✅ Found member: $senderMember");
+      } catch (e) {
+        print("❌ Could not find member with senderId=$senderId: $e");
+      }
+
+      String senderName = AppStrings.me;
+      if (senderMember?.user?.fullName != null) {
+        senderName = senderMember!.user!.fullName;
+      } else if (data['sender'] != null && data['sender']['fullName'] != null) {
+        senderName = data['sender']['fullName'];
+        print("⚠️ Using sender name from socket data: $senderName");
+      }
 
       final newMessage = Message(
         id: data['id'] ?? DateTime.now().millisecondsSinceEpoch.toString(),
         content: data['content'],
         createdAt: data['createdAt'],
         conversationId: conversation.id,
-        senderId: data['senderId'],
-        sender: Sender(
-          id: data['senderId']!,
-          fullName: conversation.members
-              .firstWhere((member) => member.userId == data['senderId'])
-              .user!
-              .fullName,
-        ),
-        isMe: data['senderId'] == _userId,
+        senderId: senderId,
+        sender: Sender(id: senderId!, fullName: senderName),
+        isMe: senderId == _userId,
       );
 
       List<Message> updatedMessages = [];
@@ -77,8 +130,11 @@ class ChatCubit extends Cubit<ChatState> {
 
       // Prevent duplicates
       if (!updatedMessages.any((m) => m.id == newMessage.id)) {
+        print("✅ Adding new message to UI");
         updatedMessages.insert(0, newMessage);
         emit(ChatState.loaded(List.from(updatedMessages)));
+      } else {
+        print("⚠️ Duplicate message prevented");
       }
     };
 
@@ -93,19 +149,25 @@ class ChatCubit extends Cubit<ChatState> {
 
       // Add typing indicator if not already present
       if (!updatedMessages.any((m) => m.id == 'typing_${data['userId']}')) {
+        // Safely get sender name
+        String senderName = "Someone";
+        try {
+          final member = conversation.members.firstWhere(
+            (member) => member.userId == data['userId'],
+            orElse: () => conversation.members.first,
+          );
+          senderName = member.user?.fullName ?? "Someone";
+        } catch (e) {
+          print("⚠️ Could not find typing user in members list: $e");
+        }
+
         final typingMessage = Message(
           id: 'typing_${data['userId']}',
           content: 'Typing...',
           createdAt: DateTime.now().toIso8601String(),
           conversationId: conversation.id,
           senderId: data['userId'],
-          sender: Sender(
-            id: data['userId'],
-            fullName: conversation.members
-                .firstWhere((member) => member.userId == data['userId'])
-                .user!
-                .fullName,
-          ),
+          sender: Sender(id: data['userId'], fullName: senderName),
           isMe: false,
           isTyping: true,
         );
@@ -127,14 +189,17 @@ class ChatCubit extends Cubit<ChatState> {
     };
 
     // Add handlers
+    print("🎧 Adding socket listeners");
     _socketService.on("newMessage", _newMessageHandler!);
     _socketService.on("typing", _typingHandler!);
 
     // Load messages from REST API
+    print("📡 Fetching messages from API");
     final result = await _chatRepo.getConversationMessages(conversation.id);
 
     result.when(
       success: (response) {
+        print("✅ Messages loaded: ${response.messages?.length ?? 0}");
         final messages = response.messages!
             .map((message) => message.copyWith(isMe: message.senderId == _userId))
             .toList()
@@ -143,7 +208,10 @@ class ChatCubit extends Cubit<ChatState> {
 
         emit(ChatState.loaded(messages));
       },
-      failure: (error) => emit(ChatState.error(error.message!)),
+      failure: (error) {
+        print("❌ Error loading messages: ${error.message}");
+        emit(ChatState.error(error.message!));
+      },
     );
   }
 
@@ -151,6 +219,8 @@ class ChatCubit extends Cubit<ChatState> {
   void sendMessage(Conversation conversation) async {
     final content = contentController.text.trim();
     if (content.isEmpty) return;
+
+    print("📤 Sending message: $content");
     contentController.clear();
 
     await initUser();
@@ -163,11 +233,11 @@ class ChatCubit extends Cubit<ChatState> {
 
     response.when(
       success: (data) {
+        print("✅ Message sent successfully");
         // Do nothing - socket will handle it
       },
       failure: (error) {
-        // Show error notification/snackbar
-        print('Failed to send message: ${error.message}');
+        print('❌ Failed to send message: ${error.message}');
         // Optionally emit an error state or show a snackbar
       },
     );
@@ -176,6 +246,8 @@ class ChatCubit extends Cubit<ChatState> {
   /// Call this when leaving the chat
   void leaveConversation() async {
     if (_currentConversationId == null || _userId == null) return;
+
+    print("🔴 Leaving conversation: $_currentConversationId");
 
     // Remove only ChatCubit handlers
     if (_newMessageHandler != null) {
@@ -201,15 +273,28 @@ class ChatCubit extends Cubit<ChatState> {
 
     await initUser();
 
+    // Leave previous group if any
+    if (_currentConversationId != null && _userId != null) {
+      _socketService.leaveGroup(_currentConversationId!, _userId!);
+    }
+
     _currentConversationId = group.id;
 
     if (_newMessageHandler != null) {
       _socketService.off("newGroupMessage", _newMessageHandler);
+      _newMessageHandler = null;
     }
 
     if (_typingHandler != null) {
-      _socketService.off("typing", _typingHandler);
+      _socketService.off("groupTyping", _typingHandler);
+      _typingHandler = null;
     }
+
+    // Join the group room via socket
+    _socketService.joinGroup(group.id, _userId!);
+
+    // Wait for the join to complete on the server
+    await Future.delayed(const Duration(milliseconds: 500));
 
     // Handle ALL group messages from socket (including your own)
     _newMessageHandler = (data) {
@@ -254,19 +339,25 @@ class ChatCubit extends Cubit<ChatState> {
       );
 
       if (!updatedMessages.any((m) => m.id == 'typing_${data['userId']}')) {
+        // Safely get sender name
+        String senderName = "Someone";
+        try {
+          final member = group.members.firstWhere(
+            (member) => member.userId == data['userId'],
+            orElse: () => group.members.first,
+          );
+          senderName = member.user?.fullName ?? "Someone";
+        } catch (e) {
+          print("⚠️ Could not find typing user in group members list: $e");
+        }
+
         final typingMessage = Message(
           id: 'typing_${data['userId']}',
           content: 'Typing...',
           createdAt: DateTime.now().toIso8601String(),
           conversationId: group.id,
           senderId: data['userId'],
-          sender: Sender(
-            id: data['userId'],
-            fullName: group.members
-                .firstWhere((member) => member.userId == data['userId'])
-                .user!
-                .fullName,
-          ),
+          sender: Sender(id: data['userId'], fullName: senderName),
           isMe: false,
           isTyping: true,
         );
@@ -321,8 +412,7 @@ class ChatCubit extends Cubit<ChatState> {
         // Do nothing - socket will handle it
       },
       failure: (error) {
-        print('Failed to send message: ${error.message}');
-        // Optionally show error to user
+        print('Failed to send group message: ${error.message}');
       },
     );
   }

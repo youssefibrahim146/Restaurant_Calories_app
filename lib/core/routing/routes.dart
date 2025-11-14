@@ -30,4 +30,6 @@ class Routes {
   static const String addNewFriendScreen = '/addNewFriendScreen';
   static const String nearbyResultScreen = '/nearbyResultScreen';
   static const String acceptFriendRequestScreen = '/acceptFriendRequestScreen';
+  static const String accountOwnershipScreen = '/accountOwnershipScreen';
+  static const String deleteAccountScreen = '/deleteAccountScreen';
 }

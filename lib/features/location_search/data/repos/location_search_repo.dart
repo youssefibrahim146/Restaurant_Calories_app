@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:restaurant_calorie/features/location_search/data/networking/mapbox_api_constants.dart';
 
 import '../../../../core/networking/api_error_handler.dart';
@@ -14,7 +15,7 @@ class LocationSearchRepo {
     try {
       final response = await _apiService.searchPlaces(
         query,
-        MapboxApiConstants.kMapboxApiKey,
+        kReleaseMode ? MapboxApiConstants.kMapboxApiKey : MapboxApiConstants.apiKey,
         null,
         null,
         null,

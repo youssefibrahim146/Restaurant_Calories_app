@@ -6,7 +6,7 @@ import '../../../../core/theming/colors.dart';
 
 class BottomNavigationItem extends StatelessWidget {
   final int currentIndex;
-  final (int, String, String, String) item;
+  final (int, String, String, String, bool) item;
   final VoidCallback onTap;
 
   const BottomNavigationItem({

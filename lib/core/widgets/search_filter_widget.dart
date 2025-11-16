@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
+import 'package:restaurant_calorie/features/main/logic/bottom_navigation_cubit.dart';
 
 import '../helpers/constants.dart';
 
@@ -67,7 +69,9 @@ class SearchFilterWidget extends StatelessWidget {
           ),
           8.margin,
           IconButton(
-            onPressed: () => readOnly ? null : null,
+            onPressed: () {
+              context.read<BottomNavigationCubit>().navigateToTab(1);
+            },
             icon: SvgPicture.asset(AppAssets.filter, matchTextDirection: true,),
             style: ButtonStyle(
               shape: WidgetStateProperty.all<RoundedRectangleBorder>(

@@ -17,7 +17,9 @@ import '../../../core/widgets/heda_widget.dart';
 import '../logic/signup_cubit.dart';
 
 class SignupScreen extends StatelessWidget {
-  const SignupScreen({super.key});
+  final int? desiredIndex;
+
+  const SignupScreen({super.key, this.desiredIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -132,15 +134,17 @@ class SignupScreen extends StatelessWidget {
                                         decorationThickness: 2,
                                       ),
                                       recognizer: TapGestureRecognizer()
-                                        ..onTap = () =>
-                                            context.pushReplacementNamed(Routes.loginScreen),
+                                        ..onTap = () => context.pushReplacementNamed(
+                                          Routes.loginScreen,
+                                          arguments: desiredIndex,
+                                        ),
                                     ),
                                   ],
                                 ),
                               ),
                               16.margin,
                               const HedaWidget(),
-                              SignupBlocListener(),
+                              SignupBlocListener(desiredIndex: desiredIndex),
                             ],
                           ),
                         ),

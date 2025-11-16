@@ -15,6 +15,7 @@ class AppButton extends StatelessWidget {
   final VoidCallback onPressed;
   final Widget? icon;
   final bool isRightIcon;
+  final double borderWidth;
 
   const AppButton({
     super.key,
@@ -28,6 +29,7 @@ class AppButton extends StatelessWidget {
     this.backgroundColor = ColorsManager.primary,
     required this.buttonText,
     required this.onPressed,
+    this.borderWidth = 1,
   });
 
   @override
@@ -37,9 +39,10 @@ class AppButton extends StatelessWidget {
         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius!),
-            side: BorderSide(color: borderColor ?? backgroundColor!, width: 1),
+            side: BorderSide(color: borderColor ?? backgroundColor!, width: borderWidth),
           ),
         ),
+        overlayColor: WidgetStatePropertyAll(backgroundColor!.withValues(alpha: 0.1)),
         backgroundColor: WidgetStatePropertyAll(backgroundColor),
         fixedSize: WidgetStateProperty.all(Size(buttonWidth!, buttonHeight!)),
       ),

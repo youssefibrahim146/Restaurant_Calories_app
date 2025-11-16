@@ -12,6 +12,7 @@ class ProfileItemWidget extends StatelessWidget {
   final String title;
   final VoidCallback? onTap;
   final ProfileItemType type;
+  final bool last;
 
   const ProfileItemWidget({
     super.key,
@@ -19,6 +20,7 @@ class ProfileItemWidget extends StatelessWidget {
     required this.title,
     this.onTap,
     required this.type,
+    this.last = false,
   });
 
   @override
@@ -31,10 +33,7 @@ class ProfileItemWidget extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 icon,
-                colorFilter: ColorFilter.mode(
-                  ColorsManager.gray,
-                  BlendMode.srcIn,
-                ),
+                colorFilter: ColorFilter.mode(ColorsManager.primary, BlendMode.srcIn),
                 matchTextDirection: true,
               ),
               4.margin,
@@ -74,7 +73,11 @@ class ProfileItemWidget extends StatelessWidget {
             ],
           ),
         ),
-        if (type == ProfileItemType.others) 8.margin,
+        if (!last)
+          const Padding(
+            padding: EdgeInsetsDirectional.symmetric(horizontal: 20, vertical: 10),
+            child: Divider(color: Color(0x4D378237), thickness: 0.6, height: 16),
+          ),
       ],
     );
   }

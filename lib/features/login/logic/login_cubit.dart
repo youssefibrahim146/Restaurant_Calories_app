@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/networking/api_result.dart';
 
 import '../../../core/shared/profile/logic/profile_cubit.dart';
@@ -37,7 +38,6 @@ class LoginCubit extends Cubit<LoginState> {
       success: (data) async {
         final token = data.data!.token;
         _userCubit.saveUserToken(token, rememberMe: state.rememberMe);
-
         await _profileCubit.loadOrCreateProfile(emailController.text.trim());
 
         emit(LoginState.success(rememberMe: state.rememberMe));

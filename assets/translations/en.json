@@ -186,10 +186,15 @@
   "failedToTakePhoto": "Failed to take photo",
   "noUsersFound": "No users found",
   "noFriendRequests": "No friend requests",
-  "back": "Back"
-  "likedRestaurants3": "Liked Restaurants",
-  "lastMatchedMeal2": "Last Matched Meal",
+  "back": "Back",
   "accountOwnership": "Account Ownership",
-  "aboutRc": "About RC ",
-  "getHelp": "Get Help"
+  "aboutRc": "About RC",
+  "getHelp": "Get Help",
+  "yourAccount": "Your Account",
+  "confirmation": "Confirmation",
+  "confirmDeleteAccount": "Please “Confirm” to delete your account",
+  "confirm": "confirm",
+  "removeAccount": "Remove Account",
+  "unExpectedError": "An unexpected error occurred. Please try again later.",
+  "guest": "Guest"
 }

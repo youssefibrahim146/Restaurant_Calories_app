@@ -43,17 +43,17 @@ class EditProfileScreen extends StatelessWidget {
                           ),
                           child: Icon(Icons.person_outline, color: ColorsManager.primary),
                         ),
-                        PositionedDirectional(
-                          bottom: 2,
-                          end: 2,
-                          child: Container(
-                            width: 24,
-                            height: 24,
-                            padding: EdgeInsetsDirectional.all(2),
-                            decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                            child: SvgPicture.asset(AppAssets.editPen, matchTextDirection: true,),
-                          ),
-                        ),
+                        // PositionedDirectional(
+                        //   bottom: 2,
+                        //   end: 2,
+                        //   child: Container(
+                        //     width: 24,
+                        //     height: 24,
+                        //     padding: EdgeInsetsDirectional.all(2),
+                        //     decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                        //     child: SvgPicture.asset(AppAssets.editPen, matchTextDirection: true,),
+                        //   ),
+                        // ),
                       ],
                     ),
                     16.margin,

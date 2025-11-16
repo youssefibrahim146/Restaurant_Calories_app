@@ -26,17 +26,13 @@ class AppAssets {
   static const String fastFoodRestaurantIcon = "$baseImagesUrl/fast_food.png";
   static const String coffeeShop = "$baseImagesUrl/coffee_shop.png";
   static const String breakfastImage = "$baseImagesUrl/breakfast_image.png";
-  static const String breakfastImageSelected =
-      "$baseImagesUrl/breakfast_image_selected.png";
+  static const String breakfastImageSelected = "$baseImagesUrl/breakfast_image_selected.png";
   static const String dinnerImage = "$baseImagesUrl/dinner_image.png";
-  static const String dinnerImageSelected =
-      "$baseImagesUrl/dinner_image_selected.png";
+  static const String dinnerImageSelected = "$baseImagesUrl/dinner_image_selected.png";
   static const String lunchImage = "$baseImagesUrl/lunch_image.png";
-  static const String lunchImageSelected =
-      "$baseImagesUrl/lunch_image_selected.png";
+  static const String lunchImageSelected = "$baseImagesUrl/lunch_image_selected.png";
   static const String snacksImage = "$baseImagesUrl/snacks_image.png";
-  static const String snacksImageSelected =
-      "$baseImagesUrl/snacks_image_selected.png";
+  static const String snacksImageSelected = "$baseImagesUrl/snacks_image_selected.png";
 
   /// Icons:-
   static const String baseIconsUrl = "assets/images/icons";
@@ -73,11 +69,9 @@ class AppAssets {
   static const String nearbyIcon = "$baseIconsUrl/nearby.svg";
   static const String nearbySelectedIcon = "$baseIconsUrl/nearby_selected.svg";
   static const String communityIcon = "$baseIconsUrl/community.svg";
-  static const String communitySelectedIcon =
-      "$baseIconsUrl/community_selected.svg";
+  static const String communitySelectedIcon = "$baseIconsUrl/community_selected.svg";
   static const String profileIcon = "$baseIconsUrl/profile.svg";
-  static const String profileSelectedIcon =
-      "$baseIconsUrl/profile_selected.svg";
+  static const String profileSelectedIcon = "$baseIconsUrl/profile_selected.svg";
   static const String edit = "$baseIconsUrl/edit.svg";
   static const String editFilled = "$baseIconsUrl/edit_filled.svg";
   static const String editPen = "$baseIconsUrl/edit_pen.svg";
@@ -92,8 +86,7 @@ class AppAssets {
   static const String notification = "$baseIconsUrl/notification.svg";
   static const String logoutIcon = "$baseIconsUrl/logout.svg";
   static const String logoutDialogIcon = "$baseIconsUrl/logout_dialog_icon.svg";
-  static const String deleteAccountDialogIcon =
-      "$baseIconsUrl/delete_account_dialog_icon.svg";
+  static const String deleteAccountDialogIcon = "$baseIconsUrl/delete_account_dialog_icon.svg";
   static const String security = "$baseIconsUrl/security.svg";
   static const String dollarCircle = "$baseIconsUrl/dollar_circle.svg";
   static const String filterTick = "$baseIconsUrl/filter_tick.svg";
@@ -103,15 +96,15 @@ class AppAssets {
   static const String myLocation = "$baseIconsUrl/my_location.png";
   static const String sendButton = "$baseIconsUrl/send_button.svg";
   static const String addSquareIcon = "$baseIconsUrl/add_square.svg";
-  static const String addSquareOutlineIcon =
-      "$baseIconsUrl/add_square_outline.svg";
+  static const String addSquareOutlineIcon = "$baseIconsUrl/add_square_outline.svg";
   static const String tickSquareIcon = "$baseIconsUrl/tick_square.svg";
-  static const String profileAddFilledIcon =
-      "$baseIconsUrl/profile_add_filled.svg";
+  static const String profileAddFilledIcon = "$baseIconsUrl/profile_add_filled.svg";
   static const String translateIcon = "$baseIconsUrl/translate.svg";
   static const String settingsIcon = "$baseIconsUrl/settings.svg";
   static const String aboutRc = "$baseIconsUrl/info-circle.svg";
   static const String helpIcon = "$baseIconsUrl/help.svg";
+  static const String shieldIcon = "$baseIconsUrl/shield.svg";
+  static const String shieldXIcon = "$baseIconsUrl/shield_x.svg";
 
   /// Jsons:-
   static const String noResultsAnimation = "assets/jsons/no_result.json";
@@ -210,8 +203,7 @@ class AppStrings {
       "enteryouremailaddressassociatedwithyouraccount".tr();
   static String mealDetails = "mealDetails".tr();
   static String ingredients = "ingredients".tr();
-  static String passwordChangedSuccessfully = "passwordChangedSuccessfully"
-      .tr();
+  static String passwordChangedSuccessfully = "passwordChangedSuccessfully".tr();
   static String passwordChangedMessage = "passwordChangedMessage".tr();
   static String notifications = "notifications".tr();
   static String questionDialogTitle = "questionDialogTitle".tr();
@@ -257,8 +249,8 @@ class AppStrings {
   static String carbs = "carbs".tr();
   static String veggies = "veggies".tr();
   static String g = "g".tr();
-  static String locationPermissionIsRequiredToContinue =
-      "locationPermissionIsRequiredToContinue".tr();
+  static String locationPermissionIsRequiredToContinue = "locationPermissionIsRequiredToContinue"
+      .tr();
   static String mealsResult = "mealsResult".tr();
   static String noMealsFound = "noMealsFound".tr();
   static String deleteYourAccount = "deleteYourAccount".tr();
@@ -272,8 +264,7 @@ class AppStrings {
   static String writeYourReview = "writeYourReview".tr();
   static String pleaseEnterAReview = "pleaseEnterAReview".tr();
   static String submitReview = "submitReview".tr();
-  static String reviewSubmittedSuccessfully = "reviewSubmittedSuccessfully"
-      .tr();
+  static String reviewSubmittedSuccessfully = "reviewSubmittedSuccessfully".tr();
   static String thankYouForYourReview = "thankYouForYourReview".tr();
   static String pleaseEnterAValidPassword = "pleaseEnterAValidPassword".tr();
   static String passwordDoesNotMatch = "passwordDoesNotMatch".tr();
@@ -305,8 +296,7 @@ class AppStrings {
   static String notInGroupMessage = "notInGroupMessage".tr();
   static String joinGroupButton = "joinGroupButton".tr();
   static String friendRequests = "friendRequests".tr();
-  static String agreeToOurTermsAndConditions = "agreeToOurTermsAndConditions"
-      .tr();
+  static String agreeToOurTermsAndConditions = "agreeToOurTermsAndConditions".tr();
   static String noConversations = "noConversations".tr();
   static String noFriends = "noFriends".tr();
   static String cameraPermissionRequired = "cameraPermissionRequired".tr();
@@ -314,9 +304,14 @@ class AppStrings {
   static String noUsersFound = "noUsersFound".tr();
   static String noFriendRequests = "noFriendRequests".tr();
   static String back = "back".tr();
-  static String lastMatchedMeal2 = "Last Matched Meal".tr();
-  static String likedRestaurants3 = "Liked Restaurants".tr();
-  static String accountOwnership = "Account Ownership".tr();
-  static String aboutRc = "About RC ".tr();
-  static String getHelp = "Get Help".tr();
+  static String accountOwnership = "accountOwnership".tr();
+  static String aboutRc = "aboutRc".tr();
+  static String getHelp = "getHelp".tr();
+  static String yourAccount = "yourAccount".tr();
+  static String confirmation = "confirmation".tr();
+  static String confirmDeleteAccount = "confirmDeleteAccount".tr();
+  static String confirm = "confirm".tr();
+  static String removeAccount = "removeAccount".tr();
+  static String unExpectedError = "unExpectedError".tr();
+  static String guest = "guest".tr();
 }

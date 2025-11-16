@@ -9,6 +9,7 @@ import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
 import 'package:restaurant_calorie/core/shared/wishlist/logic/wishlist_cubit.dart';
 import 'package:restaurant_calorie/features/accept_friend_request/logic/accept_friend_cubit.dart';
 import 'package:restaurant_calorie/features/accept_friend_request/ui/accept_friend_request_screen.dart';
+import 'package:restaurant_calorie/features/account_ownership/ui/account_ownership_screen.dart';
 import 'package:restaurant_calorie/features/add_new_friend/logic/all_users_cubit.dart';
 import 'package:restaurant_calorie/features/change_password/logic/change_password_cubit.dart';
 import 'package:restaurant_calorie/features/chat/logic/chat_cubit.dart';
@@ -22,11 +23,13 @@ import 'package:restaurant_calorie/features/community/logic/stories_cubit.dart';
 import 'package:restaurant_calorie/features/create_group/logic/create_group_cubit.dart';
 import 'package:restaurant_calorie/features/create_group/logic/my_friends_cubit.dart';
 import 'package:restaurant_calorie/features/create_group/logic/selected_friends_cubit.dart';
+import 'package:restaurant_calorie/features/delete_account/ui/delete_account_screen.dart';
 import 'package:restaurant_calorie/features/edit_profile/ui/edit_profile_screen.dart';
 import 'package:restaurant_calorie/features/filter_result/logic/filter_result_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/logic/forgot_password_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/forget_password_screen.dart';
+import 'package:restaurant_calorie/features/home/logic/address_cubit.dart';
 import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
 import 'package:restaurant_calorie/features/liked_meals/ui/liked_meals_screen.dart';
 import 'package:restaurant_calorie/features/login/logic/login_cubit.dart';
@@ -95,25 +98,47 @@ class AppRouter {
           ),
         );
       case Routes.loginScreen:
-        return MaterialPageRoute(
-          builder: (context) => MultiBlocProvider(
+        return PageRouteBuilder(
+          settings: settings,
+          pageBuilder: (_, animation, __) => MultiBlocProvider(
             providers: [
+              BlocProvider.value(value: getIt<BottomNavigationCubit>()),
               BlocProvider(create: (context) => getIt<LoginCubit>()),
               BlocProvider.value(value: getIt<ProfileCubit>()),
             ],
-            child: const LoginScreen(),
+            child: LoginScreen(desiredIndex: arguments as int?),
           ),
+          transitionsBuilder: (_, animation, __, child) {
+            final tween = Tween(
+              begin: const Offset(0, 1),
+              end: Offset.zero,
+            ).chain(CurveTween(curve: Curves.easeOutCubic));
+            return SlideTransition(position: animation.drive(tween), child: child);
+          },
         );
       case Routes.signupScreen:
-        return MaterialPageRoute(
-          builder: (context) =>
-              BlocProvider(create: (context) => getIt<SignupCubit>(), child: const SignupScreen()),
+        return PageRouteBuilder(
+          settings: settings,
+          pageBuilder: (_, animation, __) => MultiBlocProvider(
+            providers: [
+              BlocProvider.value(value: getIt<BottomNavigationCubit>()),
+              BlocProvider(create: (context) => getIt<SignupCubit>()),
+            ],
+            child: SignupScreen(desiredIndex: arguments as int?),
+          ),
+          transitionsBuilder: (_, animation, __, child) {
+            final tween = Tween(
+              begin: const Offset(0, 1),
+              end: Offset.zero,
+            ).chain(CurveTween(curve: Curves.easeOutCubic));
+            return SlideTransition(position: animation.drive(tween), child: child);
+          },
         );
       case Routes.mainScreens:
         return MaterialPageRoute(
           builder: (context) => MultiBlocProvider(
             providers: [
-              BlocProvider(create: (context) => getIt<BottomNavigationCubit>()),
+              BlocProvider.value(value: getIt<BottomNavigationCubit>()),
               BlocProvider(create: (context) => getIt<MealsCubit>()),
               BlocProvider(create: (context) => getIt<UserNearbyMealsCubit>()),
               BlocProvider(create: (context) => getIt<MatchCubit>()),
@@ -125,6 +150,7 @@ class AppRouter {
               BlocProvider(create: (context) => getIt<StoriesCubit>()),
               BlocProvider(create: (context) => getIt<MyStoriesCubit>()),
               BlocProvider(create: (context) => getIt<DeleteUserCubit>()),
+              BlocProvider(create: (context) => getIt<AddressCubit>()),
               BlocProvider.value(value: getIt<AllUsersCubit>()),
               BlocProvider.value(value: getIt<MyFriendsCubit>()),
               BlocProvider.value(value: getIt<UserCubit>()),
@@ -312,6 +338,18 @@ class AppRouter {
           builder: (context) => BlocProvider(
             create: (context) => getIt<AcceptFriendCubit>(),
             child: AcceptFriendRequestScreen(),
+          ),
+        );
+      case Routes.accountOwnershipScreen:
+        return MaterialPageRoute(builder: (context) => const AccountOwnershipScreen());
+      case Routes.deleteAccountScreen:
+        return MaterialPageRoute(
+          builder: (context) => MultiBlocProvider(
+            providers: [
+              BlocProvider.value(value: getIt<ProfileCubit>()),
+              BlocProvider(create: (context) => getIt<DeleteUserCubit>()),
+            ],
+            child: const DeleteAccountScreen(),
           ),
         );
       default:

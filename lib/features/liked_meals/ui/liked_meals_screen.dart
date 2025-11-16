@@ -5,6 +5,7 @@ import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/shared/wishlist/logic/wishlist_cubit.dart';
 import 'package:restaurant_calorie/core/shared/wishlist/logic/wishlist_state.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
 import 'package:restaurant_calorie/core/widgets/meal_vertical_item.dart';
@@ -40,6 +41,14 @@ class LikedMealsScreen extends StatelessWidget {
               separatorBuilder: (context, index) => 12.margin,
             ),
             success: (wishlist) {
+              if (wishlist.isEmpty) {
+                return Center(
+                  child: Text(
+                    AppStrings.noMealsFound,
+                    style: TextStyles.font16Medium.copyWith(color: ColorsManager.primary),
+                  ),
+                );
+              }
               return ListView.separated(
                 padding: const EdgeInsetsDirectional.all(16),
                 itemBuilder: (context, index) {

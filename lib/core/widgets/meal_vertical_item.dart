@@ -47,53 +47,54 @@ class MealVerticalItem extends StatelessWidget {
                         height: constraints.maxHeight,
                       ),
                     ),
-                    PositionedDirectional(
-                      top: 6,
-                      start: 6,
-                      child: BlocSelector<WishlistCubit, WishlistState, bool>(
-                        selector: (state) {
-                          return state.maybeWhen(
-                            success: (wishlist) => wishlist.any((item) => item.mealId == meal.id),
-                            orElse: () => false,
-                          );
-                        },
-                        builder: (context, isInWishlist) {
-                          return GestureDetector(
-                            onTap: () {
-                              final wishlistCubit = context.read<WishlistCubit>();
+                    if (isLoggedInUser)
+                      PositionedDirectional(
+                        top: 6,
+                        start: 6,
+                        child: BlocSelector<WishlistCubit, WishlistState, bool>(
+                          selector: (state) {
+                            return state.maybeWhen(
+                              success: (wishlist) => wishlist.any((item) => item.mealId == meal.id),
+                              orElse: () => false,
+                            );
+                          },
+                          builder: (context, isInWishlist) {
+                            return GestureDetector(
+                              onTap: () {
+                                final wishlistCubit = context.read<WishlistCubit>();
 
-                              if (isInWishlist) {
-                                final currentWishlist = wishlistCubit.wishlist;
-                                final itemId = currentWishlist!
-                                    .firstWhere((item) => item.mealId == meal.id)
-                                    .id;
-                                wishlistCubit.removeFromWishlist(itemId);
-                              } else {
-                                wishlistCubit.addMealToWishlist(meal);
-                              }
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.8),
-                                    blurRadius: 2,
-                                    offset: Offset(0, 0),
-                                  ),
-                                ],
+                                if (isInWishlist) {
+                                  final currentWishlist = wishlistCubit.wishlist;
+                                  final itemId = currentWishlist!
+                                      .firstWhere((item) => item.mealId == meal.id)
+                                      .id;
+                                  wishlistCubit.removeFromWishlist(itemId);
+                                } else {
+                                  wishlistCubit.addMealToWishlist(meal);
+                                }
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.8),
+                                      blurRadius: 2,
+                                      offset: Offset(0, 0),
+                                    ),
+                                  ],
+                                ),
+                                padding: const EdgeInsetsDirectional.all(4),
+                                child: SvgPicture.asset(
+                                  isInWishlist ? AppAssets.favorite : AppAssets.heart,
+                                  matchTextDirection: true,
+                                ),
                               ),
-                              padding: const EdgeInsetsDirectional.all(4),
-                              child: SvgPicture.asset(
-                                isInWishlist ? AppAssets.favorite : AppAssets.heart,
-                                matchTextDirection: true,
-                              ),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
-                    ),
                   ],
                 ),
                 6.margin,

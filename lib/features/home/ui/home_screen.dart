@@ -11,6 +11,7 @@ import 'package:restaurant_calorie/core/shared/user/logic/user_cubit.dart';
 import 'package:restaurant_calorie/core/shared/wishlist/logic/wishlist_cubit.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/search_filter_widget.dart';
+import 'package:restaurant_calorie/features/home/logic/address_cubit.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/categories_list.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/home_list.dart';
 import 'package:restaurant_calorie/features/home/ui/widgets/home_list_skeleton.dart';
@@ -36,12 +37,18 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     final userCubit = context.read<UserCubit>();
+    context.read<AddressCubit>().getAddress();
     context.read<AdsCubit>().getAds();
-    context.read<ProfileCubit>().getProfile();
+    if (isLoggedInUser) {
+      context.read<ProfileCubit>().getProfile();
+      context.read<WishlistCubit>().getWishlist();
+    }
     context.read<MealsCubit>().getMeals();
-    context.read<WishlistCubit>().getWishlist();
     if (userCubit.currentLat != null && userCubit.currentLng != null) {
-      context.read<UserNearbyMealsCubit>().getNearbyMeals(userCubit.currentLat, userCubit.currentLng);
+      context.read<UserNearbyMealsCubit>().getNearbyMeals(
+        userCubit.currentLat,
+        userCubit.currentLng,
+      );
     }
   }
 
@@ -50,24 +57,32 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListView(
       padding: EdgeInsetsDirectional.fromSTEB(16, 16, 16, 90),
       children: [
-        // Row(
-        //   children: [
-        //     SvgPicture.asset(AppAssets.mapPin, width: 18, height: 18, matchTextDirection: true,),
-        //     6.margin,
-        //     Text(
-        //       AppStrings.locationDetails,
-        //       style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
-        //     ),
-        //     2.margin,
-        //     Icon(Icons.keyboard_arrow_down_sharp, color: const Color(0xFF6D6F6B)),
-        //     // const Spacer(),
-        //     // IconButton(
-        //     //   onPressed: () => context.pushNamed(Routes.notificationsScreen),
-        //     //   icon: Icon(Icons.notifications_none, size: 24, color: const Color(0xFF6D6F6B)),
-        //     // ),
-        //   ],
-        // ),
-        // 4.margin,
+        Row(
+          children: [
+            BlocBuilder<AddressCubit, String?>(
+              builder: (context, state) {
+                if (state == null) {
+                  return const SizedBox.shrink();
+                }
+                return Row(
+                  children: [
+                    SvgPicture.asset(
+                      AppAssets.mapPin,
+                      width: 18,
+                      height: 18,
+                      matchTextDirection: true,
+                    ),
+                    6.margin,
+                    Text(state, style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B))),
+                  ],
+                );
+              },
+            ),
+            // 2.margin,
+            // Icon(Icons.keyboard_arrow_down_sharp, color: const Color(0xFF6D6F6B)),
+          ],
+        ),
+        4.margin,
         Row(
           children: [
             Container(
@@ -79,7 +94,10 @@ class _HomeScreenState extends State<HomeScreen> {
             BlocBuilder<ProfileCubit, ProfileState>(
               builder: (context, state) {
                 return state.when(
-                  initial: () => SizedBox.shrink(),
+                  initial: () => Text(
+                    AppStrings.guest,
+                    style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
+                  ),
                   loading: () => Container(
                     width: 120,
                     height: 16,
@@ -99,9 +117,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
                     );
                   },
-                  error: (message) => SizedBox.shrink(),
+                  error: (message) => Text(
+                    AppStrings.guest,
+                    style: TextStyles.font14Medium.copyWith(color: const Color(0xFF252725)),
+                  ),
                 );
               },
+            ),
+            const Spacer(),
+            IconButton(
+              onPressed: () => context.pushNamed(Routes.notificationsScreen),
+              icon: Icon(Icons.notifications_none, size: 24, color: const Color(0xFF6D6F6B)),
             ),
           ],
         ),

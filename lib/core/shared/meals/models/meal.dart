@@ -9,11 +9,11 @@ class Meal {
   final String name;
   final double calories;
   final double price;
-  final String ingredients;
-  final double fat;
-  final double protein;
-  final double carbs;
-  final double veggiesPct;
+  final String? ingredients;
+  final double? fat;
+  final double? protein;
+  final double? carbs;
+  final double? veggiesPct;
   final int duration;
   final int persons;
   final String imageUrl;

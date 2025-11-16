@@ -15,9 +15,15 @@ class CategoriesList extends StatelessWidget {
       children: categories
           .map(
             (category) => GestureDetector(
-              onTap: () => context.pushNamed(Routes.restaurantsScreen, arguments: category.type),
+              onTap: () => context.pushNamed(
+                Routes.restaurantsScreen,
+                arguments: category.type,
+              ),
               child: Container(
-                padding: EdgeInsetsDirectional.symmetric(vertical: 4, horizontal: 8),
+                padding: EdgeInsetsDirectional.symmetric(
+                  vertical: 4,
+                  horizontal: 6,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(8),
@@ -34,14 +40,16 @@ class CategoriesList extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Image.asset(category.image, width: 40, height: 40),
+                    Image.asset(category.image, width: 38, height: 38),
                     12.margin,
                     Text(
                       category.name,
                       textAlign: TextAlign.center,
                       overflow: TextOverflow.ellipsis,
                       maxLines: 2,
-                      style: TextStyles.font12Medium.copyWith(color: const Color(0xFF4E504D)),
+                      style: TextStyles.font12Medium.copyWith(
+                        color: const Color(0xFF4E504D),
+                      ),
                     ),
                   ],
                 ),

@@ -29,7 +29,7 @@ class OfferCard extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsetsDirectional.all(20),
+      padding: const EdgeInsetsDirectional.all(16),
       margin: const EdgeInsetsDirectional.symmetric(horizontal: 4, vertical: 8),
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -70,13 +70,18 @@ class OfferCard extends StatelessWidget {
               8.margin,
               AppButton(
                 buttonText: AppStrings.seeNow,
-                onPressed: () => context.pushNamed(Routes.restaurantDetailsScreen, arguments: ad.restaurant),
+                onPressed: () =>
+                    context.pushNamed(Routes.restaurantDetailsScreen, arguments: ad.restaurant),
                 textStyle: TextStyles.font14Medium.copyWith(color: Colors.white),
                 icon: SvgPicture.asset(AppAssets.arrowRight, matchTextDirection: true),
               ),
             ],
           ),
-          ImageNetwork(url: ad.imageUrl, errorWidget: SizedBox.shrink()),
+          SizedBox(
+            width: 100,
+            height: 100,
+            child: ImageNetwork(url: ad.imageUrl, errorWidget: SizedBox.shrink()),
+          ),
           // Image.asset(ad.image),
         ],
       ),

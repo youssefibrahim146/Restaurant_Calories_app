@@ -29,11 +29,11 @@ void main() async {
       supportedLocales: const [Locale('en'), Locale('ar')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      // child: DevicePreview(
-      //   enabled: !kReleaseMode,
-      //   builder: (context) => RCApp(appRouter: AppRouter()),
-      // ),
-      child: RCApp(appRouter: AppRouter()),
+      child: DevicePreview(
+        enabled: !kReleaseMode,
+        builder: (context) => RCApp(appRouter: AppRouter()),
+      ),
+      // child: RCApp(appRouter: AppRouter()),
     ),
   );
 }

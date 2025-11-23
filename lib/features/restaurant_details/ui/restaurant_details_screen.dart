@@ -43,7 +43,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
     return Scaffold(
       appBar: CommonAppBar(
         title: widget.restaurant.name,
-        actionIcon: SvgPicture.asset(AppAssets.favorite, matchTextDirection: true,),
+        actionIcon: SvgPicture.asset(AppAssets.favorite, matchTextDirection: true),
       ),
       body: ListView(
         padding: EdgeInsetsDirectional.all(16),
@@ -73,36 +73,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                 ? null
                 : '${calculateDistance(userCubit.currentLat, userCubit.currentLng, widget.restaurant.latitude, widget.restaurant.longitude)!.toStringAsFixed(1)}km away',
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                widget.restaurant.type == RestaurantType.coffeeShop
-                    ? '${widget.restaurant.name}${AppStrings.sDrinks}'
-                    : '${widget.restaurant.name}${AppStrings.sMeals}',
-                style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF252725)),
-              ),
-              TextButton(
-                onPressed: () {
-                  context.pushNamed(
-                    Routes.mealsScreen,
-                    arguments: MealsArguments(
-                      meals: widget.restaurant.meals!,
-                      title: widget.restaurant.name,
-                      type: widget.restaurant.type,
-                      restaurant: widget.restaurant,
-                    ),
-                  );
-                },
-                child: Text(
-                  AppStrings.seeAll,
-                  style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
-                ),
-              ),
-            ],
-          ),
-          4.margin,
-          MealList(meals: widget.restaurant.meals!.take(5).toList(), restaurant: widget.restaurant),
+          if (widget.restaurant.meals!.isNotEmpty) _buildMealsSection(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -144,6 +115,46 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildMealsSection() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: Text(
+                widget.restaurant.type == RestaurantType.coffeeShop
+                    ? '${widget.restaurant.name}${AppStrings.sDrinks}'
+                    : '${widget.restaurant.name}${AppStrings.sMeals}',
+                style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF252725)),
+                maxLines: 2,
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                context.pushNamed(
+                  Routes.mealsScreen,
+                  arguments: MealsArguments(
+                    meals: widget.restaurant.meals!,
+                    title: widget.restaurant.name,
+                    type: widget.restaurant.type,
+                    restaurant: widget.restaurant,
+                  ),
+                );
+              },
+              child: Text(
+                AppStrings.seeAll,
+                style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
+              ),
+            ),
+          ],
+        ),
+        4.margin,
+        MealList(meals: widget.restaurant.meals!.take(5).toList(), restaurant: widget.restaurant),
+      ],
     );
   }
 }

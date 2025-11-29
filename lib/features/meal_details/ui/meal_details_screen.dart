@@ -26,7 +26,7 @@ class MealDetailsScreen extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.mealDetails,
-        actionIcon: SvgPicture.asset(AppAssets.favorite, matchTextDirection: true,),
+        actionIcon: SvgPicture.asset(AppAssets.favorite, matchTextDirection: true),
       ),
       body: ListView(
         padding: EdgeInsetsDirectional.all(16),
@@ -42,8 +42,8 @@ class MealDetailsScreen extends StatelessWidget {
                 radius: 15,
                 backgroundImage: ImageNetwork.imageProvider(
                   arguments.restaurant != null
-                      ? arguments.restaurant!.imageUrl
-                      : arguments.meal.restaurant!.imageUrl,
+                      ? arguments.restaurant!.imageUrl ?? ''
+                      : arguments.meal.restaurant!.imageUrl ?? '',
                 ),
               ),
               4.margin,
@@ -56,11 +56,15 @@ class MealDetailsScreen extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              if (userCubit.currentLat != null && userCubit.currentLng != null)
-                Text(
-                  '${calculateDistance(userCubit.currentLat, userCubit.currentLng, arguments.restaurant != null ? arguments.restaurant!.latitude : arguments.meal.restaurant!.latitude, arguments.restaurant != null ? arguments.restaurant!.longitude : arguments.meal.restaurant!.longitude)!.toStringAsFixed(1)}${AppStrings.kmAway}',
-                  style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
-                ),
+              buildDistance(
+                userCubit,
+                arguments.restaurant != null
+                    ? arguments.restaurant!.latitude
+                    : arguments.meal.restaurant!.latitude,
+                arguments.restaurant != null
+                    ? arguments.restaurant!.longitude
+                    : arguments.meal.restaurant!.longitude,
+              ),
               const Spacer(),
               RichText(
                 text: TextSpan(
@@ -84,7 +88,7 @@ class MealDetailsScreen extends StatelessWidget {
                 arguments.meal.name,
                 style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF252725)),
               ),
-              SvgPicture.asset(AppAssets.send, height: 30, width: 30, matchTextDirection: true,),
+              SvgPicture.asset(AppAssets.send, height: 30, width: 30, matchTextDirection: true),
             ],
           ),
           12.margin,
@@ -110,28 +114,30 @@ class MealDetailsScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppStrings.chooseSize,
-                    style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
-                  ),
-                  8.margin,
-                  SelectableCircles(items: [arguments.meal.size[0]]),
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppStrings.singleOrDouble,
-                    style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
-                  ),
-                  8.margin,
-                  SelectableCircles(items: [arguments.meal.option[0]]),
-                ],
-              ),
+              if (arguments.meal.size != null)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppStrings.chooseSize,
+                      style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
+                    ),
+                    8.margin,
+                    SelectableCircles(items: [arguments.meal.size![0]]),
+                  ],
+                ),
+              if (arguments.meal.option != null)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppStrings.singleOrDouble,
+                      style: TextStyles.font16Medium.copyWith(color: const Color(0xFF252725)),
+                    ),
+                    8.margin,
+                    SelectableCircles(items: [arguments.meal.option![0]]),
+                  ],
+                ),
             ],
           ),
           24.margin,
@@ -146,7 +152,7 @@ class MealDetailsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset(AppAssets.caloriesIcon, matchTextDirection: true,),
+                    SvgPicture.asset(AppAssets.caloriesIcon, matchTextDirection: true),
                     4.margin,
                     Text(
                       AppStrings.totalCalories,
@@ -176,5 +182,19 @@ class MealDetailsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget buildDistance(UserCubit userCubit, double? latitude, double? longitude) {
+    if (userCubit.currentLat != null &&
+        userCubit.currentLng != null &&
+        latitude != null &&
+        longitude != null) {
+      return Text(
+        '${calculateDistance(userCubit.currentLat, userCubit.currentLng, arguments.restaurant != null ? arguments.restaurant!.latitude : arguments.meal.restaurant!.latitude, arguments.restaurant != null ? arguments.restaurant!.longitude : arguments.meal.restaurant!.longitude)!.toStringAsFixed(1)}km away',
+        style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
+      );
+    } else {
+      return SizedBox.shrink();
+    }
   }
 }

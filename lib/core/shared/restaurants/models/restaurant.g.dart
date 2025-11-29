@@ -9,11 +9,11 @@ part of 'restaurant.dart';
 Restaurant _$RestaurantFromJson(Map<String, dynamic> json) => Restaurant(
   id: json['id'] as String,
   name: json['name'] as String,
-  longitude: (json['longitude'] as num).toDouble(),
-  latitude: (json['latitude'] as num).toDouble(),
+  longitude: (json['longitude'] as num?)?.toDouble(),
+  latitude: (json['latitude'] as num?)?.toDouble(),
   type: $enumDecode(_$RestaurantTypeEnumMap, json['type']),
   rating: (json['rating'] as num).toDouble(),
-  imageUrl: json['imageUrl'] as String,
+  imageUrl: json['imageUrl'] as String?,
   meals: (json['meals'] as List<dynamic>?)
       ?.map((e) => Meal.fromJson(e as Map<String, dynamic>))
       .toList(),

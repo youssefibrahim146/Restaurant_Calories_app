@@ -14,13 +14,13 @@ class Meal {
   final double? protein;
   final double? carbs;
   final double? veggiesPct;
-  final int duration;
-  final int persons;
+  final int? duration;
+  final int? persons;
   final String imageUrl;
   final String restaurantId;
   final Restaurant? restaurant;
-  final String size;
-  final String option;
+  final String? size;
+  final String? option;
 
   Meal({
     required this.id,

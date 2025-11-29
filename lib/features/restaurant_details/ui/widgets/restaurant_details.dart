@@ -6,8 +6,8 @@ import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:shimmer/shimmer.dart';
 
 class RestaurantDetails extends StatelessWidget {
-  final double latitude;
-  final double longitude;
+  final double? latitude;
+  final double? longitude;
   final String restaurantName;
   final double rating;
   final int reviewsCount;

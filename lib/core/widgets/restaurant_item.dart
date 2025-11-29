@@ -36,7 +36,7 @@ class RestaurantItem extends StatelessWidget {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(4),
                       child: ImageNetwork(
-                        url: restaurant.imageUrl,
+                        url: restaurant.imageUrl ?? '',
                         width: constraints.maxWidth * 0.3,
                         height: constraints.maxHeight,
                       ),

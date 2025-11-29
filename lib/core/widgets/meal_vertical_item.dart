@@ -132,7 +132,9 @@ class MealVerticalItem extends StatelessWidget {
                           CircleAvatar(
                             radius: 12,
                             backgroundImage: ImageNetwork.imageProvider(
-                              restaurant != null ? restaurant!.imageUrl : meal.restaurant!.imageUrl,
+                              restaurant != null
+                                  ? restaurant!.imageUrl ?? ''
+                                  : meal.restaurant!.imageUrl ?? '',
                             ),
                           ),
                           4.margin,
@@ -143,11 +145,11 @@ class MealVerticalItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          if (userCubit.currentLat != null && userCubit.currentLng != null)
-                            Text(
-                              '${calculateDistance(userCubit.currentLat, userCubit.currentLng, restaurant != null ? restaurant!.latitude : meal.restaurant!.latitude, restaurant != null ? restaurant!.longitude : meal.restaurant!.longitude)!.toStringAsFixed(1)}km away',
-                              style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
-                            ),
+                          buildDistance(
+                            userCubit,
+                            restaurant != null ? restaurant!.latitude : meal.restaurant!.latitude,
+                            restaurant != null ? restaurant!.longitude : meal.restaurant!.longitude,
+                          ),
                         ],
                       ),
                       8.margin,
@@ -180,5 +182,19 @@ class MealVerticalItem extends StatelessWidget {
         },
       ),
     );
+  }
+
+  Widget buildDistance(UserCubit userCubit, double? latitude, double? longitude) {
+    if (userCubit.currentLat != null &&
+        userCubit.currentLng != null &&
+        latitude != null &&
+        longitude != null) {
+      return Text(
+        '${calculateDistance(userCubit.currentLat, userCubit.currentLng, restaurant != null ? restaurant!.latitude : meal.restaurant!.latitude, restaurant != null ? restaurant!.longitude : meal.restaurant!.longitude)!.toStringAsFixed(1)}km away',
+        style: TextStyles.font12.copyWith(color: const Color(0xFFAFB2AE)),
+      );
+    } else {
+      return SizedBox.shrink();
+    }
   }
 }

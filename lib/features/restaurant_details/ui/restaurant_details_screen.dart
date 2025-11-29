@@ -51,7 +51,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: ImageNetwork(
-              url: widget.restaurant.imageUrl,
+              url: widget.restaurant.imageUrl ?? '',
               width: double.infinity,
               height: 150,
             ),

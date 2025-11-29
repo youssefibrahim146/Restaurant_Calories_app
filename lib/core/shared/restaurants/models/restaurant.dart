@@ -9,11 +9,11 @@ part 'restaurant.g.dart';
 class Restaurant {
   final String id;
   final String name;
-  final double longitude;
-  final double latitude;
+  final double? longitude;
+  final double? latitude;
   final RestaurantType type;
   final double rating;
-  final String imageUrl;
+  final String? imageUrl;
   List<Meal>? meals;
   List<Review>? reviews;
 

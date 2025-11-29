@@ -154,7 +154,7 @@ class MealHorizontalItem extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 15,
-                        backgroundImage: ImageNetwork.imageProvider(restaurant.imageUrl),
+                        backgroundImage: ImageNetwork.imageProvider(restaurant.imageUrl ?? ''),
                       ),
                       4.margin,
                       Expanded(

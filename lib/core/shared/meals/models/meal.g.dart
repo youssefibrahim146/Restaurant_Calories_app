@@ -16,15 +16,15 @@ Meal _$MealFromJson(Map<String, dynamic> json) => Meal(
   protein: (json['protein'] as num?)?.toDouble(),
   carbs: (json['carbs'] as num?)?.toDouble(),
   veggiesPct: (json['veggiesPct'] as num?)?.toDouble(),
-  duration: (json['duration'] as num).toInt(),
-  persons: (json['persons'] as num).toInt(),
+  duration: (json['duration'] as num?)?.toInt(),
+  persons: (json['persons'] as num?)?.toInt(),
   imageUrl: json['imageUrl'] as String,
   restaurantId: json['restaurantId'] as String,
   restaurant: json['restaurant'] == null
       ? null
       : Restaurant.fromJson(json['restaurant'] as Map<String, dynamic>),
-  size: json['size'] as String,
-  option: json['option'] as String,
+  size: json['size'] as String?,
+  option: json['option'] as String?,
 );
 
 Map<String, dynamic> _$MealToJson(Meal instance) => <String, dynamic>{

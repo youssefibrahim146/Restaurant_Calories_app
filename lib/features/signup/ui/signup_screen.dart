@@ -5,6 +5,7 @@ import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/widgets/email_and_password_fields.dart';
 import 'package:restaurant_calorie/features/signup/logic/signup_state.dart';
 import 'package:restaurant_calorie/features/signup/ui/widgets/signup_bloc_listener.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/helpers/constants.dart';
 import '../../../core/routing/routes.dart';
@@ -102,6 +103,18 @@ class SignupScreen extends StatelessWidget {
                                               decorationColor: const Color(0xFF306C30),
                                               decoration: TextDecoration.underline,
                                             ),
+                                            recognizer: TapGestureRecognizer()
+                                              ..onTap = () async {
+                                                final Uri url = Uri.parse(
+                                                  "https://docs.google.com/document/d/1VekTrdA2wF03jNT2ArT7QAHQnXhp0i7sXUxu3gnacJU/edit?usp=sharing",
+                                                );
+                                                if (!await launchUrl(
+                                                  url,
+                                                  mode: LaunchMode.externalApplication,
+                                                )) {
+                                                  throw Exception('Could not launch $url');
+                                                }
+                                              },
                                           ),
                                         ],
                                       ),

@@ -124,11 +124,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
-            const Spacer(),
-            IconButton(
-              onPressed: () => context.pushNamed(Routes.notificationsScreen),
-              icon: Icon(Icons.notifications_none, size: 24, color: const Color(0xFF6D6F6B)),
-            ),
+            // const Spacer(),
+            // IconButton(
+            //   onPressed: () => context.pushNamed(Routes.notificationsScreen),
+            //   icon: Icon(Icons.notifications_none, size: 24, color: const Color(0xFF6D6F6B)),
+            // ),
           ],
         ),
         // 12.margin,

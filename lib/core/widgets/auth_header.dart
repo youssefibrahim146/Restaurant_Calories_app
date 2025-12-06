@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/widgets/wavy_background.dart';
 
 import '../helpers/constants.dart';
@@ -26,10 +27,28 @@ class AuthHeader extends StatelessWidget {
             child: Image.asset(AppAssets.leaves, width: 200, height: 190),
           ),
         ),
-        Image.asset(
-          AppAssets.rcLogo,
-          width: MediaQuery.of(context).size.width * 0.6,
-          height: 120,
+        Image.asset(AppAssets.rcLogo, width: MediaQuery.of(context).size.width * 0.6, height: 120),
+        PositionedDirectional(
+          top: 16,
+          start: 16,
+          child: GestureDetector(
+            onTap: () {
+              Navigator.pop(context);
+            },
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 1.0),
+                shape: BoxShape.circle,
+              ),
+              child: SvgPicture.asset(
+                AppAssets.arrowLeft,
+                matchTextDirection: true,
+                width: 24,
+                height: 24,
+              ),
+            ),
+          ),
         ),
       ],
     );

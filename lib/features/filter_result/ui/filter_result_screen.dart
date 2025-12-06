@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/common_app_bar.dart';
 import 'package:restaurant_calorie/core/widgets/meal_vertical_item_skeleton.dart';
@@ -132,7 +133,7 @@ class _FilterResultScreenState extends State<FilterResultScreen> {
                       children: [
                         TextSpan(
                           text: AppStrings.noResults,
-                          style: TextStyles.font16SemiBold.copyWith(color: const Color(0xFFFF4141)),
+                          style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
                         ),
                         TextSpan(text: AppStrings.matchYourSearch),
                       ],

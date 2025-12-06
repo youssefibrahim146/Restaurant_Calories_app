@@ -27,16 +27,16 @@ class HedaWidget extends StatelessWidget {
             ],
           ),
         ),
-        5.margin,
-        GradientIcon(
-          icon: Icons.favorite,
-          size: 16,
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF090855), Color(0xFF1C32AA)],
-          ),
-        ),
+        // 5.margin,
+        // GradientIcon(
+        //   icon: Icons.favorite,
+        //   size: 16,
+        //   gradient: LinearGradient(
+        //     begin: Alignment.topCenter,
+        //     end: Alignment.bottomCenter,
+        //     colors: [Color(0xFF090855), Color(0xFF1C32AA)],
+        //   ),
+        // ),
       ],
     );
   }

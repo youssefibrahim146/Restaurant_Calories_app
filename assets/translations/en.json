@@ -196,5 +196,6 @@
   "confirm": "confirm",
   "removeAccount": "Remove Account",
   "unExpectedError": "An unexpected error occurred. Please try again later.",
-  "guest": "Guest"
+  "guest": "Guest",
+  "language": "Language"
 }

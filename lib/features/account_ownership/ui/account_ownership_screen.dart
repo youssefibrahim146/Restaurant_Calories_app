@@ -11,6 +11,9 @@ class AccountOwnershipScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final accountOwnershipList = accountOwnership;
+
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.accountOwnership,
@@ -19,14 +22,14 @@ class AccountOwnershipScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsetsDirectional.all(16),
         child: Column(
-          children: accountOwnership
+          children: accountOwnershipList
               .map(
                 (item) => ProfileItemWidget(
                   icon: item.icon,
                   title: item.title,
                   type: item.type,
                   onTap: item.route != null ? () => context.pushNamed(item.route!) : null,
-                  last: accountOwnership.indexOf(item) == accountOwnership.length - 1,
+                  last: accountOwnershipList.indexOf(item) == accountOwnershipList.length - 1,
                 ),
               )
               .toList(),

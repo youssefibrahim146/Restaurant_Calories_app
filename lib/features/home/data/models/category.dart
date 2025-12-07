@@ -10,7 +10,7 @@ class Category {
   Category({required this.image, required this.name, required this.type});
 }
 
-List<Category> categories = [
+List<Category> get categories => [
   Category(
     image: AppAssets.luxuryRestaurantIcon,
     name: AppStrings.luxuryRestaurant,

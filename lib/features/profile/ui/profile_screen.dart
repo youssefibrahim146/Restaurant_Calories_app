@@ -35,6 +35,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    final ordersList = ordersDetails;
+    final actionsList = userActions;
+
     return SingleChildScrollView(
       padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 90),
       child: Column(
@@ -135,14 +139,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 10, vertical: 15),
               child: Column(
-                children: ordersDetails
+                children: ordersList
                     .map(
                       (item) => ProfileItemWidget(
                         icon: item.icon,
                         title: item.title,
                         type: item.type,
                         onTap: item.route != null ? () => context.pushNamed(item.route!) : null,
-                        last: ordersDetails.indexOf(item) == ordersDetails.length - 1,
+                        last: ordersList.indexOf(item) == ordersList.length - 1,
                       ),
                     )
                     .toList(),
@@ -189,13 +193,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ],
             ),
             child: Column(
-              children: userActions
+              children: actionsList
                   .map(
                     (item) => ProfileItemWidget(
                       icon: item.icon,
                       title: item.title,
                       type: item.type,
-                      last: userActions.indexOf(item) == userActions.length - 1,
+                      last: actionsList.indexOf(item) == actionsList.length - 1,
                       onTap: item.route != null
                           ? () => context.pushNamed(item.route!)
                           : item.title == AppStrings.deleteAccount
@@ -237,6 +241,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 onConfirmTap: () => context.read<LogoutCubit>().logout(),
                               );
                             }
+                          : item.title == AppStrings.language
+                          ? () {}
                           : null,
                     ),
                   )

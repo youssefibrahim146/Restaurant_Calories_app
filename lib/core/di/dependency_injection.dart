@@ -33,6 +33,7 @@ import 'package:restaurant_calorie/features/match/data/repo/match_repo.dart';
 import 'package:restaurant_calorie/features/nearby_result/logic/search_for_nearby_meals_cubit.dart';
 import 'package:restaurant_calorie/features/profile/data/repo/delete_user_repo.dart';
 import 'package:restaurant_calorie/features/profile/logic/delete_user_cubit.dart';
+import 'package:restaurant_calorie/features/profile/logic/localization_cubit.dart';
 import 'package:restaurant_calorie/features/restaurants/logic/restaurants_cubit.dart';
 import 'package:restaurant_calorie/features/submit_review/logic/submit_review_cubit.dart';
 
@@ -72,6 +73,9 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<ApiService>(() => ApiService(dio));
   getIt.registerLazySingleton<MapboxApiService>(() => MapboxApiService(dio));
   getIt.registerLazySingleton<SocketService>(() => SocketService());
+
+  // localization
+  getIt.registerLazySingleton<LocalizationCubit>(() => LocalizationCubit());
 
   // user
   getIt.registerLazySingleton<GetAllUsersRepo>(() => GetAllUsersRepo(getIt<ApiService>()));

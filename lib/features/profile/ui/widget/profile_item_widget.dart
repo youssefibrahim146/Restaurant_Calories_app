@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
+import 'package:restaurant_calorie/features/profile/logic/localization_cubit.dart';
 
 import '../../../../core/helpers/constants.dart';
 import '../../../../core/theming/colors.dart';
@@ -47,6 +49,25 @@ class ProfileItemWidget extends StatelessWidget {
                   ),
                 ),
               ),
+
+              if (type == ProfileItemType.language)
+                BlocBuilder<LocalizationCubit, Locale>(
+                  builder: (context, locale) {
+                    return DropdownButton<String>(
+                      value: locale.languageCode,
+                      underline: const SizedBox(),
+                      items: const [
+                        DropdownMenuItem(value: 'en', child: Text('English')),
+                        DropdownMenuItem(value: 'ar', child: Text('العربية')),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) {
+                          context.read<LocalizationCubit>().changeLanguage(value, context);
+                        }
+                      },
+                    );
+                  },
+                ),
               if (type == ProfileItemType.others)
                 RotatedBox(
                   quarterTurns: 2,

@@ -1,7 +1,7 @@
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/routing/routes.dart';
 
-enum ProfileItemType { settings, others }
+enum ProfileItemType { settings, language , others }
 
 class ProfileItemModel {
   final String title;
@@ -12,7 +12,7 @@ class ProfileItemModel {
   ProfileItemModel({required this.title, required this.icon, this.route, required this.type});
 }
 
-List<ProfileItemModel> ordersDetails = [
+List<ProfileItemModel> get ordersDetails => [
   // ProfileItemModel(
   //   title: 'Last Matched Meal',
   //   icon: AppAssets.bowlSteam,
@@ -39,7 +39,7 @@ List<ProfileItemModel> ordersDetails = [
   // ),
 ];
 
-List<ProfileItemModel> settings = [
+List<ProfileItemModel> get settings => [
   // ProfileItemModel(
   //   title: 'Notifications',
   //   icon: AppAssets.notification,
@@ -48,13 +48,18 @@ List<ProfileItemModel> settings = [
   ProfileItemModel(title: 'Language', icon: AppAssets.translateIcon, type: ProfileItemType.others),
 ];
 
-List<ProfileItemModel> userActions = [
+List<ProfileItemModel> get userActions => [
   // ProfileItemModel(
   //   title: AppStrings.changePassword,
   //   icon: AppAssets.changePasswordIcon,
   //   type: ProfileItemType.others,
   //   route: Routes.changePasswordScreen,
   // ),
+  ProfileItemModel(
+    title: AppStrings.language,
+    icon: AppAssets.translateIcon,
+    type: ProfileItemType.language,
+  ),
   ProfileItemModel(
     title: AppStrings.accountOwnership,
     icon: AppAssets.settingIcon,
@@ -83,7 +88,7 @@ List<ProfileItemModel> userActions = [
   // ),
 ];
 
-List<ProfileItemModel> accountOwnership = [
+List<ProfileItemModel> get accountOwnership => [
   ProfileItemModel(
     title: AppStrings.changePassword,
     icon: AppAssets.changePasswordIcon,

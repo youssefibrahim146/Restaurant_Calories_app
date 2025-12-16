@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:restaurant_calorie/features/location_search/data/networking/mapbox_api_constants.dart';
+import 'package:restaurant_calorie/features/profile/logic/localization_cubit.dart';
 import 'package:restaurant_calorie/rc_app.dart';
 
 import 'core/di/dependency_injection.dart';
@@ -20,6 +21,7 @@ void main() async {
   await setupGetIt();
   await checkIsLaunchedBefore();
   await checkIsLoggedIn();
+  await getLocale();
   Bloc.observer = AppBlocObserver();
   MapboxOptions.setAccessToken(
     kReleaseMode ? MapboxApiConstants.kMapboxApiKey : MapboxApiConstants.apiKey,
@@ -29,9 +31,13 @@ void main() async {
       supportedLocales: const [Locale('en'), Locale('ar')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      child: DevicePreview(
-        enabled: !kReleaseMode,
-        builder: (context) => RCApp(appRouter: AppRouter()),
+      startLocale: currentLocale,
+      child: BlocProvider(
+        create: (context) => getIt<LocalizationCubit>(),
+        child: DevicePreview(
+          enabled: !kReleaseMode,
+          builder: (context) => RCApp(appRouter: AppRouter()),
+        ),
       ),
       // child: RCApp(appRouter: AppRouter()),
     ),
@@ -48,4 +54,30 @@ Future<void> checkIsLoggedIn() async {
   if (token.isNotEmpty && !JwtDecoder.isExpired(token)) {
     isLoggedInUser = true;
   }
+}
+
+Future<void> getLocale() async {
+  String languageCode = await SharedPrefHelper.getString(SharedPrefKeys.appLanguage);
+
+  if (languageCode.isEmpty) {
+    final deviceLocale = PlatformDispatcher.instance.locale;
+    final supported = [const Locale('en'), const Locale('ar')];
+
+    final mappedLocale = _getSupportedLocale(deviceLocale, supported);
+    languageCode = mappedLocale.languageCode;
+
+    await SharedPrefHelper.setData(SharedPrefKeys.appLanguage, languageCode);
+  }
+
+  currentLocale = Locale(languageCode);
+}
+
+Locale _getSupportedLocale(Locale deviceLocale, List<Locale> supportedLocales) {
+  for (final locale in supportedLocales) {
+    if (locale == deviceLocale) return locale;
+  }
+  for (final locale in supportedLocales) {
+    if (locale.languageCode == deviceLocale.languageCode) return locale;
+  }
+  return supportedLocales.first;
 }

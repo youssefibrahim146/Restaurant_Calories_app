@@ -3,6 +3,7 @@ import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/networking/api_result.dart';
 import 'package:restaurant_calorie/core/shared/meals/models/meal.dart';
 import 'package:restaurant_calorie/core/shared/meals/repo/meals_repo.dart';
+import 'package:restaurant_calorie/core/shared/restaurants/models/restaurant.dart';
 
 import '../../user/logic/user_cubit.dart';
 import 'user_nearby_meals_state.dart';
@@ -37,5 +38,19 @@ class UserNearbyMealsCubit extends Cubit<UserNearbyMealsState> {
       },
       failure: (error) => emit(UserNearbyMealsState.error(error.message!)),
     );
+  }
+
+  Set<Restaurant> getRestaurantsFromMeals(List<Meal>? meals) {
+    final Set<Restaurant> restaurants = <Restaurant>{};
+    if (meals != null) {
+      for (var meal in meals) {
+        if (meal.restaurant != null &&
+            meal.restaurant!.latitude != null &&
+            meal.restaurant!.longitude != null) {
+          restaurants.add(meal.restaurant!);
+        }
+      }
+    }
+    return restaurants;
   }
 }

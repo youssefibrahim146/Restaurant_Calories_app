@@ -95,6 +95,7 @@ class AppAssets {
   static const String filterTick = "$baseIconsUrl/filter_tick.svg";
   static const String repeatCircle = "$baseIconsUrl/repeat_circle.svg";
   static const String marker = "$baseIconsUrl/marker.png";
+  static const String restaurantMarker = "$baseIconsUrl/restaurant_marker.png";
   static const String notificationsIcon = "$baseIconsUrl/bell.svg";
   static const String myLocation = "$baseIconsUrl/my_location.png";
   static const String sendButton = "$baseIconsUrl/send_button.svg";

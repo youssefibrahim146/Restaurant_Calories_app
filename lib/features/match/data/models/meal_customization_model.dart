@@ -6,7 +6,7 @@ class MealCustomizationModel {
   MealCustomizationModel({required this.title});
 }
 
-List<MealCustomizationModel> mealCustomizations = [
+List<MealCustomizationModel> get mealCustomizations => [
   MealCustomizationModel(title: AppStrings.noBread),
   MealCustomizationModel(title: AppStrings.lowFat),
   MealCustomizationModel(title: AppStrings.highProtein),

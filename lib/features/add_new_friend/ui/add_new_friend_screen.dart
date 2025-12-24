@@ -48,20 +48,20 @@ class _AddNewFriendScreenState extends State<AddNewFriendScreen> {
     return Scaffold(
       appBar: CommonAppBar(
         title: AppStrings.addNewFriend,
-        actionIcon: GestureDetector(
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => MultiBlocProvider(
-                providers: [
-                  BlocProvider(create: (context) => getIt<AcceptFriendCubit>()),
-                  BlocProvider.value(value: context.read<MyFriendsCubit>()),
-                ],
-                child: AcceptFriendRequestScreen(),
-              ),
-            ),
-          ),
-          child: SvgPicture.asset(AppAssets.profileAddFilledIcon, matchTextDirection: true),
-        ),
+        // actionIcon: GestureDetector(
+        //   onTap: () => Navigator.of(context).push(
+        //     MaterialPageRoute(
+        //       builder: (_) => MultiBlocProvider(
+        //         providers: [
+        //           BlocProvider(create: (context) => getIt<AcceptFriendCubit>()),
+        //           BlocProvider.value(value: context.read<MyFriendsCubit>()),
+        //         ],
+        //         child: AcceptFriendRequestScreen(),
+        //       ),
+        //     ),
+        //   ),
+        //   child: SvgPicture.asset(AppAssets.profileAddFilledIcon, matchTextDirection: true),
+        // ),
       ),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(16),

@@ -10,43 +10,39 @@ class CategoriesList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: categories
-          .map(
-            (category) => GestureDetector(
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: categories.map(
+              (category) => Expanded(
+            child: GestureDetector(
               onTap: () => context.pushNamed(
                 Routes.restaurantsScreen,
                 arguments: category.type,
               ),
               child: Container(
-                padding: EdgeInsetsDirectional.symmetric(
-                  vertical: 4,
-                  horizontal: 6,
-                ),
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(8),
-                  boxShadow: [
+                  boxShadow: const [
                     BoxShadow(
-                      color: const Color(0x0A000000),
-                      offset: Offset(0, 0),
+                      color: Color(0x0A000000),
                       blurRadius: 4,
-                      spreadRadius: 0,
                     ),
                   ],
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Image.asset(category.image, width: 38, height: 38),
                     12.margin,
                     Text(
                       category.name,
                       textAlign: TextAlign.center,
-                      overflow: TextOverflow.ellipsis,
                       maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyles.font12Medium.copyWith(
                         color: const Color(0xFF4E504D),
                       ),
@@ -55,8 +51,9 @@ class CategoriesList extends StatelessWidget {
                 ),
               ),
             ),
-          )
-          .toList(),
+          ),
+        ).toList(),
+      ),
     );
     // return SizedBox(
     //   height: 100,

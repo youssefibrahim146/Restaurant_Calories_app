@@ -87,12 +87,22 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
   }
 
   Future<void> _pickFromGallery() async {
+    final status = await Permission.photos.request();
+    if (!status.isGranted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Photo permission required")),
+      );
+      return;
+    }
+
     final picker = ImagePicker();
     final picked = await picker.pickImage(source: ImageSource.gallery);
+
     if (picked != null) {
       context.read<AddStoryCubit>().setImage(File(picked.path));
     }
   }
+
 
   Future<void> _takePhoto(BuildContext context) async {
     if (_cameraController != null && _cameraController!.value.isInitialized) {

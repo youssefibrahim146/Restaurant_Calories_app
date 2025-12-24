@@ -8,7 +8,7 @@ class MealTypeModel {
   MealTypeModel({required this.title, required this.image, required this.selectedImage});
 }
 
-List<MealTypeModel> mealTypes = [
+List<MealTypeModel> get mealTypes => [
   MealTypeModel(
     image: AppAssets.breakfastImage,
     selectedImage: AppAssets.breakfastImageSelected,

@@ -48,29 +48,30 @@ class MealHorizontalItem extends StatelessWidget {
                     child: ImageNetwork(url: meal.imageUrl),
                   ),
                 ),
-                PositionedDirectional(
-                  top: 8,
-                  start: 8,
-                  child: Container(
-                    padding: EdgeInsetsDirectional.all(4),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: RichText(
-                      text: TextSpan(
-                        text: '${meal.price} ',
-                        style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
-                        children: [
-                          TextSpan(
-                            text: AppStrings.currency,
-                            style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
-                          ),
-                        ],
+                if (meal.price != null)
+                  PositionedDirectional(
+                    top: 8,
+                    start: 8,
+                    child: Container(
+                      padding: EdgeInsetsDirectional.all(4),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: RichText(
+                        text: TextSpan(
+                          text: '${meal.price} ',
+                          style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
+                          children: [
+                            TextSpan(
+                              text: AppStrings.currency,
+                              style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
                 if (isLoggedInUser)
                   PositionedDirectional(
                     top: 8,
@@ -143,10 +144,11 @@ class MealHorizontalItem extends StatelessWidget {
                         matchTextDirection: true,
                       ),
                       2.margin,
-                      Text(
-                        '${meal.calories} ${AppStrings.kcal}',
-                        style: TextStyles.font12Medium.copyWith(color: const Color(0xFF6D6F6B)),
-                      ),
+                      if (meal.calories != null)
+                        Text(
+                          '${meal.calories} ${AppStrings.kcal}',
+                          style: TextStyles.font12Medium.copyWith(color: const Color(0xFF6D6F6B)),
+                        ),
                     ],
                   ),
                   4.margin,

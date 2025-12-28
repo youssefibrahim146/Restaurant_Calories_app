@@ -11,7 +11,7 @@ class Restaurant {
   final String name;
   final double? longitude;
   final double? latitude;
-  final RestaurantType type;
+  final RestaurantType? type;
   final double rating;
   final String? imageUrl;
   List<Meal>? meals;

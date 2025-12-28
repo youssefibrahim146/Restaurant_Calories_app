@@ -120,10 +120,13 @@ class MealVerticalItem extends StatelessWidget {
                             matchTextDirection: true,
                           ),
                           2.margin,
-                          Text(
-                            '${meal.calories} ${AppStrings.kcal}',
-                            style: TextStyles.font12Medium.copyWith(color: const Color(0xFF6D6F6B)),
-                          ),
+                          if (meal.calories != null)
+                            Text(
+                              '${meal.calories} ${AppStrings.kcal}',
+                              style: TextStyles.font12Medium.copyWith(
+                                color: const Color(0xFF6D6F6B),
+                              ),
+                            ),
                         ],
                       ),
                       4.margin,
@@ -153,26 +156,29 @@ class MealVerticalItem extends StatelessWidget {
                         ],
                       ),
                       8.margin,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          RichText(
-                            text: TextSpan(
-                              text: '${meal.price} ',
-                              style: TextStyles.font16SemiBold.copyWith(
-                                color: ColorsManager.primary,
-                              ),
-                              children: [
-                                TextSpan(
-                                  text: AppStrings.currency,
-                                  style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
+                      if (meal.price != null)
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            RichText(
+                              text: TextSpan(
+                                text: '${meal.price} ',
+                                style: TextStyles.font16SemiBold.copyWith(
+                                  color: ColorsManager.primary,
                                 ),
-                              ],
+                                children: [
+                                  TextSpan(
+                                    text: AppStrings.currency,
+                                    style: TextStyles.font12.copyWith(
+                                      color: const Color(0xFF6D6F6B),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          SvgPicture.asset(AppAssets.send, matchTextDirection: true),
-                        ],
-                      ),
+                            SvgPicture.asset(AppAssets.send, matchTextDirection: true),
+                          ],
+                        ),
                     ],
                   ),
                 ),

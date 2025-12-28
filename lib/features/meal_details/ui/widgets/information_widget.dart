@@ -7,7 +7,7 @@ import 'package:restaurant_calorie/core/theming/styles.dart';
 class InformationWidget extends StatelessWidget {
   final int? duration;
   final int? howMany;
-  final double calories;
+  final double? calories;
 
   const InformationWidget({
     super.key,
@@ -29,11 +29,12 @@ class InformationWidget extends StatelessWidget {
             AppStrings.forString,
             '$howMany ${AppStrings.persons}',
           ),
-        _buildInformationItem(
-          AppAssets.caloriesBorder,
-          AppStrings.from,
-          '$calories ${AppStrings.kcal}',
-        ),
+        if (calories != null)
+          _buildInformationItem(
+            AppAssets.caloriesBorder,
+            AppStrings.from,
+            '$calories ${AppStrings.kcal}',
+          ),
       ],
     );
   }

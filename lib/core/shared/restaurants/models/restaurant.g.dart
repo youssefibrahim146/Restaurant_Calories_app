@@ -11,7 +11,7 @@ Restaurant _$RestaurantFromJson(Map<String, dynamic> json) => Restaurant(
   name: json['name'] as String,
   longitude: (json['longitude'] as num?)?.toDouble(),
   latitude: (json['latitude'] as num?)?.toDouble(),
-  type: $enumDecode(_$RestaurantTypeEnumMap, json['type']),
+  type: $enumDecodeNullable(_$RestaurantTypeEnumMap, json['type']),
   rating: (json['rating'] as num).toDouble(),
   imageUrl: json['imageUrl'] as String?,
   meals: (json['meals'] as List<dynamic>?)
@@ -28,7 +28,7 @@ Map<String, dynamic> _$RestaurantToJson(Restaurant instance) =>
       'name': instance.name,
       'longitude': instance.longitude,
       'latitude': instance.latitude,
-      'type': _$RestaurantTypeEnumMap[instance.type]!,
+      'type': _$RestaurantTypeEnumMap[instance.type],
       'rating': instance.rating,
       'imageUrl': instance.imageUrl,
       'meals': instance.meals,

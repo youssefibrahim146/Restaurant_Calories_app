@@ -79,6 +79,7 @@ class RestaurantItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
+
                           Text(
                             restaurant.rating.toString(),
                             style: TextStyles.font14Bold.copyWith(color: ColorsManager.primary),
@@ -115,7 +116,8 @@ class RestaurantItem extends StatelessWidget {
                           },
                         ),
                       4.margin,
-                      if (userCubit.currentLat != null && userCubit.currentLng != null)
+                      if ((userCubit.currentLat != null && userCubit.currentLng != null) &&
+                          restaurant.latitude != null && restaurant.longitude != null)
                         Row(
                           children: [
                             SvgPicture.asset(AppAssets.timer, matchTextDirection: true),

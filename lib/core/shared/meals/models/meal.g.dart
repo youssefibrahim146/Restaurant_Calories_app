@@ -9,8 +9,8 @@ part of 'meal.dart';
 Meal _$MealFromJson(Map<String, dynamic> json) => Meal(
   id: json['id'] as String,
   name: json['name'] as String,
-  calories: (json['calories'] as num).toDouble(),
-  price: (json['price'] as num).toDouble(),
+  calories: (json['calories'] as num?)?.toDouble(),
+  price: (json['price'] as num?)?.toDouble(),
   ingredients: json['ingredients'] as String?,
   fat: (json['fat'] as num?)?.toDouble(),
   protein: (json['protein'] as num?)?.toDouble(),

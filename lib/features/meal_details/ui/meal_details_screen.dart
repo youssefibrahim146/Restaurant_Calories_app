@@ -66,18 +66,19 @@ class MealDetailsScreen extends StatelessWidget {
                     : arguments.meal.restaurant!.longitude,
               ),
               const Spacer(),
-              RichText(
-                text: TextSpan(
-                  text: '${arguments.meal.price} ',
-                  style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
-                  children: [
-                    TextSpan(
-                      text: AppStrings.currency,
-                      style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
-                    ),
-                  ],
+              if (arguments.meal.price != null)
+                RichText(
+                  text: TextSpan(
+                    text: '${arguments.meal.price} ',
+                    style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
+                    children: [
+                      TextSpan(
+                        text: AppStrings.currency,
+                        style: TextStyles.font12.copyWith(color: const Color(0xFF6D6F6B)),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
           8.margin,
@@ -161,21 +162,22 @@ class MealDetailsScreen extends StatelessWidget {
                   ],
                 ),
                 4.margin,
-                RichText(
-                  text: TextSpan(
-                    text: '${arguments.meal.calories} ',
-                    style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
-                    children: [
-                      TextSpan(
-                        text: AppStrings.kcal,
-                        style: TextStyles.font14.copyWith(
-                          color: const Color(0xFF6D6F6B),
-                          fontWeight: FontWeightHelper.regular,
+                if (arguments.meal.calories != null)
+                  RichText(
+                    text: TextSpan(
+                      text: '${arguments.meal.calories} ',
+                      style: TextStyles.font16SemiBold.copyWith(color: ColorsManager.primary),
+                      children: [
+                        TextSpan(
+                          text: AppStrings.kcal,
+                          style: TextStyles.font14.copyWith(
+                            color: const Color(0xFF6D6F6B),
+                            fontWeight: FontWeightHelper.regular,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
               ],
             ),
           ),

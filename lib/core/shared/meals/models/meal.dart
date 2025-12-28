@@ -7,8 +7,8 @@ part 'meal.g.dart';
 class Meal {
   final String id;
   final String name;
-  final double calories;
-  final double price;
+  final double? calories;
+  final double? price;
   final String? ingredients;
   final double? fat;
   final double? protein;

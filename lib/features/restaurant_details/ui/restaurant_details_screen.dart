@@ -124,15 +124,16 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Flexible(
-              child: Text(
-                widget.restaurant.type == RestaurantType.coffeeShop
-                    ? '${widget.restaurant.name}${AppStrings.sDrinks}'
-                    : '${widget.restaurant.name}${AppStrings.sMeals}',
-                style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF252725)),
-                maxLines: 2,
+            if (widget.restaurant.type != null)
+              Flexible(
+                child: Text(
+                  widget.restaurant.type == RestaurantType.coffeeShop
+                      ? '${widget.restaurant.name}${AppStrings.sDrinks}'
+                      : '${widget.restaurant.name}${AppStrings.sMeals}',
+                  style: TextStyles.font18SemiBold.copyWith(color: const Color(0xFF252725)),
+                  maxLines: 2,
+                ),
               ),
-            ),
             TextButton(
               onPressed: () {
                 context.pushNamed(

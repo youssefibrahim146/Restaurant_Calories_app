@@ -13,17 +13,17 @@ PODS:
     - FlutterMacOS
   - image_picker_ios (0.0.1):
     - Flutter
-  - mapbox_maps_flutter (2.10.0):
+  - mapbox_maps_flutter (2.12.0):
     - Flutter
-    - MapboxMaps (= 11.14.0)
+    - MapboxMaps (= 11.16.0)
     - Turf (= 4.0.0)
-  - MapboxCommon (24.14.0):
+  - MapboxCommon (24.16.0):
     - Turf (= 4.0.0)
-  - MapboxCoreMaps (11.14.0):
-    - MapboxCommon (= 24.14.0)
-  - MapboxMaps (11.14.0):
-    - MapboxCommon (= 24.14.0)
-    - MapboxCoreMaps (= 11.14.0)
+  - MapboxCoreMaps (11.16.0):
+    - MapboxCommon (= 24.16.0)
+  - MapboxMaps (11.16.0):
+    - MapboxCommon (= 24.16.0)
+    - MapboxCoreMaps (= 11.16.0)
     - Turf (= 4.0.0)
   - package_info_plus (0.4.5):
     - Flutter
@@ -32,7 +32,7 @@ PODS:
     - FlutterMacOS
   - permission_handler_apple (9.3.0):
     - Flutter
-  - rive_common (0.0.1):
+  - rive_native (0.0.1):
     - Flutter
   - shared_preferences_foundation (0.0.1):
     - Flutter
@@ -41,6 +41,8 @@ PODS:
     - Flutter
     - FlutterMacOS
   - Turf (4.0.0)
+  - url_launcher_ios (0.0.1):
+    - Flutter
 
 DEPENDENCIES:
   - camera_avfoundation (from `.symlinks/plugins/camera_avfoundation/ios`)
@@ -54,9 +56,10 @@ DEPENDENCIES:
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
   - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
-  - rive_common (from `.symlinks/plugins/rive_common/ios`)
+  - rive_native (from `.symlinks/plugins/rive_native/ios`)
   - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
   - sqflite_darwin (from `.symlinks/plugins/sqflite_darwin/darwin`)
+  - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
 
 SPEC REPOS:
   trunk:
@@ -88,12 +91,14 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/path_provider_foundation/darwin"
   permission_handler_apple:
     :path: ".symlinks/plugins/permission_handler_apple/ios"
-  rive_common:
-    :path: ".symlinks/plugins/rive_common/ios"
+  rive_native:
+    :path: ".symlinks/plugins/rive_native/ios"
   shared_preferences_foundation:
     :path: ".symlinks/plugins/shared_preferences_foundation/darwin"
   sqflite_darwin:
     :path: ".symlinks/plugins/sqflite_darwin/darwin"
+  url_launcher_ios:
+    :path: ".symlinks/plugins/url_launcher_ios/ios"
 
 SPEC CHECKSUMS:
   camera_avfoundation: 5675ca25298b6f81fa0a325188e7df62cc217741
@@ -102,19 +107,20 @@ SPEC CHECKSUMS:
   fluttertoast: 2c67e14dce98bbdb200df9e1acf610d7a6264ea1
   geocoding_ios: 33776c9ebb98d037b5e025bb0e7537f6dd19646e
   geolocator_apple: ab36aa0e8b7d7a2d7639b3b4e48308394e8cef5e
-  image_picker_ios: 7fe1ff8e34c1790d6fff70a32484959f563a928a
-  mapbox_maps_flutter: 63957d7c8978bba514fb113906e0d87767eadb5f
-  MapboxCommon: 7aa10394fbcfc1d5a737d2a157c35388666e77e5
-  MapboxCoreMaps: fddb4a008e3200c963a68074afccd8f6d816544c
-  MapboxMaps: 308bb0be5e7a59c9f68a3b06f48998ccb4477583
+  image_picker_ios: e0ece4aa2a75771a7de3fa735d26d90817041326
+  mapbox_maps_flutter: a0d2087d3db56724200e9e1fe0c901eab43474e9
+  MapboxCommon: 479562bceca6b10d1c3b8bca5006ef86c51d7255
+  MapboxCoreMaps: b96038f97c62e0e72ebece2a3b909ca4eda8ab21
+  MapboxMaps: 8c0f733a3250a03bcc4938347ca5f699b0804ce1
   package_info_plus: af8e2ca6888548050f16fa2f1938db7b5a5df499
-  path_provider_foundation: 080d55be775b7414fd5a5ef3ac137b97b097e564
+  path_provider_foundation: bb55f6dbba17d0dccd6737fe6f7f34fbd0376880
   permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
-  rive_common: dd421daaf9ae69f0125aa761dd96abd278399952
-  shared_preferences_foundation: 9e1978ff2562383bd5676f64ec4e9aa8fa06a6f7
+  rive_native: fcea2a63d25e1a6417716ac1380e9667cf52ad74
+  shared_preferences_foundation: 7036424c3d8ec98dfe75ff1667cb0cd531ec82bb
   sqflite_darwin: 20b2a3a3b70e43edae938624ce550a3cbf66a3d0
   Turf: c9eb11a65d96af58cac523460fd40fec5061b081
+  url_launcher_ios: 7a95fa5b60cc718a708b8f2966718e93db0cef1b
 
-PODFILE CHECKSUM: 3c63482e143d1b91d2d2560aee9fb04ecc74ac7e
+PODFILE CHECKSUM: e30f02f9d1c72c47bb6344a0a748c9d268180865
 
 COCOAPODS: 1.16.2

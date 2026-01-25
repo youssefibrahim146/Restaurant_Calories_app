@@ -69,7 +69,11 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
               widget.restaurant.latitude,
               widget.restaurant.longitude,
             ),
-            distance: userCubit.currentLat == null || userCubit.currentLng == null
+            distance:
+                userCubit.currentLat == null ||
+                    userCubit.currentLng == null ||
+                    widget.restaurant.latitude == null ||
+                    widget.restaurant.longitude == null
                 ? null
                 : '${calculateDistance(userCubit.currentLat, userCubit.currentLng, widget.restaurant.latitude, widget.restaurant.longitude)!.toStringAsFixed(1)}km away',
           ),

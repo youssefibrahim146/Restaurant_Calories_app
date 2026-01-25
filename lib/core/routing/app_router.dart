@@ -27,7 +27,7 @@ import 'package:restaurant_calorie/features/delete_account/ui/delete_account_scr
 import 'package:restaurant_calorie/features/edit_profile/ui/edit_profile_screen.dart';
 import 'package:restaurant_calorie/features/filter_result/logic/filter_result_cubit.dart';
 import 'package:restaurant_calorie/features/forget_password/logic/forgot_password_cubit.dart';
-import 'package:restaurant_calorie/features/forget_password/ui/email_verification.dart';
+import 'package:restaurant_calorie/features/otp/ui/otp_screen.dart';
 import 'package:restaurant_calorie/features/forget_password/ui/forget_password_screen.dart';
 import 'package:restaurant_calorie/features/home/logic/address_cubit.dart';
 import 'package:restaurant_calorie/features/home/ui/home_screen.dart';
@@ -42,6 +42,7 @@ import 'package:restaurant_calorie/features/nearby_result/logic/search_for_nearb
 import 'package:restaurant_calorie/features/nearby_result/ui/nearby_result_screen.dart';
 import 'package:restaurant_calorie/features/onboarding/logic/onboarding_cubit.dart';
 import 'package:restaurant_calorie/features/profile/logic/delete_user_cubit.dart';
+import 'package:restaurant_calorie/features/reset_password/data/models/reset_password_arguments.dart';
 import 'package:restaurant_calorie/features/reset_password/logic/reset_password_cubit.dart';
 import 'package:restaurant_calorie/features/reset_password/ui/reset_password.dart';
 import 'package:restaurant_calorie/features/restaurants/logic/restaurants_cubit.dart';
@@ -175,13 +176,13 @@ class AppRouter {
             child: const ForgetPasswordScreen(),
           ),
         );
-      case Routes.emailVerificationScreen:
-        return MaterialPageRoute(builder: (context) => EmailVerification());
+      case Routes.otpScreen:
+        return MaterialPageRoute(builder: (context) => OtpScreen(email: arguments as String));
       case Routes.resetPasswordScreen:
         return MaterialPageRoute(
           builder: (context) => BlocProvider(
             create: (context) => getIt<ResetPasswordCubit>(),
-            child: ResetPassword(token: arguments as String),
+            child: ResetPassword(arguments: arguments as ResetPasswordArguments),
           ),
         );
       case Routes.restaurantsScreen:

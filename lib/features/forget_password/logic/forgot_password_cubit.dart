@@ -8,8 +8,7 @@ import 'forgot_password_state.dart';
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   final ForgotPasswordRepo _forgotPasswordRepo;
 
-  ForgotPasswordCubit(this._forgotPasswordRepo)
-    : super(const ForgotPasswordState.initial());
+  ForgotPasswordCubit(this._forgotPasswordRepo) : super(const ForgotPasswordState.initial());
 
   final formKey = GlobalKey<FormState>();
   final TextEditingController emailController = TextEditingController();
@@ -22,7 +21,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
 
     response.when(
       success: (data) {
-        emit(ForgotPasswordState.success(data.data!.resetToken));
+        emit(ForgotPasswordState.success(data.data!.message, emailController.text));
       },
       failure: (error) => emit(ForgotPasswordState.error(error.message!)),
     );

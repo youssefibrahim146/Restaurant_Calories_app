@@ -7,6 +7,7 @@ import '../../../../core/routing/routes.dart';
 import '../../logic/logout_cubit.dart';
 
 class LogoutBlocListener extends StatelessWidget {
+
   const LogoutBlocListener({super.key});
 
   @override
@@ -17,7 +18,7 @@ class LogoutBlocListener extends StatelessWidget {
         if (state) {
           context.pop();
           context.read<BottomNavigationCubit>().navigateToTab(0);
-          context.pushNamedAndRemoveUntil(Routes.splashScreen, predicate: (_) => false);
+          // context.pushNamedAndRemoveUntil(Routes.splashScreen, predicate: (_) => false);
         }
       },
       child: const SizedBox.shrink(),

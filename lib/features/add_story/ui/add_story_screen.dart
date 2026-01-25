@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
+
 import 'package:restaurant_calorie/core/helpers/constants.dart';
 import 'package:restaurant_calorie/core/helpers/extensions.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/features/add_story/logic/add_story_cubit.dart';
 import 'package:restaurant_calorie/features/add_story/logic/add_story_state.dart';
 import 'package:restaurant_calorie/features/community/logic/stories_cubit.dart';
-
 import '../../community/data/models/stories_response.dart';
 
 class AddStoryScreen extends StatefulWidget {
@@ -21,108 +21,107 @@ class AddStoryScreen extends StatefulWidget {
   State<AddStoryScreen> createState() => _AddStoryScreenState();
 }
 
-class _AddStoryScreenState extends State<AddStoryScreen> {
+class _AddStoryScreenState extends State<AddStoryScreen>
+    with WidgetsBindingObserver {
   CameraController? _cameraController;
-  List<CameraDescription>? cameras;
-  final TextEditingController _contentController = TextEditingController();
-  bool _isPermissionDenied = false;
   bool _isInitializing = true;
+
+  final TextEditingController _contentController = TextEditingController();
+
+  // -------------------- INIT --------------------
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _initCamera();
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _cameraController?.dispose();
+    _contentController.dispose();
+    super.dispose();
+  }
+
+  // -------------------- iOS LIFECYCLE --------------------
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_cameraController == null ||
+        !_cameraController!.value.isInitialized) return;
+
+    if (state == AppLifecycleState.inactive) {
+      _cameraController!.dispose();
+    } else if (state == AppLifecycleState.resumed) {
+      _initCamera();
+    }
+  }
+
+  // -------------------- CAMERA INIT --------------------
+
   Future<void> _initCamera() async {
-    setState(() {
-      _isInitializing = true;
-      _isPermissionDenied = false;
-    });
+    setState(() => _isInitializing = true);
 
-    // Request camera permission
-    final status = await Permission.camera.request();
-
-    if (status.isGranted) {
-      try {
-        cameras = await availableCameras();
-        if (cameras != null && cameras!.isNotEmpty) {
-          _cameraController = CameraController(cameras![0], ResolutionPreset.high);
-          await _cameraController!.initialize();
-          if (mounted) {
-            setState(() {
-              _isInitializing = false;
-            });
-          }
-        } else {
-          if (mounted) {
-            setState(() {
-              _isInitializing = false;
-              _isPermissionDenied = true;
-            });
-            context.pop();
-          }
+    final status = await Permission.camera.status;
+    if (!status.isGranted) {
+      final result = await Permission.camera.request();
+      if (!result.isGranted) {
+        if (result.isPermanentlyDenied) {
+          await openAppSettings();
         }
-      } catch (e) {
-        if (mounted) {
-          setState(() {
-            _isInitializing = false;
-            _isPermissionDenied = true;
-          });
-          context.pop();
-        }
-      }
-    } else if (status.isDenied || status.isPermanentlyDenied) {
-      // Permission denied - pop the screen immediately
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppStrings.cameraPermissionRequired),
-            duration: Duration(seconds: 2),
-          ),
-        );
-        context.pop();
+        if (mounted) context.pop();
+        return;
       }
     }
+
+    final cameras = await availableCameras();
+    if (cameras.isEmpty) {
+      if (mounted) context.pop();
+      return;
+    }
+
+    _cameraController = CameraController(
+      cameras.first,
+      ResolutionPreset.high,
+      enableAudio: false,
+    );
+
+    await _cameraController!.initialize();
+    if (!mounted) return;
+
+    setState(() => _isInitializing = false);
+  }
+
+  // -------------------- ACTIONS --------------------
+
+  Future<void> _takePhoto() async {
+    if (_cameraController == null ||
+        !_cameraController!.value.isInitialized) return;
+
+    final picture = await _cameraController!.takePicture();
+    context.read<AddStoryCubit>().setImage(File(picture.path));
   }
 
   Future<void> _pickFromGallery() async {
     final status = await Permission.photos.request();
     if (!status.isGranted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Photo permission required")),
-      );
+      if (status.isPermanentlyDenied) {
+        await openAppSettings();
+      }
       return;
     }
 
     final picker = ImagePicker();
     final picked = await picker.pickImage(source: ImageSource.gallery);
 
-    if (picked != null) {
+    if (picked != null && mounted) {
       context.read<AddStoryCubit>().setImage(File(picked.path));
     }
   }
 
-
-  Future<void> _takePhoto(BuildContext context) async {
-    if (_cameraController != null && _cameraController!.value.isInitialized) {
-      try {
-        final picture = await _cameraController!.takePicture();
-        context.read<AddStoryCubit>().setImage(File(picture.path));
-      } catch (e) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(AppStrings.failedToTakePhoto)));
-      }
-    }
-  }
-
-  @override
-  void dispose() {
-    _cameraController?.dispose();
-    _contentController.dispose();
-    super.dispose();
-  }
+  // -------------------- UI --------------------
 
   @override
   Widget build(BuildContext context) {
@@ -143,11 +142,11 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
             context.pop();
             context.pop();
           },
-          failure: (msg) {
+          failure: (_) {
             context.pop();
-            return ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(AppStrings.unExpectedError)));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(AppStrings.unExpectedError)),
+            );
           },
         );
       },
@@ -155,6 +154,7 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
         File? selectedImage;
         String content = '';
 
+        // ---- PRESERVED CONTENT LOGIC ----
         state.maybeWhen(
           imageSelected: (image, c) {
             selectedImage = image;
@@ -167,6 +167,14 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
           orElse: () {},
         );
 
+        // keep TextEditingController in sync
+        if (_contentController.text != content) {
+          _contentController.text = content;
+          _contentController.selection = TextSelection.fromPosition(
+            TextPosition(offset: _contentController.text.length),
+          );
+        }
+
         return Scaffold(
           backgroundColor: Colors.black,
           body: Stack(
@@ -175,13 +183,15 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
                 child: selectedImage != null
                     ? Image.file(selectedImage!, fit: BoxFit.cover)
                     : _isInitializing
-                    ? const Center(child: CircularProgressIndicator(color: ColorsManager.primary))
-                    : (_cameraController != null && _cameraController!.value.isInitialized)
-                    ? Center(child: CameraPreview(_cameraController!))
-                    : const Center(child: CircularProgressIndicator(color: ColorsManager.primary)),
+                    ? const Center(
+                  child: CircularProgressIndicator(
+                    color: ColorsManager.primary,
+                  ),
+                )
+                    : CameraPreview(_cameraController!),
               ),
 
-              // Top bar
+              // -------------------- TOP BAR --------------------
               SafeArea(
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -198,16 +208,15 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
                 ),
               ),
 
-              // Bottom controls
+              // -------------------- BOTTOM CONTROLS --------------------
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Content input
                     if (selectedImage != null)
                       Padding(
-                        padding: const EdgeInsetsDirectional.symmetric(
+                        padding: const EdgeInsets.symmetric(
                           horizontal: 20,
                           vertical: 10,
                         ),
@@ -216,7 +225,8 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
                           style: const TextStyle(color: Colors.white),
                           decoration: InputDecoration(
                             hintText: AppStrings.addADescription,
-                            hintStyle: const TextStyle(color: Colors.white70),
+                            hintStyle:
+                            const TextStyle(color: Colors.white70),
                             filled: true,
                             fillColor: Colors.black45,
                             border: OutlineInputBorder(
@@ -227,51 +237,44 @@ class _AddStoryScreenState extends State<AddStoryScreen> {
                         ),
                       ),
 
-                    // Buttons row
                     Padding(
-                      padding: const EdgeInsetsDirectional.all(20.0),
+                      padding: const EdgeInsets.all(20),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // Capture button
                           if (selectedImage == null)
                             FloatingActionButton(
                               backgroundColor: Colors.white,
-                              onPressed: () => _takePhoto(context),
-                              child: const Icon(Icons.camera_alt, color: Colors.black),
+                              onPressed: _takePhoto,
+                              child: const Icon(
+                                Icons.camera_alt,
+                                color: Colors.black,
+                              ),
                             ),
 
-                          // Send button
                           if (selectedImage != null)
                             FloatingActionButton(
                               backgroundColor: Colors.green,
-                              onPressed: state.when(
-                                initial: () => null,
+                              onPressed: state.maybeWhen(
                                 loading: () => null,
-                                success: (_) => null,
-                                failure: (_) => null,
-                                imageSelected: (_, __) => () {
-                                  context.read<AddStoryCubit>().createStory(
-                                    content: _contentController.text.trim(),
-                                    imageFile: selectedImage!,
-                                  );
-                                },
-                                contentUpdated: (_, __) => () {
-                                  context.read<AddStoryCubit>().createStory(
-                                    content: _contentController.text.trim(),
+                                orElse: () => () {
+                                  context
+                                      .read<AddStoryCubit>()
+                                      .createStory(
+                                    content: _contentController.text
+                                        .trim(),
                                     imageFile: selectedImage!,
                                   );
                                 },
                               ),
-                              child: state.when(
-                                loading: () => const CircularProgressIndicator(color: Colors.white),
-                                initial: () => const Icon(Icons.send, color: Colors.white),
-                                success: (_) => const Icon(Icons.send, color: Colors.white),
-                                failure: (_) => const Icon(Icons.send, color: Colors.white),
-                                imageSelected: (_, __) =>
-                                    const Icon(Icons.send, color: Colors.white),
-                                contentUpdated: (_, __) =>
-                                    const Icon(Icons.send, color: Colors.white),
+                              child: state.maybeWhen(
+                                loading: () => const CircularProgressIndicator(
+                                  color: Colors.white,
+                                ),
+                                orElse: () => const Icon(
+                                  Icons.send,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
                         ],

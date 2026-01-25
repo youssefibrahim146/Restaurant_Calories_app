@@ -9,13 +9,15 @@ part of 'reset_password_request_body.dart';
 ResetPasswordRequestBody _$ResetPasswordRequestBodyFromJson(
   Map<String, dynamic> json,
 ) => ResetPasswordRequestBody(
-  token: json['token'] as String,
+  email: json['email'] as String,
+  otp: json['otp'] as String,
   newPassword: json['newPassword'] as String,
 );
 
 Map<String, dynamic> _$ResetPasswordRequestBodyToJson(
   ResetPasswordRequestBody instance,
 ) => <String, dynamic>{
-  'token': instance.token,
+  'email': instance.email,
+  'otp': instance.otp,
   'newPassword': instance.newPassword,
 };

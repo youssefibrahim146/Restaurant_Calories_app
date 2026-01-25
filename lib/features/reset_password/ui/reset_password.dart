@@ -6,15 +6,16 @@ import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
 import 'package:restaurant_calorie/core/widgets/app_text_form_field.dart';
+import 'package:restaurant_calorie/features/reset_password/data/models/reset_password_arguments.dart';
 import 'package:restaurant_calorie/features/reset_password/ui/widgets/reset_password_bloc_listener.dart';
 
 import '../../../core/widgets/common_app_bar.dart';
 import '../logic/reset_password_cubit.dart';
 
 class ResetPassword extends StatelessWidget {
-  final String token;
+  final ResetPasswordArguments arguments;
 
-  const ResetPassword({super.key, required this.token});
+  const ResetPassword({super.key, required this.arguments});
 
   @override
   Widget build(BuildContext context) {
@@ -26,17 +27,13 @@ class ResetPassword extends StatelessWidget {
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              AppStrings.generateNewPassword,
-              style: TextStyles.font20SemiBold,
-            ),
+            Text(AppStrings.generateNewPassword, style: TextStyles.font20SemiBold),
             6.margin,
             Padding(
               padding: const EdgeInsetsDirectional.symmetric(horizontal: 30),
               child: Text(
                 textAlign: TextAlign.center,
-                AppStrings
-                    .enterYourNewPasswordHere,
+                AppStrings.enterYourNewPasswordHere,
                 style: TextStyles.font14.copyWith(color: ColorsManager.gray),
               ),
             ),
@@ -44,9 +41,7 @@ class ResetPassword extends StatelessWidget {
             Form(
               key: context.read<ResetPasswordCubit>().formKey,
               child: AppTextFormField(
-                controller: context
-                    .read<ResetPasswordCubit>()
-                    .passwordController,
+                controller: context.read<ResetPasswordCubit>().passwordController,
                 keyboardType: TextInputType.visiblePassword,
                 hintText: AppStrings.enterPassword,
                 icon: AppAssets.lock,
@@ -59,7 +54,8 @@ class ResetPassword extends StatelessWidget {
               buttonWidth: MediaQuery.of(context).size.width,
               onPressed: () {
                 context.read<ResetPasswordCubit>().validateThenResetPassword(
-                  token,
+                  arguments.otp,
+                  arguments.email,
                 );
               },
             ),

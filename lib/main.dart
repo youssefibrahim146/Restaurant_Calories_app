@@ -24,7 +24,7 @@ void main() async {
   await getLocale();
   Bloc.observer = AppBlocObserver();
   MapboxOptions.setAccessToken(
-    kReleaseMode ? MapboxApiConstants.kMapboxApiKey : MapboxApiConstants.apiKey,
+    MapboxApiConstants.kMapboxApiKey,
   );
   runApp(
     EasyLocalization(
@@ -35,7 +35,7 @@ void main() async {
       child: BlocProvider(
         create: (context) => getIt<LocalizationCubit>(),
         child: DevicePreview(
-          enabled: !kReleaseMode,
+          enabled: kIsWeb,
           builder: (context) => RCApp(appRouter: AppRouter()),
         ),
       ),

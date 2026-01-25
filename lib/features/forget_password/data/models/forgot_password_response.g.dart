@@ -28,8 +28,8 @@ Map<String, dynamic> _$ForgotPasswordResponseToJson(
 
 ForgotPasswordResponseData _$ForgotPasswordResponseDataFromJson(
   Map<String, dynamic> json,
-) => ForgotPasswordResponseData(resetToken: json['resetToken'] as String);
+) => ForgotPasswordResponseData(message: json['message'] as String);
 
 Map<String, dynamic> _$ForgotPasswordResponseDataToJson(
   ForgotPasswordResponseData instance,
-) => <String, dynamic>{'resetToken': instance.resetToken};
+) => <String, dynamic>{'message': instance.message};

@@ -7,9 +7,12 @@ import 'package:restaurant_calorie/core/routing/routes.dart';
 import 'package:restaurant_calorie/core/theming/colors.dart';
 import 'package:restaurant_calorie/core/theming/styles.dart';
 import 'package:restaurant_calorie/core/widgets/app_button.dart';
+import 'package:restaurant_calorie/features/reset_password/data/models/reset_password_arguments.dart';
 
-class EmailVerification extends StatelessWidget {
-  EmailVerification({super.key});
+class OtpScreen extends StatelessWidget {
+  final String email;
+
+  OtpScreen({super.key, required this.email});
 
   final TextEditingController pinController = TextEditingController();
 
@@ -71,7 +74,10 @@ class EmailVerification extends StatelessWidget {
               buttonText: AppStrings.verify,
               buttonWidth: MediaQuery.of(context).size.width,
               onPressed: () {
-                context.pushNamed(Routes.resetPasswordScreen);
+                context.pushNamed(
+                  Routes.resetPasswordScreen,
+                  arguments: ResetPasswordArguments(email: email, otp: pinController.text),
+                );
               },
             ),
           ],

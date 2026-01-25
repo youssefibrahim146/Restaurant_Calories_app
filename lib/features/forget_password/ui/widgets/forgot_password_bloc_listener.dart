@@ -20,9 +20,9 @@ class ForgotPasswordBlocListener extends StatelessWidget {
         if (state is Error) debugPrint(state.message);
         state.whenOrNull(
           loading: () => context.showLoadingDialog(),
-          success: (token) {
+          success: (message, email) {
             context.pop();
-            context.pushNamed(Routes.resetPasswordScreen, arguments: token);
+            context.pushNamed(Routes.otpScreen, arguments: email);
           },
           error: (message) {
             context.pop();

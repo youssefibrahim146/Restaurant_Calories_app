@@ -15,11 +15,12 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
   final formKey = GlobalKey<FormState>();
   final TextEditingController passwordController = TextEditingController();
 
-  void _resetPassword(String token) async {
+  void _resetPassword(String token, String email) async {
     emit(const ResetPasswordState.loading());
     final response = await _resetPasswordRepo.resetPassword(
       ResetPasswordRequestBody(
-        token: token,
+        email: email,
+        otp: token,
         newPassword: passwordController.text,
       ),
     );
@@ -32,9 +33,9 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
     );
   }
 
-  void validateThenResetPassword(String token) {
+  void validateThenResetPassword(String token, String email) {
     if (formKey.currentState!.validate()) {
-      _resetPassword(token);
+      _resetPassword(token, email);
     }
   }
 }

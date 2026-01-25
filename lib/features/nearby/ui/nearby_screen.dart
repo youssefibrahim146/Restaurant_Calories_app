@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
@@ -145,34 +147,36 @@ class _NearbyScreenState extends State<NearbyScreen> {
                   if (feature != null && mounted) {
                     final lat = feature.lat;
                     final lng = feature.lng;
-                    await Future.delayed(const Duration(milliseconds: 100));
-                    if (_mapboxMap != null) {
-                      try {
-                        await _mapboxMap!.flyTo(
-                          CameraOptions(center: Point(coordinates: Position(lng, lat)), zoom: 15),
-                          MapAnimationOptions(duration: 1000),
-                        );
-                        if (_pointAnnotationManager != null) {
-                          final bytes = await AppAssets.marker.loadAssetAsUint8List();
-
-                          if (cubit.state.lastMarker != null) {
-                            await _pointAnnotationManager!.delete(cubit.state.lastMarker!);
-                          }
-
-                          final newMarker = await _pointAnnotationManager!.create(
-                            PointAnnotationOptions(
-                              geometry: Point(coordinates: Position(lng, lat)),
-                              image: bytes,
-                              iconSize: 0.2,
-                              iconAnchor: IconAnchor.BOTTOM,
-                            ),
+                    WidgetsBinding.instance.addPostFrameCallback((_) async {
+                      await Future.delayed(const Duration(milliseconds: 200));
+                      if (_mapboxMap != null && mounted) {
+                        try {
+                          await _mapboxMap!.flyTo(
+                            CameraOptions(center: Point(coordinates: Position(lng, lat)), zoom: 15),
+                            MapAnimationOptions(duration: 1000),
                           );
-                          cubit.updateLastMarker(newMarker);
+                          if (_pointAnnotationManager != null) {
+                            final bytes = await AppAssets.marker.loadAssetAsUint8List();
+
+                            if (cubit.state.lastMarker != null) {
+                              await _pointAnnotationManager!.delete(cubit.state.lastMarker!);
+                            }
+
+                            final newMarker = await _pointAnnotationManager!.create(
+                              PointAnnotationOptions(
+                                geometry: Point(coordinates: Position(lng, lat)),
+                                image: bytes,
+                                iconSize: 0.2,
+                                iconAnchor: IconAnchor.BOTTOM,
+                              ),
+                            );
+                            cubit.updateLastMarker(newMarker);
+                          }
+                        } catch (e) {
+                          debugPrint("Error flying to location: $e");
                         }
-                      } catch (e) {
-                        debugPrint("Error flying to location: $e");
                       }
-                    }
+                    });
                   }
                 },
               ),

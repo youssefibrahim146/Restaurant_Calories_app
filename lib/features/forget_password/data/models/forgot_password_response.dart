@@ -20,9 +20,9 @@ class ForgotPasswordResponse {
 
 @JsonSerializable()
 class ForgotPasswordResponseData {
-  final String resetToken;
+  final String message;
 
-  ForgotPasswordResponseData({required this.resetToken});
+  ForgotPasswordResponseData({required this.message});
 
   factory ForgotPasswordResponseData.fromJson(Map<String, dynamic> json) =>
       _$ForgotPasswordResponseDataFromJson(json);

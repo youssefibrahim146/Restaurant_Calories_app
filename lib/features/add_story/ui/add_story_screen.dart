@@ -64,18 +64,6 @@ class _AddStoryScreenState extends State<AddStoryScreen>
   Future<void> _initCamera() async {
     setState(() => _isInitializing = true);
 
-    final status = await Permission.camera.status;
-    if (!status.isGranted) {
-      final result = await Permission.camera.request();
-      if (!result.isGranted) {
-        if (result.isPermanentlyDenied) {
-          await openAppSettings();
-        }
-        if (mounted) context.pop();
-        return;
-      }
-    }
-
     final cameras = await availableCameras();
     if (cameras.isEmpty) {
       if (mounted) context.pop();
@@ -88,11 +76,20 @@ class _AddStoryScreenState extends State<AddStoryScreen>
       enableAudio: false,
     );
 
-    await _cameraController!.initialize();
-    if (!mounted) return;
+    try {
+      await _cameraController!.initialize();
+    } on CameraException catch (e) {
+      if (e.code == 'CameraAccessDenied') {
+        await openAppSettings();
+        if (mounted) context.pop();
+        return;
+      }
+    }
 
+    if (!mounted) return;
     setState(() => _isInitializing = false);
   }
+
 
   // -------------------- ACTIONS --------------------
 

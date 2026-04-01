@@ -130,7 +130,7 @@ restaurant-calories/
 ## 👨‍💻 Author
 
 Developed by **Youssef Ebrahim**
-🚀 Heda Firm – Building brands & digital products
+ Heda Firm – Building brands & digital products
 
 ---
 

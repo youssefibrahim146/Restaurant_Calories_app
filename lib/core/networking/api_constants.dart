@@ -1,8 +1,8 @@
 import '../helpers/constants.dart';
 
 class ApiConstants {
-  static const baseUrl = 'https://restaurant-calories-a4caq.ondigitalocean.app/api/';
-  static const socketUrl = 'https://restaurant-calories-a4caq.ondigitalocean.app';
+  static const baseUrl = '';
+  static const socketUrl = '';
 
   /// Auth Endpoints:-
   static const auth = 'auth';

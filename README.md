@@ -7,10 +7,10 @@ A smart full-stack mobile application that helps users explore restaurants, coff
 ## 📱 App Preview
 
 <p align="center">
-    <img width="1700" height="3424" alt="7" src="https://github.com/user-attachments/assets/fa1c58b9-d15f-44b2-9c4a-77bc91cd921b" />
-    <img width="1700" height="3424" alt="6" src="https://github.com/user-attachments/assets/e8550f83-fd20-4348-a3b4-b20b542bd0eb" />
-    <img width="1580" height="3328" alt="66" src="https://github.com/user-attachments/assets/f40a51ab-76d6-418f-9e42-2da24d0db5db" />
-    <img width="1580" height="3328" alt="77" src="https://github.com/user-attachments/assets/c546c11f-8396-4e5d-8d94-eb6ba88d67de" />
+    <img width="250" height="3424" alt="7" src="https://github.com/user-attachments/assets/fa1c58b9-d15f-44b2-9c4a-77bc91cd921b" />
+    <img width="250" height="3424" alt="6" src="https://github.com/user-attachments/assets/e8550f83-fd20-4348-a3b4-b20b542bd0eb" />
+    <img width="250" height="3328" alt="66" src="https://github.com/user-attachments/assets/f40a51ab-76d6-418f-9e42-2da24d0db5db" />
+    <img width="250" height="3328" alt="77" src="https://github.com/user-attachments/assets/c546c11f-8396-4e5d-8d94-eb6ba88d67de" />
 
 
 
